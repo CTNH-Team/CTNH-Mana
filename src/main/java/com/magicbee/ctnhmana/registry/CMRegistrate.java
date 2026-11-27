@@ -20,6 +20,7 @@ import com.magicbee.ctnhmana.CTNHMana;
 import org.apache.commons.lang3.function.TriFunction;
 import org.jetbrains.annotations.NotNull;
 import tech.vixhentx.mcmod.ctnhlib.registrate.CNRegistrate;
+import tech.vixhentx.mcmod.ctnhlib.registrate.CTNHCopyright;
 import tech.vixhentx.mcmod.ctnhlib.registrate.builders.CTNHMachineBuilder;
 import tech.vixhentx.mcmod.ctnhlib.registrate.builders.CTNHMultiblockMachineBuilder;
 
@@ -31,7 +32,7 @@ import javax.annotation.ParametersAreNonnullByDefault;
 public class CMRegistrate extends CNRegistrate {
 
     protected CMRegistrate() {
-        super(CTNHMana.MODID);
+        super(CTNHMana.MODID, new CTNHCopyright("Mana", 0xF481A3, 0xFFDB75, 0x79D895, 0xB39AFF));
     }
 
     public static CMRegistrate create() {

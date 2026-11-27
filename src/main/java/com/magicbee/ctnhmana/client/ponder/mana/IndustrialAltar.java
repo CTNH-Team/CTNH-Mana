@@ -14,7 +14,6 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.fluids.FluidStack;
 
 import com.magicbee.ctnhmana.client.ponder.CTNHManaPonderSceneBuilder;
-
 import tech.vixhentx.mcmod.ctnhlib.client.ponder.ui.MachineUI;
 import wayoftime.bloodmagic.common.fluid.BloodMagicFluids;
 

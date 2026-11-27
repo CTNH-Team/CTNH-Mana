@@ -185,7 +185,7 @@ public class MysticSpire {
      * {@code addWidgets}），所以火花扩散是第 3 个、凝聚扩散第 1 个、中转第 2 个。
      */
     private static void showModeUi(CTNHManaPonderSceneBuilder scene, SceneBuildingUtil util, BlockPos spirePos,
-            int mode, int buttonIndex) {
+                                   int mode, int buttonIndex) {
         SpireModeChange.apply(scene, spirePos, mode);
         // at(...) 用的是贴面锚点，机器坐标必须显式写 forMachine：只给 at() 的话它会按锚点所在方块算，
         // 也就是主方块上方那一格，那里没有方块实体，整块面板都建不出来。
