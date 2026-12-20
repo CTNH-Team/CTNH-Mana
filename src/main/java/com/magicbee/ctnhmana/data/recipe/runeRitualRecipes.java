@@ -164,6 +164,9 @@ public class runeRitualRecipes {
                 .output(HORIZEN_RUNE.asItem())
                 .mana(500000)
                 .save(provider);
+
+        // TODO: 待迁移CTNH Astral
+        /*
         RuneRitualRecipeBuilder.builder("starlight_rune")
                 .center(BROKEN_RUNE.asItem())
                 .runex(QUANTUM_STAR.asItem(), 0, -4)
@@ -188,6 +191,8 @@ public class runeRitualRecipes {
                 .output(STARLIGHT_RUNE.asItem())
                 .mana(500000)
                 .save(provider);
+        */
+
         RuneRitualRecipeBuilder.builder("starlight_rune_from_proliferation")
                 .center(PROLIFERATION_RUNE.asItem())
                 .rune(NETHER_STAR.asItem(), 0, -1, true)
