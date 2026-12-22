@@ -13,6 +13,7 @@ import com.gregtechceu.gtceu.data.recipe.CustomTags;
 import net.minecraft.data.recipes.FinishedRecipe;
 
 import com.magicbee.ctnhmana.api.recipe.condition.ZenithCondition;
+import com.magicbee.ctnhmana.common.multiblock.SacredInstrumentMachine;
 import com.magicbee.ctnhmana.registry.*;
 import com.magicbee.ctnhmana.registry.multiblock.ZenithMachine;
 import mythicbotany.register.ModItems;
@@ -25,6 +26,11 @@ import java.util.function.Consumer;
 public class ZenithRecipes {
 
     public static void init(Consumer<FinishedRecipe> provider) {
+        CMRecipeTypes.INSTRUMENT_DIFFUSION.recipeBuilder("instrument_diffusion")
+                .notConsumable(CMBlocks.ZENITH_EYE.asStack())
+                .duration(SacredInstrumentMachine.PERIOD)
+                .save(provider);
+
         CMRecipeTypes.MANA_REACTOR_RECIPES.recipeBuilder("twist_martix")
                 .inputFluids(CMMaterials.Zenith_essence, 1000)
                 .inputFluids(FluidIngredient.of(BloodMagicFluids.DOUBT_FLUID.get(), 1000))

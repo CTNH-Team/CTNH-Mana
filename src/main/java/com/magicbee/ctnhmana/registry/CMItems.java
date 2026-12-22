@@ -27,8 +27,11 @@ import com.magicbee.ctnhmana.common.item.bosssummoner.BossSummonerBehavior;
 import com.magicbee.ctnhmana.common.item.bosssummoner.ThrowItem;
 import com.magicbee.ctnhmana.common.item.caduceus.CaduceusItem;
 import com.magicbee.ctnhmana.common.item.dungeon.PerfectMineKeyItem;
+import com.magicbee.ctnhmana.common.item.equipment.ArcaneWandItem;
+import com.magicbee.ctnhmana.common.item.equipment.CompressionOrbItem;
 import com.magicbee.ctnhmana.common.item.equipment.KoishiEyeItem;
 import com.magicbee.ctnhmana.common.item.equipment.SaberWandItem;
+import com.magicbee.ctnhmana.common.item.equipment.ShroudTerminalItem;
 import com.magicbee.ctnhmana.common.item.equipment.TaintedBloodWeepingEye;
 import com.magicbee.ctnhmana.common.item.equipment.YurikoRingItem;
 import com.magicbee.ctnhmana.common.item.manamachineupgrade.*;
@@ -53,6 +56,11 @@ public class CMItems {
     }
 
     public static void registerItem() {
+        SPIRIT_REALM_FRAGMENT = REGISTRATE
+                .item("spirit_realm_fragment", Item::new)
+                .cnlang("灵界碎片")
+                .lang("Spirit Realm Fragment")
+                .register();
         BOSS_SUMMONER = REGISTRATE
                 .item("boss_summoner", ThrowItem::new)
                 .cnlang("boss召唤器")
@@ -281,6 +289,31 @@ public class CMItems {
                     return properties;
                 })
                 .register();
+        ARCANE_WAND = REGISTRATE
+                .item("arcane_wand", ArcaneWandItem::new)
+                .cnlang("奥术精灵法杖")
+                .lang("Arcane Elven Wand")
+                .properties(properties -> properties.rarity(Rarity.EPIC))
+                .model((ctx, provider) -> {
+                    // 使用 src/main/resources 中独立的手持模型和虚境之眼贴图。
+                })
+                .register();
+        COMPRESSION_ORB = REGISTRATE
+                .item("compression_orb", CompressionOrbItem::new)
+                .cnlang("压缩球")
+                .lang("Compression Orb")
+                .properties(properties -> properties.stacksTo(1).rarity(Rarity.RARE))
+                .model((ctx, provider) -> {})
+                .register();
+        SHROUD_TERMINAL = REGISTRATE
+                .item("shroud_terminal", ShroudTerminalItem::new)
+                .cnlang("虚境指示终端")
+                .lang("Shroud Survey Terminal")
+                .properties(properties -> properties.stacksTo(1).rarity(Rarity.RARE))
+                .model((ctx, provider) -> {
+                    // 手绘终端模型随 src/main/resources 提供。
+                })
+                .register();
         CADUCEUS = REGISTRATE
                 .item("caduceus", CaduceusItem::new)
                 .cnlang("神谕终端[赫尔墨斯]")
@@ -472,8 +505,8 @@ public class CMItems {
                 .register();
         ZENITH_DEBUG_TOOL = REGISTRATE
                 .item("zenith_debug_tool", ZenithDebugToolItem::new)
-                .cnlang("虚境debug工具")
-                .lang("Zenith Debug Tool")
+                .cnlang("深境之星")
+                .lang("Star of the Depths")
                 .properties(properties -> {
                     properties.stacksTo(1);
                     properties.rarity(Rarity.EPIC);
@@ -523,6 +556,10 @@ public class CMItems {
     public static ItemEntry<JadeItem> SUPPRESSION_JADE;
     public static ItemEntry<JadeItem> EPHEMERAL_JADE;
     public static ItemEntry<SaberWandItem> SABER_WAND;
+    public static ItemEntry<ArcaneWandItem> ARCANE_WAND;
+    public static ItemEntry<ShroudTerminalItem> SHROUD_TERMINAL;
+    public static ItemEntry<Item> SPIRIT_REALM_FRAGMENT;
+    public static ItemEntry<CompressionOrbItem> COMPRESSION_ORB;
     public static ItemEntry<CaduceusItem> CADUCEUS;
     public static ItemEntry<ComponentItem> BROKEN_RUNE;
     public static ItemEntry<ComponentItem> EMPTY_RUNE;

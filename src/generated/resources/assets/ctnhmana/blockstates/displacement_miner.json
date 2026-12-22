@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "ctnhmana:block/machine/displacement_miner",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "ctnhmana:block/machine/displacement_miner"
+    },
+    "facing=south": {
+      "model": "ctnhmana:block/machine/displacement_miner",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "ctnhmana:block/machine/displacement_miner",
+      "y": 270
+    }
+  }
+}

@@ -81,7 +81,7 @@ public class ManaStatusGui implements IFancyUIProvider {
         textList.add(addEnergyUsageLine(machine.getEnergyContainer()));
         textList.add(addEnergyTierLine(machine.getTier()));
         textList.add(textList.size(), BaseManaMachineLang[0].translate((int) machine.hatch.getMana()));
-        if (machine.Zenith_Enhanced != null)
+        if (machine.hasZenithEnvironment())
             textList.add(textList.size(), BaseManaMachineLang[8].translate());
         if (!machine.isActive()) {
             textList.add(textList.size(), BaseManaMachineLang[1].translate(machine.consumption));
@@ -89,7 +89,8 @@ public class ManaStatusGui implements IFancyUIProvider {
             textList.add(textList.size(),
                     BaseManaMachineLang[3].translate(machine.metric.parallel + machine.globalmetric.parallel));
             textList.add(textList.size(),
-                    BaseManaMachineLang[4].translate(machine.metric.speed + machine.globalmetric.speed));
+                    BaseManaMachineLang[4].translate((machine.metric.speed + machine.globalmetric.speed) *
+                            machine.getAuraSpeedMultiplier()));
             textList.add(textList.size(),
                     BaseManaMachineLang[5].translate(machine.metric.eut + machine.globalmetric.eut));
             textList.add(textList.size(),

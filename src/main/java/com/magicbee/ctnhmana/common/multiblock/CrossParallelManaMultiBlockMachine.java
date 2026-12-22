@@ -275,6 +275,8 @@ public class CrossParallelManaMultiBlockMachine extends BaseManaMultiBlockMachin
         // 流水线 speed（沿用 GT 升级公式，量纲搬批次总量）
         double speed = t2 ? recipemetric.speed * Math.pow(1.05, num) + Math.min(20.00, paTotal * 0.05) :
                 recipemetric.speed + num * 0.05 + Math.min(5.00, paTotal * 0.05);
+        // 整批只结算一次光环倍率，避免按合并配方数量重复叠乘。
+        speed *= getAuraSpeedMultiplier();
         // 总时长 = Σ原始时长 × (1/speed) × min(64, paTotal)
         long finalDuration = Math.max(1, Math.round(batchRawDuration / speed * Math.min(64, paTotal)));
         recipe.duration = (int) finalDuration;
@@ -312,6 +314,8 @@ public class CrossParallelManaMultiBlockMachine extends BaseManaMultiBlockMachin
         if (upgrade != null) {
             m = upgrade.calculateBatchUpgrade(m, recipe, batchParallel, this, group);
         }
+        m.speed *= getAuraSpeedMultiplier();
+        recipemetric.speed = m.speed;
         if (m.input != 1.0) {
             CTNHManaUtils.multiplyInputs(recipe, Math.max(1, (int) Math.round(m.input)));
         }

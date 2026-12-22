@@ -32,9 +32,10 @@ import net.minecraft.world.entity.player.Player;
 
 import com.ctnhlang.CN;
 import com.ctnhlang.EN;
+import com.magicbee.ctnhmana.common.aura.PsionicAuraManager;
 import com.magicbee.ctnhmana.common.gui.ManaStatusGui;
-import com.magicbee.ctnhmana.common.gui.ShroudUi;
 import com.magicbee.ctnhmana.common.item.manamachineupgrade.ManaMachineUpgradeItem;
+import com.magicbee.ctnhmana.data.ManaData;
 import com.magicbee.ctnhmana.registry.CMGuiTextures;
 import com.magicbee.ctnhmana.utils.CTNHManaUtils;
 import lombok.Getter;
@@ -82,6 +83,24 @@ public class BaseManaMultiBlockMachine extends ManaMultiBlockMachine {
     @Nullable
     protected TickableSubscription TickSubs;
 
+    // 单独保存光环倍率，以便重载后检测运行中配方的缓存是否失效。
+    @Getter
+    @Persisted
+    @DescSynced
+    private double auraSpeedMultiplier = 1.0;
+
+    public void refreshAuraSpeed() {
+        if (!(getLevel() instanceof ServerLevel level)) return;
+        var aura = PsionicAuraManager.get(level).influenceAt(getPos());
+        int bonus = aura == null ? 0 : aura.type().machineSpeedPercent(aura.level(),
+                ManaData.getOrCreate(level).hasAwakenedMachineSoul());
+        double multiplier = 1.0 + bonus / 100.0;
+        if (auraSpeedMultiplier == multiplier) return;
+        auraSpeedMultiplier = multiplier;
+        // 保留本轮时长与进度，禁止下一轮直接复用已经应用旧倍率的配方。
+        getRecipeLogic().markLastRecipeDirty();
+    }
+
     public BaseManaMultiBlockMachine(IMachineBlockEntity holder, int consumption) {
         super(holder);
         this.machineStorage = attachTrait(createMachineStorage());
@@ -102,6 +121,7 @@ public class BaseManaMultiBlockMachine extends ManaMultiBlockMachine {
         checkUpdate(); // 检查升级
         this.metric.init(); // 重置metric
         this.globalmetric.initGlobal();
+        refreshAuraSpeed();
         onInventoryChanged();
     }
 
@@ -119,15 +139,17 @@ public class BaseManaMultiBlockMachine extends ManaMultiBlockMachine {
         }
     }
 
+    protected boolean isManaPaymentDue() {
+        return getOffsetTimer() % 20 == 0;
+    }
+
     @Override
     public boolean onWorking() {
         if (isManaConsumedInstantly) return super.onWorking();
-        if (getOffsetTimer() % 20 == 0) {
-            if (!hatch.consumeManaIfEnough(consumption)) {
-                getRecipeLogic().setWaiting(failureManaLang_NoEnoughMana.translate());
-                getRecipeLogic().setProgress(0);
-                return false;
-            }
+        if (isManaPaymentDue() && !hatch.consumeManaIfEnough(consumption)) {
+            getRecipeLogic().setWaiting(failureManaLang_NoEnoughMana.translate());
+            getRecipeLogic().setProgress(0);
+            return false;
         }
         return super.onWorking();
     }
@@ -274,6 +296,7 @@ public class BaseManaMultiBlockMachine extends ManaMultiBlockMachine {
         if (mmachine.upgrade != null) {
             metric = mmachine.upgrade.calculateUpgrade(metric, recipe, mmachine, group);
         }
+        metric.speed *= mmachine.auraSpeedMultiplier;
 
         int pa = Math.max(1, metric.true_parallel);
         if (metric.parallel == -1) {
@@ -310,7 +333,6 @@ public class BaseManaMultiBlockMachine extends ManaMultiBlockMachine {
     public void attachSideTabs(TabsWidget sideTabs) {
         sideTabs.setMainTab(this);
         if (this.getRecipeTypes().length > 0) {
-            sideTabs.attachSubTab(new ShroudUi(this));
             sideTabs.attachSubTab(new ManaStatusGui(this));
         }
         if (this.getRecipeTypes().length > 1) {
@@ -424,7 +446,7 @@ public class BaseManaMultiBlockMachine extends ManaMultiBlockMachine {
             else {
                 textList.add(textList.size(), MANAHATCH_NPE_ERROR.translate());
             }
-            if (Zenith_Enhanced != null)
+            if (hasZenithEnvironment())
                 textList.add(textList.size(), BaseManaMachineLang[8].translate());
             if (!this.isActive()) {
                 textList.add(textList.size(), BaseManaMachineLang[1].translate(this.consumption));

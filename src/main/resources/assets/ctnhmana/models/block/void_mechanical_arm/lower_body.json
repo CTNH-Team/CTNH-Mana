@@ -1,0 +1,33 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "all": "ctnhmana:block/arcane_kinetics",
+    "particle": "#all"
+  },
+  "elements": [
+    {
+      "from": [-2,-2,-14],
+      "to": [2,2,0],
+      "faces": {
+        "north": {"uv": [4,0,5,1], "texture": "#all"},
+        "south": {"uv": [4,0,5,1], "texture": "#all"},
+        "east": {"uv": [0,6.5,3.5,7.5], "texture": "#all"},
+        "west": {"uv": [0,6.5,3.5,7.5], "texture": "#all"},
+        "up": {"uv": [0,6.5,3.5,7.5], "texture": "#all", "rotation": 90},
+        "down": {"uv": [0,6.5,3.5,7.5], "texture": "#all", "rotation": 90}
+      }
+    },
+    {
+      "from": [-3,-3,-3],
+      "to": [3,3,3],
+      "faces": {
+        "north": {"uv": [4,0,5.5,1.5], "texture": "#all"},
+        "south": {"uv": [4,0,5.5,1.5], "texture": "#all"},
+        "east": {"uv": [4,4,5.5,5.5], "texture": "#all"},
+        "west": {"uv": [4,4,5.5,5.5], "texture": "#all"},
+        "up": {"uv": [4,0,5.5,1.5], "texture": "#all"},
+        "down": {"uv": [4,0,5.5,1.5], "texture": "#all"}
+      }
+    }
+  ]
+}

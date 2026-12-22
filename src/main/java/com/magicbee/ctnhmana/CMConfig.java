@@ -26,6 +26,27 @@ public class CMConfig {
             "Default: 0.5 (50%)" })
     public DamageClamp damageClamp = new DamageClamp();
 
+    @Configurable
+    public PsionicAura psionicAura = new PsionicAura();
+
+    public static class PsionicAura {
+
+        @Configurable
+        @Configurable.Comment("Game ticks between natural decay rounds in loaded chunks")
+        @Configurable.Range(min = 1, max = Integer.MAX_VALUE)
+        public int decayInterval = 20;
+
+        @Configurable
+        @Configurable.Comment("Strength lost per round at level 0")
+        @Configurable.Range(min = 1, max = Integer.MAX_VALUE)
+        public int levelZeroDecay = 1;
+
+        @Configurable
+        @Configurable.Comment("Strength lost per round at level I and above")
+        @Configurable.Range(min = 1, max = Integer.MAX_VALUE)
+        public int levelOneDecay = 3;
+    }
+
     public static class DamageClamp {
 
         @Configurable

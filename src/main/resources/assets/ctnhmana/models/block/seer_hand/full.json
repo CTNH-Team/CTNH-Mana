@@ -1,0 +1,21 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "all": "ctnhmana:block/seer_hand",
+    "particle": "#all"
+  },
+  "elements": [
+    {
+      "from": [3,11,15],
+      "to": [13,11.5,23],
+      "faces": {
+        "north": {"uv": [8,0,10.5,0.125], "texture": "#all"},
+        "south": {"uv": [8,0,10.5,0.125], "texture": "#all"},
+        "east": {"uv": [8,0,10,0.125], "texture": "#all"},
+        "west": {"uv": [8,0,10,0.125], "texture": "#all"},
+        "up": {"uv": [5,13.5,7.5,15.5], "texture": "#all"},
+        "down": {"uv": [8,0,10.5,2], "texture": "#all"}
+      }
+    }
+  ]
+}

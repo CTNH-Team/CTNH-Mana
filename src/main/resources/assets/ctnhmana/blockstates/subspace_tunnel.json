@@ -1,0 +1,6 @@
+{
+  "variants": {
+    "occupied=false": { "model": "ctnhmana:block/subspace_tunnel" },
+    "occupied=true": { "model": "ctnhmana:block/subspace_tunnel_occupied" }
+  }
+}

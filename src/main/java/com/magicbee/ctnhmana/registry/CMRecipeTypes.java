@@ -28,6 +28,12 @@ import static com.magicbee.ctnhmana.CTNHMana.REGISTRATE;
 
 public class CMRecipeTypes {
 
+    public static final GTRecipeType DISPLACEMENT_MINING = REGISTRATE
+            .recipeType(CTNHMana.id("displacement_mining"), GTRecipeTypes.ELECTRIC)
+            .cnlang("非实相性偏移挖掘")
+            .setMaxIOSize(0, 27, 1, 0).setEUIO(IO.IN)
+            .setSound(GTSoundEntries.MINER);
+
     public static final GTRecipeType MANA_REACTOR_RECIPES = REGISTRATE
             .recipeType(CTNHMana.id("mana_reactor"), GTRecipeTypes.ELECTRIC)
             .cnlang("魔力反应").setMaxIOSize(9, 9, 6, 6)
@@ -287,6 +293,10 @@ public class CMRecipeTypes {
             .setMaxTooltips(5)
             .addDataInfo(RitualMechanicalMachine::formatRitualRecipeTip)
             .addDataInfo(RitualMechanicalMachine::formatRitualLpTip);
+    public static final GTRecipeType INSTRUMENT_DIFFUSION = REGISTRATE
+            .recipeType(CTNHMana.id("instrument_diffusion"), ELECTRIC)
+            .cnlang("器具光环扩散").setMaxIOSize(1, 0, 0, 0);
+
     public static final GTRecipeType DOOR_OF_SHROUD = REGISTRATE
             .recipeType(CTNHMana.id("shroud_door"), ELECTRIC)
             .cnlang("打开虚境之门扉").setMaxIOSize(6, 0, 6, 0)

@@ -3,12 +3,14 @@ package com.magicbee.ctnhmana.registry;
 import com.gregtechceu.gtceu.GTCEu;
 import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.data.RotationState;
+import com.gregtechceu.gtceu.api.item.MetaMachineItem;
 import com.gregtechceu.gtceu.api.machine.IMachineBlockEntity;
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
 import com.gregtechceu.gtceu.api.machine.SimpleTieredMachine;
 import com.gregtechceu.gtceu.api.recipe.modifier.RecipeModifier;
 import com.gregtechceu.gtceu.common.data.GTRecipeTypes;
+import com.gregtechceu.gtceu.utils.FormattingUtil;
 import com.gregtechceu.gtceu.utils.GTUtil;
 
 import net.minecraft.core.BlockPos;
@@ -16,6 +18,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraftforge.api.distmarker.Dist;
@@ -26,11 +29,15 @@ import com.ctnhlang.EN;
 import com.magicbee.ctnhmana.CTNHMana;
 import com.magicbee.ctnhmana.client.render.StarCakeMachineBERProvider;
 import com.magicbee.ctnhmana.common.DigitalWosMachine;
+import com.magicbee.ctnhmana.common.blockentity.SubspaceTunnelBlockEntity;
+import com.magicbee.ctnhmana.common.blocks.SubspaceTunnelBlock;
 import com.magicbee.ctnhmana.common.blockentity.machine.FlowerCakeBlockEntity;
 import com.magicbee.ctnhmana.common.item.FlowerCakeItem;
 import com.magicbee.ctnhmana.common.machine.FlowerCakeBlock;
 import com.magicbee.ctnhmana.common.machine.FlowerCakeMachine;
 import com.magicbee.ctnhmana.common.machine.GemSublimatorMachine;
+import com.magicbee.ctnhmana.common.machine.SubspaceTunnelMachine;
+import com.magicbee.ctnhmana.common.machine.miner.DisplacementMiner;
 import com.magicbee.ctnhmana.common.parts.CMPartsAbility;
 import com.magicbee.ctnhmana.common.parts.CentralControlBus;
 import com.magicbee.ctnhmana.common.parts.ExtendedCentralControlBus;
@@ -63,6 +70,66 @@ public class CMMachines {
     }
 
     public static void init() {}
+
+    @CN("§7我也不知道要写什么，先写着再说吧")
+    @EN("§7I have no idea what to write here, so this will do for now.")
+    public static Lang displacementIntro;
+    @CN("§7工作时消耗 §f%s EU/t§7，每秒挖掘 §f%s §7个矿石")
+    @EN("§7Uses §f%s EU/t§7 while working, mining §f%s§7 ores per second")
+    public static Lang displacementSpeed;
+    @CN("§b工作范围：§f7×7×7 §7· 双倍掉落，无精准采集")
+    @EN("§bWorking area: §f7×7×7 §7· Double drops, no Silk Touch")
+    public static Lang displacementMining;
+    @CN("§d魔力消耗：§f16 §7点/秒，每次偏移额外消耗 §f1,000 §7点")
+    @EN("§dMana cost: §f16 §7per second, plus §f1,000 §7per displacement")
+    public static Lang displacementCost;
+    @CN("§7插入配对的量子缠绕奇点后，自动连接 AE 网络并从中抽取电力")
+    @EN("§7Insert a paired Quantum Entangled Singularity to automatically connect to an ME network and draw EU.")
+    public static Lang displacementLink;
+    @CN("§7开启自动偏移后，联网时若该区域没有矿石，机器会自动随机偏移")
+    @EN("§7Enable auto shift to randomly relocate when connected and the area runs out of ores.")
+    public static Lang displacementShift;
+    @CN("§d§o你抓不到我！")
+    @EN("§d§oYou can't catch me!")
+    public static Lang displacementTaunt;
+
+    public static final MachineDefinition SUBSPACE_TUNNEL = REGISTRATE.machine(
+            "subspace_tunnel", "亚空间应用隧道", MachineDefinition::new,
+            SubspaceTunnelMachine::new, SubspaceTunnelBlock::new, MetaMachineItem::new,
+            SubspaceTunnelBlockEntity::new)
+            .langValue("Subspace ME Tunnel")
+            .rotationState(RotationState.NONE)
+            .hasBER(false)
+            .blockProp(p -> p.strength(2.0F).lightLevel(state -> 9).pushReaction(PushReaction.BLOCK))
+            // 方块状态使用手写的两种插槽模型，物品沿用空槽外观。
+            .blockModel((ctx, provider) -> {})
+            .itemBuilder(item -> item.model((ctx, provider) ->
+                    provider.withExistingParent(ctx.getName(), CTNHMana.id("block/subspace_tunnel"))))
+            .tooltipBuilder((stack, lines) -> lines.add(SubspaceTunnelBlock.summonInfo.translate()))
+            .register();
+
+    public static final MachineDefinition DISPLACEMENT_MINER = REGISTRATE
+            .manamachine("displacement_miner", DisplacementMiner::new)
+            .cnLangValue("非实相性偏移挖掘者")
+            .langValue("Non-Real Displacement Miner")
+            .tier(LuV)
+            .rotationState(RotationState.NON_Y_AXIS)
+            .recipeType(CMRecipeTypes.DISPLACEMENT_MINING)
+            .tooltipBuilder((stack, lines) -> {
+                lines.add(displacementIntro.translate());
+                lines.add(Component.translatable("gtceu.universal.tooltip.voltage_in",
+                        FormattingUtil.formatNumbers(V[LuV]), VNF[LuV]));
+                lines.add(Component.translatable("gtceu.universal.tooltip.amperage_in", DisplacementMiner.AMPS));
+                lines.add(displacementSpeed.translate(FormattingUtil.formatNumbers(DisplacementMiner.EUT),
+                        DisplacementMiner.ORES_PER_SECOND));
+                lines.add(displacementMining.translate());
+                lines.add(displacementCost.translate());
+                lines.add(displacementLink.translate());
+                lines.add(displacementShift.translate());
+                lines.add(displacementTaunt.translate());
+            })
+            .workableTieredHullModel(CTNHMana.id("block/machine/displacement_miner"))
+            .register();
 
     @CN({
             "§b制作组物品§r",

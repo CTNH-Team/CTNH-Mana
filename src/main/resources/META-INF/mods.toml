@@ -74,3 +74,10 @@ mandatory=true
 versionRange="[1.20.1-446-FORGE,)"
 ordering="AFTER"
 side="BOTH"
+
+[[dependencies."${mod_id}"]]
+modId="ctnhenergy"
+mandatory=true
+versionRange="[0.5.4,)"
+ordering="AFTER"
+side="BOTH"

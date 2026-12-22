@@ -1,5 +1,6 @@
 dependencies {
     implementation(project(":modules:CTNH-Lib")){transitive = false}
+    implementation(project(":modules:CTNH-Energy"))
 
     // Apotheosis
     modImplementation(ctnh.apotheosis)
@@ -26,6 +27,18 @@ dependencies {
     // AE2
     modImplementation(ctnh.ae2)
     modImplementation(ctnh.guideme)
+    // Energy 初始化时会直接访问 ExtendedAE，独立运行 Mana 也要加载这些 AE 扩展。
+    modImplementation(ctnh.glodium)
+    modImplementation(ctnh.eae)
+    modImplementation(ctnh.omnicells)
+    modImplementation(ctnh.merequester)
+    modImplementation(ctnh.ae2wt)
+    modImplementation(ctnh.ae2ct)
+    modImplementation(ctnh.ae2cs)
+    modImplementation(ctnh.ae2pw)
+    implementation(ctnh.kotlinforforge)
+    modImplementation(ctnh.betterp2p)
+    modImplementation(ctnh.clothconfig)
     
     modImplementation(ctnh.sophisticatedcore)
     modCompileOnly(variantOf(ctnh.curios) { classifier("api") })

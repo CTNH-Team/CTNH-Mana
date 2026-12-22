@@ -1,11 +1,15 @@
 package com.magicbee.ctnhmana.common.multiblock;
 
+import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.capability.GTCapabilityHelper;
 import com.gregtechceu.gtceu.api.capability.ICleanroomReceiver;
+import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
+import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 import com.gregtechceu.gtceu.api.gui.GuiTextures;
-import com.gregtechceu.gtceu.api.gui.fancy.FancyMachineUIWidget;
+import com.gregtechceu.gtceu.api.gui.fancy.TabsWidget;
 import com.gregtechceu.gtceu.api.machine.IMachineBlockEntity;
 import com.gregtechceu.gtceu.api.machine.feature.ICleanroomProvider;
+import com.gregtechceu.gtceu.api.machine.feature.IMachineLife;
 import com.gregtechceu.gtceu.api.machine.multiblock.CleanroomType;
 import com.gregtechceu.gtceu.api.machine.multiblock.PartAbility;
 import com.gregtechceu.gtceu.api.machine.trait.RecipeLogic;
@@ -14,6 +18,7 @@ import com.gregtechceu.gtceu.api.pattern.FactoryBlockPattern;
 import com.gregtechceu.gtceu.api.pattern.Predicates;
 import com.gregtechceu.gtceu.api.pattern.TraceabilityPredicate;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
+import com.gregtechceu.gtceu.api.transfer.item.CustomItemStackHandler;
 
 import com.lowdragmc.lowdraglib.gui.modular.ModularUI;
 import com.lowdragmc.lowdraglib.gui.texture.GuiTextureGroup;
@@ -30,6 +35,8 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.entity.BlockEntity;
 
 import com.ctnhlang.CN;
@@ -37,16 +44,23 @@ import com.ctnhlang.EN;
 import com.google.common.collect.ImmutableSet;
 import com.google.common.collect.Sets;
 import com.magicbee.ctnhmana.client.render.ZenithMatrixRender;
+import com.magicbee.ctnhmana.common.aura.AuraType;
+import com.magicbee.ctnhmana.common.aura.PsionicAuraManager;
 import com.magicbee.ctnhmana.common.event.zenith.ZenithInvadeEvent;
 import com.magicbee.ctnhmana.common.event.zenith.ZenithInvadeManager;
+import com.magicbee.ctnhmana.common.gui.ShroudUi;
 import com.magicbee.ctnhmana.common.parts.CMPartsAbility;
+import com.magicbee.ctnhmana.data.ArcaneWandData;
 import com.magicbee.ctnhmana.data.ManaData;
 import com.magicbee.ctnhmana.registry.CMGuiTextures;
+import com.magicbee.ctnhmana.registry.CMItems;
+import com.magicbee.ctnhmana.registry.CMMaterials;
 import lombok.Getter;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import tech.vixhentx.mcmod.ctnhlib.langprovider.Lang;
 import vazkii.botania.common.block.BotaniaBlocks;
+import vazkii.botania.common.item.BotaniaItems;
 
 import java.util.Collection;
 import java.util.List;
@@ -60,7 +74,12 @@ import static com.magicbee.ctnhmana.registry.CMBlocks.*;
  * 天顶矩阵：通过主 UI 启动「打开虚境之门扉」配方，
  * 完成后写入 isZenithOpen 并触发虚境入侵（zenithinvade）事件。
  */
-public class ZenithMatrixMachine extends ManaMultiBlockMachine implements ICleanroomProvider {
+public class ZenithMatrixMachine extends ManaMultiBlockMachine implements ICleanroomProvider, IMachineLife {
+
+    // 标记随 GT 配方持久化并同步，避免把探索当成开门配方。
+    private static final String EXPLORATION = "ctnhmana_explore_desire";
+    public static final int EXPLORE_TICKS = 100 * 20;
+    public static final long EXPLORE_EUT = GTValues.V[GTValues.UV];
 
     private static final int ZENITH_EYE_BACK_OFFSET = 24;
     /** 开扉过程中每秒消耗的魔力能量 */
@@ -103,8 +122,68 @@ public class ZenithMatrixMachine extends ManaMultiBlockMachine implements IClean
     @EN("Click to start: consume materials and mana to open the Zenith Door")
     public static Lang zenithStartHintLang;
 
+    /** 0 为探索供品，1～6 为升华材料。独立于配方输入，不参与自动抽取。 */
+    @Getter
+    @Persisted
+    private final CustomItemStackHandler shroudItems = new CustomItemStackHandler(7);
+
+    /** 世界数据的只读显示副本，不在机器中重复存档。 */
+    @Getter
+    @DescSynced
+    private int contactLevel = -1;
+
+    public static final int ASCENSION_COLUMNS = 50;
+    public static final int ASCENSION_AMOUNT = 64;
+    @Getter
+    @DescSynced
+    private int ascensionColumns;
+
+    public static Item thirdTierMaterial() {
+        return CMItems.HORIZEN_RUNE.get();
+    }
+
+    /** 注册完成后再解析 GT 宝石，升华界面和服务端使用同一份材料定义。 */
+    public static List<Item> ascensionMaterials() {
+        return List.of(ChemicalHelper.get(TagPrefix.gem, CMMaterials.Psionic_Medulla).getItem(),
+                CMItems.HORIZEN_RUNE.get(), BotaniaItems.runeMana);
+    }
+
+    public int submittedAmount(Item item) {
+        int total = 0;
+        for (int slot = 1; slot < shroudItems.getSlots(); slot++) {
+            var stack = shroudItems.getStackInSlot(slot);
+            if (stack.is(item)) total += stack.getCount();
+        }
+        return total;
+    }
+
+    /** 特殊项目尚未开放。服务端只结算 I → II，预览 III 不会扣料或解锁法杖。 */
+    public void tryAscend(int target) {
+        if (target != 2 || !(getLevel() instanceof ServerLevel level) || !isFormed()) return;
+        // 世界进度由所有矩阵共享，点击时重新读取，避免过期的界面进度导致重复扣料。
+        SyncManaData();
+        if (!isZenithOpen || contactLevel != 1 || ascensionColumns < ASCENSION_COLUMNS) return;
+
+        var materials = ascensionMaterials();
+        for (var item : materials) {
+            if (submittedAmount(item) < ASCENSION_AMOUNT) return;
+        }
+        // 同一服务端刻内先全量校验，再按槽扣除。保留探索槽、多余材料和无关物品。
+        for (var item : materials) {
+            int remaining = ASCENSION_AMOUNT;
+            for (int slot = 1; slot < shroudItems.getSlots() && remaining > 0; slot++) {
+                if (!shroudItems.getStackInSlot(slot).is(item)) continue;
+                remaining -= shroudItems.extractItem(slot, remaining, false).getCount();
+            }
+        }
+        ManaData.getOrCreate(level).ChangeLevel("GT", 2);
+        ArcaneWandData.get(level).unlockAllWands();
+        SyncManaData();
+    }
+
     public ZenithMatrixMachine(IMachineBlockEntity holder, Object... args) {
         super(holder, args);
+        shroudItems.setOnContentsChanged(this::onChanged);
     }
 
     @Override
@@ -151,7 +230,7 @@ public class ZenithMatrixMachine extends ManaMultiBlockMachine implements IClean
     public void clientTick() {
         super.clientTick();
         // 天空裂缝 / 形成开场动画仅由虚境入侵 Event 驱动，结构成型不再触发
-        if (isFormed() && getRecipeLogic().isWorking()) {
+        if (isFormed() && getRecipeLogic().isWorking() && !isExploring()) {
             // 开扉过程震动 / 泛紫强度随进度上升（工作反馈，非成型动画）
             ZenithMatrixRender.doorOpenShakeIntensity = Math.max(
                     ZenithMatrixRender.doorOpenShakeIntensity, doorProgressRatio);
@@ -194,8 +273,28 @@ public class ZenithMatrixMachine extends ManaMultiBlockMachine implements IClean
         }
     }
 
+    private static boolean isExploration(@Nullable GTRecipe recipe) {
+        return recipe != null && recipe.data.getBoolean(EXPLORATION);
+    }
+
+    public boolean isExploring() {
+        return !getRecipeLogic().isIdle() && isExploration(getRecipeLogic().getLastRecipe());
+    }
+
+    /** 服务端重新核对世界进度、供品和供电。只有配方确实启动后才扣除一个普通金苹果。 */
+    public void tryExplore() {
+        if (!(getLevel() instanceof ServerLevel level) || !isFormed()) return;
+        var data = ManaData.getOrCreate(level);
+        if (!data.isZenithOpen() || data.getShroudContactLevel() >= 1) return;
+        if (!shroudItems.getStackInSlot(0).is(Items.GOLDEN_APPLE) || getOverclockVoltage() < EXPLORE_EUT) return;
+        if (getRecipeLogic() instanceof ZenithMatrixRecipeLogic logic && logic.startExploration()) {
+            shroudItems.extractItem(0, 1, false);
+        }
+    }
+
     @Override
     public Component beforeWorking(@Nullable GTRecipe recipe) {
+        if (isExploration(recipe)) return super.beforeWorking(recipe);
         if (hatch == null) {
             hatch = getHatch();
         }
@@ -211,6 +310,8 @@ public class ZenithMatrixMachine extends ManaMultiBlockMachine implements IClean
 
     @Override
     public boolean onWorking() {
+        // 探索耗电由 GT 逐 tick 处理，不消耗开门魔力，也不触发开门特效。
+        if (isExploring()) return super.onWorking();
         if (hatch == null) {
             hatch = getHatch();
         }
@@ -266,6 +367,11 @@ public class ZenithMatrixMachine extends ManaMultiBlockMachine implements IClean
     public void afterWorking() {
         // 防止配方完成后自动重跑
         getRecipeLogic().markLastRecipeDirty();
+        // 中断也会进入 afterWorking，只有 onRecipeFinish 能授予接触等级。
+        if (isExploration(getRecipeLogic().getLastRecipe())) {
+            super.afterWorking();
+            return;
+        }
         doorProgressRatio = 1.0F;
 
         if (getLevel() instanceof ServerLevel serverLevel) {
@@ -286,7 +392,7 @@ public class ZenithMatrixMachine extends ManaMultiBlockMachine implements IClean
 
     @Override
     public ModularUI createUI(Player entityPlayer) {
-        return new ModularUI(198, 208, this, entityPlayer).widget(new FancyMachineUIWidget(this, 198, 208));
+        return new ModularUI(198, 208, this, entityPlayer).widget(new ShroudUi.MatrixWindow(this));
     }
 
     @Override
@@ -335,8 +441,47 @@ public class ZenithMatrixMachine extends ManaMultiBlockMachine implements IClean
     }
 
     @Override
+    protected void SyncManaData() {
+        super.SyncManaData();
+        if (getLevel() instanceof ServerLevel level) {
+            contactLevel = ManaData.getOrCreate(level).getShroudContactLevel();
+            ascensionColumns = contactLevel == 1 && isZenithOpen && isFormed() ?
+                    PsionicAuraManager.get(level).countAtLeastTierOne(AuraType.INSTRUMENT_OF_DESIRE, ASCENSION_COLUMNS) :
+                    0;
+        }
+    }
+
+    @Override
     public void onLoad() {
         super.onLoad();
+        // 其他矩阵和调试工具也能改变世界状态，低频更新下次打开时的页签。
+        subscribeServerTick(() -> {
+            if (getOffsetTimer() % 20 != 0) return;
+            SyncManaData();
+            if (isFormed() && isZenithOpen && contactLevel >= 1 && getLevel() instanceof ServerLevel level) {
+                spreadDesireAura(level);
+            }
+        });
+    }
+
+    /** 以天顶之眼为中心覆盖矩阵的 49×49 水平投影。每列只注入一次，不强制加载邻区块。 */
+    private void spreadDesireAura(ServerLevel level) {
+        PsionicAuraManager.get(level).injectSquare(getZenithEyePos(), ZENITH_EYE_BACK_OFFSET,
+                AuraType.INSTRUMENT_OF_DESIRE, 5);
+    }
+
+    @Override
+    public void attachSideTabs(TabsWidget tabs) {
+        super.attachSideTabs(tabs);
+        if (!isZenithOpen) return;
+        tabs.attachSubTab(new ShroudUi(this, false));
+        // 等级页签始终可见，GT 接触前只显示锁定提示。
+        tabs.attachSubTab(new ShroudUi(this, true));
+    }
+
+    @Override
+    public void onMachineRemoved() {
+        clearInventory(shroudItems);
     }
 
     @Override
@@ -393,6 +538,39 @@ public class ZenithMatrixMachine extends ManaMultiBlockMachine implements IClean
         @Override
         public void findAndHandleRecipe() {
             // 禁止自动搜菜
+        }
+
+        /** 独立的手动运行配方。不参与开门配方搜索，也不接受超频或并行修改。 */
+        private boolean startExploration() {
+            if (!isIdle() || !isWorkingEnabled() || !machine.isWorkLogicAvailable()) return false;
+            var recipe = machine.getRecipeType().recipeBuilder(EXPLORATION)
+                    .addData(EXPLORATION, true)
+                    .duration(EXPLORE_TICKS)
+                    .EUt(EXPLORE_EUT, 1)
+                    .buildRuntime();
+            for (var group : machine.getRecipeHandlerGroups()) {
+                if (!checkRecipe(recipe, group).isSuccess()) continue;
+                lastGroup = group;
+                lastGroupColor = group.getColor();
+                lastOriginRecipe = null;
+                setupRecipe(recipe);
+                return isWorking() && lastRecipe == recipe;
+            }
+            return false;
+        }
+
+        @Override
+        public void onRecipeFinish() {
+            // 父类结算时会清空 lastRecipe，先记住是否正常跑完全部探索进度。
+            boolean completed = isExploration(lastRecipe) && progress >= EXPLORE_TICKS;
+            super.onRecipeFinish();
+            if (completed && machine instanceof ZenithMatrixMachine matrix &&
+                    matrix.getLevel() instanceof ServerLevel level) {
+                var data = ManaData.getOrCreate(level);
+                // 多座矩阵同时完成时，不能覆盖已经取得的高等级。
+                if (data.getShroudContactLevel() < 1) data.ChangeLevel("GT", 1);
+                matrix.SyncManaData();
+            }
         }
 
         /** 由 UI 按钮触发的手动搜菜启动 */
@@ -3123,7 +3301,7 @@ public class ZenithMatrixMachine extends ManaMultiBlockMachine implements IClean
 
     @Override
     public Set<CleanroomType> getTypes() {
-        return Set.of(this.cleanroomType, this.cleanroomType);
+        return Set.of(this.cleanroomType);
     }
 
     @Override

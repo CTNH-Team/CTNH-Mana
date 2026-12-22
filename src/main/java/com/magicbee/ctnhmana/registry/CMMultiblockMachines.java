@@ -449,6 +449,26 @@ public class CMMultiblockMachines {
             .workableCasingModel(BotaniaRL("block/polished_livingrock"),
                     GTCEu.id("block/multiblock/generator/large_steam_turbine"))
             .register();
+    public static final MultiblockMachineDefinition SACRED_INSTRUMENT = REGISTRATE
+            .multiblock("sacred_instrument", SacredInstrumentMachine::new)
+            .cnLangValue("器具圣械")
+            .tooltips(SacredInstrumentMachine.instrumentTips)
+            .appearanceBlock(ZENITH_CASING_BLOCK::get)
+            .rotationState(RotationState.NON_Y_AXIS)
+            .recipeType(CMRecipeTypes.INSTRUMENT_DIFFUSION)
+            .pattern(definition -> FactoryBlockPattern.start()
+                    .aisle("CCC", "CCC", "CCC")
+                    .aisle("CCC", "CEC", "CCC")
+                    .aisle("CCC", "C@C", "CCC")
+                    .where("@", Predicates.controller(Predicates.blocks(definition.get())))
+                    .where("E", Predicates.blocks(ZENITH_EYE.get()))
+                    .where("C", Predicates.blocks(ZENITH_CASING_BLOCK.get())
+                            .or(abilities(CMPartsAbility.MANAHATCH).setExactLimit(1)))
+                    .build())
+            .workableCasingModel(CTNHMana.id("block/casings/zenith_casing"),
+                    CTNHMana.id("block/overlay/manamachine"))
+            .register();
+
     public final static MultiblockMachineDefinition ZENITH_MATRIX = REGISTRATE.multiblock("zenith_matrix",
             holder -> new ZenithMatrixMachine(holder))
             .cnLangValue("天顶矩阵")

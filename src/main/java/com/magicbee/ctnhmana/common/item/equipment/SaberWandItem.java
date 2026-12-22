@@ -4,7 +4,9 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.GlobalPos;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
@@ -25,6 +27,7 @@ import net.minecraft.world.phys.*;
 
 import com.ctnhlang.CN;
 import com.ctnhlang.EN;
+import com.magicbee.ctnhmana.common.kinetics.SeerHandBlockEntity;
 import com.magicbee.ctnhmana.common.multiblock.MysticSpire;
 import com.mojang.datafixers.util.Pair;
 import org.jetbrains.annotations.NotNull;
@@ -66,6 +69,21 @@ public class SaberWandItem extends WandOfTheForestItem {
     private static final String TAG_BOUND_TILE_Y = "boundTileY";
     private static final String TAG_BOUND_TILE_Z = "boundTileZ";
     private static final String TAG_BIND_MODE = "bindMode";
+    private static final String SEER_SOURCE = "SeerSource";
+    private static final String SEER_DIMENSION = "SeerDimension";
+
+    @CN("已选中远视者之手，请右键紫色范围内的目标")
+    @EN("Seer's Hand selected. Right-click a target inside the purple outline.")
+    public static Lang seerSelect;
+    @CN("远视者之手已指向 (%s, %s, %s)")
+    @EN("Seer's Hand now targets (%s, %s, %s)")
+    public static Lang seerBound;
+    @CN("请选择 5×5×5 范围内的其他方块")
+    @EN("Select another block within the 5×5×5 area.")
+    public static Lang seerOutOfRange;
+    @CN("远视者之手已恢复默认作用位置")
+    @EN("Seer's Hand reset to its default target.")
+    public static Lang seerReset;
     private static final String SPARK_POS_X = "spark_pos_x";
     private static final String SPARK_POS_Y = "spark_pos_y";
     private static final String SPARK_POS_Z = "spark_pos_z";
@@ -74,6 +92,58 @@ public class SaberWandItem extends WandOfTheForestItem {
 
     public SaberWandItem(Item.Properties builder) {
         super(format, builder);
+    }
+
+    public static Optional<BlockPos> seerSource(ItemStack stack, Level level) {
+        var tag = stack.getTag();
+        if (tag == null || !tag.contains(SEER_SOURCE) ||
+                !level.dimension().location().toString().equals(tag.getString(SEER_DIMENSION))) return Optional.empty();
+        return Optional.of(BlockPos.of(tag.getLong(SEER_SOURCE)));
+    }
+
+    private static void clearSeer(ItemStack stack) {
+        stack.removeTagKey(SEER_SOURCE);
+        stack.removeTagKey(SEER_DIMENSION);
+    }
+
+    /** 优先于方块交互处理选点，以便直接选中箱子、机器等可打开界面的方块。 */
+    @Override
+    public InteractionResult onItemUseFirst(ItemStack stack, UseOnContext ctx) {
+        var user = ctx.getPlayer();
+        var level = ctx.getLevel();
+        var pos = ctx.getClickedPos();
+        var source = seerSource(stack, level).orElse(null);
+        boolean clickedHand = level.getBlockEntity(pos) instanceof SeerHandBlockEntity;
+        if (user == null || (!clickedHand && source == null)) return super.onItemUseFirst(stack, ctx);
+        if (level.isClientSide) return InteractionResult.SUCCESS;
+        if (!user.mayBuild() || user.isSpectator()) return InteractionResult.FAIL;
+
+        boolean select = clickedHand && (source == null || user.isShiftKeyDown() || pos.equals(source));
+        var origin = select ? pos : source;
+        if (!level.hasChunkAt(origin) || !level.mayInteract(user, origin) ||
+                !(level.getBlockEntity(origin) instanceof SeerHandBlockEntity hand)) {
+            clearSeer(stack);
+            return InteractionResult.FAIL;
+        }
+        if (select && user.isShiftKeyDown()) {
+            clearSeer(stack);
+            if (hand.setTarget(hand.defaultTarget())) user.displayClientMessage(seerReset.translate(), true);
+        } else if (select) {
+            setBindingAttempt(stack, Bound.UNBOUND_POS);
+            stack.getOrCreateTag().putLong(SEER_SOURCE, pos.asLong());
+            stack.getOrCreateTag().putString(SEER_DIMENSION, level.dimension().location().toString());
+            user.displayClientMessage(seerSelect.translate().withStyle(ChatFormatting.LIGHT_PURPLE), true);
+        } else if (level.mayInteract(user, pos) && hand.setTarget(pos)) {
+            clearSeer(stack);
+            user.displayClientMessage(seerBound.translate(pos.getX(), pos.getY(), pos.getZ()), true);
+            if (level instanceof ServerLevel server) {
+                server.sendParticles(ParticleTypes.END_ROD, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5,
+                        12, 0.3, 0.3, 0.3, 0.025);
+            }
+        } else {
+            user.displayClientMessage(seerOutOfRange.translate().withStyle(ChatFormatting.RED), true);
+        }
+        return InteractionResult.CONSUME;
     }
 
     private static boolean tryCompleteBinding(BlockPos src, ItemStack stack, UseOnContext ctx) {
@@ -486,6 +556,11 @@ public class SaberWandItem extends WandOfTheForestItem {
     @Override
     public InteractionResultHolder<ItemStack> use(Level world, Player player, @NotNull InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
+
+        if (seerSource(stack, world).isPresent()) {
+            if (!world.isClientSide) clearSeer(stack);
+            return InteractionResultHolder.sidedSuccess(stack, world.isClientSide);
+        }
 
         if (player.isSecondaryUseActive()) {
             if (!world.isClientSide) {

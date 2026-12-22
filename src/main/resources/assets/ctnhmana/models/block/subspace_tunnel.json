@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "ctnhmana:block/subspace_tunnel/north",
+    "up": "ctnhmana:block/subspace_tunnel/top",
+    "down": "ctnhmana:block/subspace_tunnel/bottom",
+    "north": "ctnhmana:block/subspace_tunnel/north",
+    "east": "ctnhmana:block/subspace_tunnel/east",
+    "south": "ctnhmana:block/subspace_tunnel/south",
+    "west": "ctnhmana:block/subspace_tunnel/west"
+  }
+}

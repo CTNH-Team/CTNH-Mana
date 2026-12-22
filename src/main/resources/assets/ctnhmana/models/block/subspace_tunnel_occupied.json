@@ -1,0 +1,6 @@
+{
+  "parent": "ctnhmana:block/subspace_tunnel",
+  "textures": {
+    "up": "ctnhmana:block/subspace_tunnel/top_occupied"
+  }
+}

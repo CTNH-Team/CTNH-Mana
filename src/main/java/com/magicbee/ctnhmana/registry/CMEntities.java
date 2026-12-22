@@ -1,26 +1,82 @@
 package com.magicbee.ctnhmana.registry;
 
 import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.level.storage.loot.LootPool;
+import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.world.level.storage.loot.entries.LootItem;
+import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 
 import com.magicbee.ctnhmana.client.render.BeeNukeProjectileRenderer;
+import com.magicbee.ctnhmana.client.render.CollapseRenderer;
+import com.magicbee.ctnhmana.client.render.CollapserRenderer;
 import com.magicbee.ctnhmana.client.render.DeltaSparkRenderer;
 import com.magicbee.ctnhmana.client.render.GiantBeeRenderer;
+import com.magicbee.ctnhmana.client.render.NullBodyRenderer;
 import com.magicbee.ctnhmana.client.render.MaliciousThermalilyProjectileRenderer;
 import com.magicbee.ctnhmana.client.render.OmegaSparkRenderer;
 import com.magicbee.ctnhmana.client.render.RoyalServantBeeRenderer;
+import com.magicbee.ctnhmana.client.render.VoidBulletRenderer;
 import com.magicbee.ctnhmana.client.render.WitherAconiteProjectileRenderer;
+import com.magicbee.ctnhmana.common.entity.Collapse;
+import com.magicbee.ctnhmana.common.entity.Collapser;
 import com.magicbee.ctnhmana.common.entity.DeltaSpark;
 import com.magicbee.ctnhmana.common.entity.GiantBee;
+import com.magicbee.ctnhmana.common.entity.NullBody;
 import com.magicbee.ctnhmana.common.entity.OmegaSpark;
 import com.magicbee.ctnhmana.common.entity.RoyalServantBee;
 import com.magicbee.ctnhmana.common.entity.projectile.BeeNukeProjectile;
 import com.magicbee.ctnhmana.common.entity.projectile.MaliciousThermalilyProjectile;
+import com.magicbee.ctnhmana.common.entity.projectile.VoidBullet;
 import com.magicbee.ctnhmana.common.entity.projectile.WitherAconiteProjectile;
 import com.tterrag.registrate.util.entry.EntityEntry;
 
 import static com.magicbee.ctnhmana.CTNHMana.REGISTRATE;
 
 public class CMEntities {
+
+    private static LootTable.Builder spiritFragmentLoot() {
+        return LootTable.lootTable().withPool(LootPool.lootPool()
+                .setRolls(ConstantValue.exactly(1))
+                .add(LootItem.lootTableItem(CMItems.SPIRIT_REALM_FRAGMENT.get())));
+    }
+
+    public static final EntityEntry<NullBody> NULL_BODY = REGISTRATE
+            .entity("null_body", NullBody::new, MobCategory.MONSTER)
+            .cnlang("空值体")
+            .lang("Null Body")
+            .properties(props -> props.sized(0.65F, 2.06F).fireImmune().setTrackingRange(10).setUpdateInterval(1))
+            .attributes(NullBody::createAttributes)
+            .loot((tables, type) -> tables.add(type, spiritFragmentLoot()))
+            .renderer(() -> NullBodyRenderer::new)
+            .register();
+
+    public static final EntityEntry<Collapser> COLLAPSER = REGISTRATE
+            .entity("collapser", Collapser::new, MobCategory.MONSTER)
+            .cnlang("坍缩者")
+            .lang("Collapser")
+            .properties(props -> props.sized(0.6F, 2.1F).fireImmune().setTrackingRange(10).setUpdateInterval(1))
+            .attributes(Collapser::createAttributes)
+            .loot((tables, type) -> tables.add(type, spiritFragmentLoot()))
+            .renderer(() -> CollapserRenderer::new)
+            .register();
+
+    public static final EntityEntry<Collapse> COLLAPSE = REGISTRATE
+            .entity("collapse", Collapse::new, MobCategory.MONSTER)
+            .cnlang("坍缩体")
+            .lang("Collapse")
+            .properties(props -> props.sized(1.65F, 1.3F).fireImmune().setTrackingRange(10).setUpdateInterval(1))
+            .attributes(Collapse::createAttributes)
+            .loot((tables, type) -> tables.add(type, spiritFragmentLoot()))
+            .renderer(() -> CollapseRenderer::new)
+            .register();
+
+    public static final EntityEntry<VoidBullet> VOID_BULLET = REGISTRATE
+            .entity("void_bullet", VoidBullet::new, MobCategory.MISC)
+            .cnlang("虚无子弹")
+            .lang("Void Bullet")
+            .properties(props -> props.sized(0.25F, 0.25F).noSave().setTrackingRange(10).setUpdateInterval(1))
+            .renderer(() -> VoidBulletRenderer::new)
+            .register();
 
     public static EntityEntry<DeltaSpark> DELTA_SPARK = REGISTRATE
             .entity("delta_spark", DeltaSpark::new, MobCategory.MISC)

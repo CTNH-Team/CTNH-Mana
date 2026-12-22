@@ -16,7 +16,7 @@ public class ManaData extends SavedData {
 
     private final ServerLevel serverLevel;
     public Map<String, Integer> ManaLevel = new HashMap<>();
-    public List<String> LevelName = Arrays.asList("BT", "BM", "ARS", "GT"); // Waiting for NANE CHANGING
+    public static final List<String> PATHS = List.of("BT", "BM", "ARS", "GT");
 
     /** 通用状态标签：布尔等标志统一存于此，避免散落的内置字段 */
     private final CompoundTag tags = new CompoundTag();
@@ -68,6 +68,21 @@ public class ManaData extends SavedData {
         setDirty();
     }
 
+    /** 负值表示没有记录。零级「无知」也是有效记录，不要用 getOrCreate 的返回值判断。 */
+    public int getShroudContactLevel() {
+        if (ManaLevel.isEmpty()) return -1;
+        // 天顶矩阵展示 GT 路线，其余路线的等级不叠加到 GT。
+        return Math.max(0, Math.min(5, ManaLevel.getOrDefault("GT", 0)));
+    }
+
+    public boolean hasInstrumentDiffuser() {
+        return getShroudContactLevel() >= 2;
+    }
+
+    public boolean hasAwakenedMachineSoul() {
+        return getShroudContactLevel() >= 2;
+    }
+
     public Map<String, Integer> get() {
         return ManaLevel;
     }
@@ -89,7 +104,7 @@ public class ManaData extends SavedData {
 
     public ManaData(ServerLevel serverLevel) {
         this.serverLevel = serverLevel;
-        LevelName.forEach((code) -> ChangeLevel(code, 0));
+        PATHS.forEach(code -> ChangeLevel(code, 0));
         tags.putBoolean(TAG_ZENITH_OPEN, false);
     }
 }

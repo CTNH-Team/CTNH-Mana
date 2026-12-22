@@ -1,0 +1,39 @@
+package com.magicbee.ctnhmana.mixin.forge;
+
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraftforge.common.ForgeHooks;
+
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import com.magicbee.ctnhmana.common.entity.Collapser;
+import com.magicbee.ctnhmana.event.NullDisguise;
+import com.magicbee.ctnhmana.event.RealityDissociationEventHandler;
+import com.magicbee.ctnhmana.event.ShroudEntityEvents;
+import com.magicbee.ctnhmana.registry.CMDamageTypes;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+
+@Mixin(value = ForgeHooks.class, remap = false)
+public abstract class ShroudDamageMixin {
+
+    // 只修正未取消事件的数值，保留明确取消、增伤及事件副作用。每次调用独立，兼容嵌套伤害。
+    @ModifyExpressionValue(method = "onLivingHurt", at = @At(value = "INVOKE",
+            target = "Lnet/minecraftforge/event/entity/living/LivingHurtEvent;getAmount()F"))
+    private static float ctnhmana$beforeArmor(float result, LivingEntity target, DamageSource source, float incoming) {
+        return source.is(CMDamageTypes.IS_SHROUD) ? Math.max(result, incoming) : result;
+    }
+
+    // 这里的 incoming 已扣除护甲和吸收生命值，不能再按最初的攻击面板补回。
+    @ModifyExpressionValue(method = "onLivingDamage", at = @At(value = "INVOKE",
+            target = "Lnet/minecraftforge/event/entity/living/LivingDamageEvent;getAmount()F"))
+    private static float ctnhmana$afterAbsorption(float result, LivingEntity target, DamageSource source, float incoming) {
+        float damage = source.is(CMDamageTypes.IS_SHROUD) ? Math.max(result, incoming) : result;
+        if (target instanceof Collapser collapser) damage = collapser.limitDamage(source, damage);
+        damage = NullDisguise.limitDamage(target, source, damage);
+        // 仅在最终伤害为正时给每个受伤目标叠一层，近战、突刺和子弹共用此入口。
+        if (damage > 0 && ShroudEntityEvents.isShroudAttack(source)) {
+            RealityDissociationEventHandler.applyDissociation(target, 0);
+        }
+        return damage;
+    }
+}

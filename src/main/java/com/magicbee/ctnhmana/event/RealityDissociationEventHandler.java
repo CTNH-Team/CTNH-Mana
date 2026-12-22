@@ -17,7 +17,7 @@ import com.magicbee.ctnhmana.registry.CMMobEffects;
  * 现实解离效果处理：
  * <ul>
  * <li>非自然回血量每级减少 10%。</li>
- * <li>大蜜蜂/皇家蜜蜂造成伤害时，给目标施加 3 秒现实解离；若已有则重置时长并提高 1 级。</li>
+ * <li>大蜜蜂、皇家蜜蜂和虚境生物共用叠层规则，每次提高 1 级并刷新至 3 秒。</li>
  * </ul>
  */
 @Mod.EventBusSubscriber(modid = CTNHMana.MODID, bus = Mod.EventBusSubscriber.Bus.FORGE)
@@ -29,7 +29,7 @@ public class RealityDissociationEventHandler {
     private static final int DISSOCIATION_DURATION = 3 * 20;
 
     /**
-     * 给目标施加一次现实解离：无则 0 级，有则等级 +1；无论何种情况都重置为 3 秒。
+     * 首次施加现实解离 I（amplifier 为 0），之后每次提高 1 级并刷新至 3 秒。
      *
      * @param target     被施加者
      * @param bonusLevel 额外叠加的等级（自爆用 +1，普通伤害 0）
@@ -46,7 +46,8 @@ public class RealityDissociationEventHandler {
 
     @SubscribeEvent
     public static void onLivingAttack(LivingAttackEvent event) {
-        if (event.getEntity().level().isClientSide) {
+        // 如果数据包把蜜蜂也标成虚境生物，只走最终伤害入口，避免重复叠层。
+        if (event.getEntity().level().isClientSide || ShroudEntityEvents.isShroudAttack(event.getSource())) {
             return;
         }
         Entity source = event.getSource().getEntity();

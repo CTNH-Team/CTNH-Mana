@@ -106,20 +106,24 @@ public class ZenithCondition extends RecipeCondition<ZenithCondition> {
     @CN("§d贯通(4)")
     @EN("贯通")
     static Lang zenith_level_4;
-    @CN("§5同调（5)")
+    @CN("§5同调(5)")
     @EN("同调")
     static Lang zenith_level_5;
     @CN("%s\n%s\n%s\n")
     @EN("%s\n%s\n%s\n")
     static Lang Zenith_tooltip_all;
-    Map<Integer, Lang> ZENITH_TIERS = Map.of(
-            -1, zenith_level_0,
-            0, zenith_level_0,
-            1, zenith_level_1,
-            2, zenith_level_2,
-            3, zenith_level_3,
-            4, zenith_level_4,
-            5, zenith_level_5);
+    /** 配方提示和矩阵界面共用接触等级的名称与颜色。 */
+    public static Component contactName(int tier) {
+        return switch (tier) {
+            case 1 -> zenith_level_1.translate();
+            case 2 -> zenith_level_2.translate();
+            case 3 -> zenith_level_3.translate();
+            case 4 -> zenith_level_4.translate();
+            case 5 -> zenith_level_5.translate();
+            default -> zenith_level_0.translate();
+        };
+    }
+
     Map<String, Lang> ZENITH_TYPES = Map.of(
             "GT", is_gt_tooltip,
             "BT", is_bt_tooltip,
@@ -131,7 +135,7 @@ public class ZenithCondition extends RecipeCondition<ZenithCondition> {
         if (isZenith) {
             if (ZenithType.equals("Blank") || tier <= 0) return is_zenith_tooltip.translate();
             return Zenith_tooltip_all.translate(is_zenith_tooltip.translate(), ZENITH_TYPES.get(ZenithType).translate(),
-                    zenith_level_tooltip.translate(ZENITH_TIERS.get(tier).translate()));
+                    zenith_level_tooltip.translate(contactName(tier)));
         }
         return null;
     }
@@ -141,7 +145,7 @@ public class ZenithCondition extends RecipeCondition<ZenithCondition> {
         var machine = recipeLogic.machine;
         if (machine instanceof ManaReactor mmachine) {
             if (isZenith) {
-                if (mmachine.Zenith_Enhanced == null) return false;
+                if (!mmachine.hasZenithEnvironment()) return false;
                 if (ZenithType.equals("Blank")) {
                     return true;
                 }

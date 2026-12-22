@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "ctnhmana:block/arcane_spinning_cogwheel"
+    },
+    "axis=x": {
+      "model": "ctnhmana:block/arcane_spinning_cogwheel",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z": {
+      "model": "ctnhmana:block/arcane_spinning_cogwheel",
+      "x": 90
+    }
+  }
+}

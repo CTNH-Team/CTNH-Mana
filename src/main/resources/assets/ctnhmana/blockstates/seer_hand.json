@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "axis_along_first=true,facing=south": {
+      "model": "ctnhmana:block/seer_hand/horizontal",
+      "x": 0,
+      "y": 0
+    },
+    "axis_along_first=false,facing=south": {
+      "model": "ctnhmana:block/seer_hand/vertical",
+      "x": 0,
+      "y": 0
+    },
+    "axis_along_first=true,facing=north": {
+      "model": "ctnhmana:block/seer_hand/horizontal",
+      "x": 0,
+      "y": 180
+    },
+    "axis_along_first=false,facing=north": {
+      "model": "ctnhmana:block/seer_hand/vertical",
+      "x": 0,
+      "y": 180
+    },
+    "axis_along_first=true,facing=west": {
+      "model": "ctnhmana:block/seer_hand/vertical",
+      "x": 0,
+      "y": 90
+    },
+    "axis_along_first=false,facing=west": {
+      "model": "ctnhmana:block/seer_hand/horizontal",
+      "x": 0,
+      "y": 90
+    },
+    "axis_along_first=true,facing=east": {
+      "model": "ctnhmana:block/seer_hand/vertical",
+      "x": 0,
+      "y": 270
+    },
+    "axis_along_first=false,facing=east": {
+      "model": "ctnhmana:block/seer_hand/horizontal",
+      "x": 0,
+      "y": 270
+    },
+    "axis_along_first=true,facing=up": {
+      "model": "ctnhmana:block/seer_hand/horizontal",
+      "x": 90,
+      "y": 0
+    },
+    "axis_along_first=false,facing=up": {
+      "model": "ctnhmana:block/seer_hand/vertical",
+      "x": 90,
+      "y": 0
+    },
+    "axis_along_first=true,facing=down": {
+      "model": "ctnhmana:block/seer_hand/horizontal",
+      "x": 270,
+      "y": 0
+    },
+    "axis_along_first=false,facing=down": {
+      "model": "ctnhmana:block/seer_hand/vertical",
+      "x": 270,
+      "y": 0
+    }
+  }
+}

@@ -4,6 +4,23 @@
   "compatibilityLevel": "JAVA_17",
   "refmap": "mixins.ctnhmana.refmap.json",
   "mixins": [
+    "create.ArmBlockEntityAccessor",
+    "create.DeployerBlockEntityMixin",
+    "create.DeployerFakePlayerAccessor",
+    "create.SeerBeltMixin",
+    "create.SeerDepotMixin",
+    "minecraft.ItemEntityAccessor",
+    "minecraft.ShroudArmorMixin",
+    "minecraft.NullAttackMixin",
+    "minecraft.NullBeeAccessor",
+    "minecraft.NullDeviceData",
+    "minecraft.NullShulkerMixin",
+    "ae2.GridNodeAccessor",
+    "ae2.InterferenceNodeMixin",
+    "ae2.TunnelCapacityMixin",
+    "ae2.TunnelPathingMixin",
+    "forge.ShroudDamageMixin",
+    "ae2.NetworkStorageMixin",
     "ae2.WirelessTerminalItemMixin",
     "ae2.WirelessTerminalMenuHostMixin",
     "ars.MixinEmiLecternRecipeHandler",
@@ -23,6 +40,8 @@
     "minecraft.EntityAccessor"
   ],
   "client": [
+    "create.ArmInteractionPointHandlerMixin",
+    "create.ArmRendererMixin"
   ],
   "minVersion": "0.1"
 }

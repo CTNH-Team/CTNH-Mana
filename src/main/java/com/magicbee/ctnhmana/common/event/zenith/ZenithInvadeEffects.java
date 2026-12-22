@@ -40,6 +40,7 @@ import java.util.List;
  * 虚境入侵效果：
  * <ul>
  * <li>常驻：AE 终端干扰</li>
+ * <li>每 10s 独立判定一次单体入侵，概率 25%</li>
  * <li>每 20s 随机 1 个轻微事件</li>
  * <li>每 44s 随机 1 个中度事件</li>
  * <li>每 77s 随机 1 个重度事件</li>
@@ -48,6 +49,7 @@ import java.util.List;
 public final class ZenithInvadeEffects {
 
     public static final int LIGHT_INTERVAL_TICKS = 20 * 20;
+    private static final int ENCOUNTER_INTERVAL_TICKS = 10 * 20;
     public static final int MEDIUM_INTERVAL_TICKS = 44 * 20;
     public static final int HEAVY_INTERVAL_TICKS = 77 * 20;
 
@@ -82,6 +84,11 @@ public final class ZenithInvadeEffects {
         long time = level.getGameTime();
         if (time <= 0) return;
 
+        if (time % ENCOUNTER_INTERVAL_TICKS == 0) {
+            for (ServerPlayer player : level.players()) {
+                if (level.random.nextInt(4) == 0) ZenithInvaders.spawn(level, player, 0);
+            }
+        }
         if (time % LIGHT_INTERVAL_TICKS == 0) {
             for (ServerPlayer player : level.players()) {
                 triggerLightEvent(level, player);
@@ -202,7 +209,12 @@ public final class ZenithInvadeEffects {
     // ================= 重度：每 77s 随机其一 =================
 
     private static void triggerHeavyEvent(ServerLevel level, ServerPlayer player) {
-        int pick = level.getRandom().nextInt(4);
+        int pick = level.getRandom().nextInt(7);
+        if (pick >= 4) {
+            if (ZenithInvaders.spawn(level, player, pick - 3)) return;
+            // 不具备生成条件时沿用原重度事件池。
+            pick = level.getRandom().nextInt(4);
+        }
         switch (pick) {
             case 0 -> spawnInvisibleCreepers(level, player);
             case 1 -> summonWardenAtHead(level, player);

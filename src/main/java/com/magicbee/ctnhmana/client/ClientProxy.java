@@ -43,6 +43,8 @@ public class ClientProxy extends CommonProxy {
     }
 
     public static void init() {
+        VoidArmRenderer.initModels();
+        SeerHandRenderer.initModels();
         DynamicRenderManager.register(CTNHMana.id("zenith_laser"), ZenithMatrixRender.TYPE);
         DynamicRenderManager.register(CTNHMana.id("eternal_garden"), EternalGardenRender.TYPE);
         DynamicRenderManager.register(CTNHMana.id("mana_condenser"), ManaCondenserRender.TYPE);
@@ -74,6 +76,9 @@ public class ClientProxy extends CommonProxy {
     @SubscribeEvent
     public void onRegisterLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
         CMModelLayers.init();
+        event.registerLayerDefinition(CMModelLayers.NULL_BODY.LAYER_LOCATION, CMModelLayers.NULL_BODY.createBodyLayer);
+        event.registerLayerDefinition(CMModelLayers.COLLAPSE.LAYER_LOCATION, CMModelLayers.COLLAPSE.createBodyLayer);
+        event.registerLayerDefinition(CMModelLayers.COLLAPSER.LAYER_LOCATION, CMModelLayers.COLLAPSER.createBodyLayer);
     }
 
     /**

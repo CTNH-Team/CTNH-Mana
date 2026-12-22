@@ -43,6 +43,18 @@ public class ManaMultiBlockMachine extends RecipeElectricMultiblockMachine {
     @Getter
     @Nullable
     public ZenithMatrixMachine Zenith_Enhanced = null;
+    @DescSynced
+    private boolean instrumentEnvironment;
+
+    // 圣械只提供虚境环境，不冒充天顶矩阵本体。
+    void setInstrumentEnvironment(boolean active) {
+        instrumentEnvironment = active;
+    }
+
+    public boolean hasZenithEnvironment() {
+        return Zenith_Enhanced != null || instrumentEnvironment;
+    }
+
     public Map<String, Integer> ManaLevel = new HashMap<>();
     public List<String> LevelName = Arrays.asList("BT", "BM", "ARS", "GT"); // Waiting for NANE CHANGING
     public ManaData Manadata;

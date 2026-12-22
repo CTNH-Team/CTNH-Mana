@@ -22,6 +22,7 @@ import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import com.magicbee.ctnhmana.CMConfig;
 import com.magicbee.ctnhmana.CTNHMana;
 import com.magicbee.ctnhmana.client.ponder.CTNHManaPonderPlugin;
+import com.magicbee.ctnhmana.common.machine.miner.DisplacementMiner;
 import com.magicbee.ctnhmana.data.CMDatagen;
 import com.magicbee.ctnhmana.networking.packets.CMNetworking;
 import com.magicbee.ctnhmana.registry.*;
@@ -52,6 +53,7 @@ public class CommonProxy {
 
         CMEntities.init();
         CMCreativeModeTabs.init();
+        CMKinetics.init();
         CTNHMana.REGISTRATE.registerRegistrate();
         CMDatagen.init();
         // CMRecipes.init(modEventBus);
@@ -88,6 +90,7 @@ public class CommonProxy {
 
     @SubscribeEvent
     public void onCommonSetup(FMLCommonSetupEvent event) {
+        event.enqueueWork(DisplacementMiner::registerChunkValidation);
         CMNetworking.init();
     }
 
