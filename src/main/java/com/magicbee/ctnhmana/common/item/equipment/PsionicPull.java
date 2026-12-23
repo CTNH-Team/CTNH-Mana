@@ -69,16 +69,19 @@ public final class PsionicPull {
         int max = min + size - 1;
         for (var cursor : BlockPos.betweenClosed(center.offset(min, min, min), center.offset(max, max, max))) {
             if (level.isOutsideBuildHeight(cursor) || !level.getWorldBorder().isWithinBounds(cursor) ||
-                    (!loadChunks && !level.hasChunkAt(cursor))) continue;
+                    (!loadChunks && !level.hasChunkAt(cursor)))
+                continue;
             var state = level.getBlockState(cursor);
             if (!matches.test(state) || state.getDestroySpeed(level, cursor) < 0 ||
-                    state.hasBlockEntity() || level.getBlockEntity(cursor) != null) continue;
+                    state.hasBlockEntity() || level.getBlockEntity(cursor) != null)
+                continue;
 
             // 迭代器复用坐标，交给领地保护等事件监听器前先固定位置。
             var pos = cursor.immutable();
             if (!level.mayInteract(player, pos) || player.blockActionRestricted(level, pos, mode) ||
                     ForgeHooks.onBlockBreakEvent(level, mode, player, pos) == -1 ||
-                    level.getBlockState(pos) != state) continue;
+                    level.getBlockState(pos) != state)
+                continue;
 
             // 沿用大型数字矿机的掉落上下文。玩家采掘钩子可能在倍率结算前把原始掉落送入背包。
             var loot = new LootParams.Builder(level)

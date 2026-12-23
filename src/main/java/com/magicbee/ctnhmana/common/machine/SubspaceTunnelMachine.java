@@ -76,6 +76,7 @@ public class SubspaceTunnelMachine extends MetaMachine implements IMachineLife, 
     private long expires;
     @Persisted
     private final CustomItemStackHandler slot = new CustomItemStackHandler() {
+
         @Override
         public int getSlotLimit(int index) {
             return 1;
@@ -121,7 +122,8 @@ public class SubspaceTunnelMachine extends MetaMachine implements IMachineLife, 
                                    InteractionHand hand, BlockHitResult hit) {
         var held = player.getItemInHand(hand);
         if (hit.getDirection() != Direction.UP || !shouldOpenUI(player, hand, hit) ||
-                (!held.isEmpty() && !slot.isItemValid(0, held))) return InteractionResult.PASS;
+                (!held.isEmpty() && !slot.isItemValid(0, held)))
+            return InteractionResult.PASS;
         if (!world.isClientSide) {
             if (held.isEmpty()) player.setItemInHand(hand, slot.extractItem(0, 1, false));
             else if (slot.insertItem(0, held.copyWithCount(1), false).isEmpty()) held.shrink(1);
@@ -134,7 +136,8 @@ public class SubspaceTunnelMachine extends MetaMachine implements IMachineLife, 
         var display = new WidgetGroup(7, 19, 132, 54);
         display.setBackground(GuiTextures.DISPLAY);
         display.addWidget(new ComponentPanelWidget(5, 5, lines -> {
-            lines.add((slot.getStackInSlot(0).isEmpty() ? emptySlot : bridge == null ? disconnected : linked).translate());
+            lines.add((slot.getStackInSlot(0).isEmpty() ? emptySlot : bridge == null ? disconnected : linked)
+                    .translate());
             lines.add(remaining.translate(Math.max(0, expires - getLevel().getGameTime() + 19) / 20));
             lines.add(supply.translate());
         }).setMaxWidthLimit(122));
@@ -164,7 +167,8 @@ public class SubspaceTunnelMachine extends MetaMachine implements IMachineLife, 
         var state = getBlockState();
         boolean occupied = !slot.getStackInSlot(0).isEmpty();
         if (state.getValue(SubspaceTunnelBlock.OCCUPIED) != occupied) {
-            server.setBlock(worldPosition, state.setValue(SubspaceTunnelBlock.OCCUPIED, occupied), Block.UPDATE_CLIENTS);
+            server.setBlock(worldPosition, state.setValue(SubspaceTunnelBlock.OCCUPIED, occupied),
+                    Block.UPDATE_CLIENTS);
         }
         long now = server.getGameTime();
         if (now >= expires || owner == null) {
@@ -175,7 +179,8 @@ public class SubspaceTunnelMachine extends MetaMachine implements IMachineLife, 
         }
         // 在首次服务端 tick 创建节点，避免区块尚未加载完成就触发邻接检查。
         if (managed == null) {
-            managed = GridHelper.createManagedNode((SubspaceTunnelBlockEntity) getHolder(), (tunnel, node) -> markDirty())
+            managed = GridHelper
+                    .createManagedNode((SubspaceTunnelBlockEntity) getHolder(), (tunnel, node) -> markDirty())
                     .setInWorldNode(true).setExposedOnSides(EnumSet.allOf(Direction.class))
                     .setFlags(GridFlags.DENSE_CAPACITY).setIdlePowerUsage(0)
                     .setVisualRepresentation(getBlockState().getBlock());

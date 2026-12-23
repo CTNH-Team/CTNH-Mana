@@ -19,8 +19,11 @@ public abstract class InterferenceNodeMixin {
         if (NullInterference.blocked((InWorldGridNode) (Object) this)) cir.setReturnValue(false);
     }
 
-    @Inject(method = "findInWorldConnections", at = @At(value = "INVOKE",
-            target = "Lappeng/me/InWorldGridNode;cleanupConnections()V", shift = At.Shift.AFTER), cancellable = true)
+    @Inject(method = "findInWorldConnections",
+            at = @At(value = "INVOKE",
+                     target = "Lappeng/me/InWorldGridNode;cleanupConnections()V",
+                     shift = At.Shift.AFTER),
+            cancellable = true)
     private void ctnhmana$isolate(CallbackInfo ci) {
         if (NullInterference.blocked((InWorldGridNode) (Object) this)) ci.cancel();
     }

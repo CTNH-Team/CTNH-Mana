@@ -51,7 +51,8 @@ public enum AuraType {
             // 升阶立即覆盖较弱的急迫，同级只在即将过期时续期。
             if (existing != null && (existing.getAmplifier() > amplifier ||
                     (existing.getAmplifier() == amplifier &&
-                            (existing.isInfiniteDuration() || existing.getDuration() > 10)))) return;
+                            (existing.isInfiniteDuration() || existing.getDuration() > 10))))
+                return;
             player.addEffect(new MobEffectInstance(MobEffects.DIG_SPEED, 20, amplifier, true, false, true));
         }
     };

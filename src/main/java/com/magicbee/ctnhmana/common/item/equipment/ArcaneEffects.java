@@ -37,7 +37,8 @@ final class ArcaneEffects {
         boolean changed = false;
         for (var pos : BlockPos.betweenClosed(center.offset(-2, -2, -2), center.offset(2, 2, 2))) {
             if (!level.hasChunkAt(pos) || !(level.getBlockEntity(pos) instanceof IMachineBlockEntity holder) ||
-                    !(holder.getMetaMachine() instanceof IRecipeLogicMachine machine)) continue;
+                    !(holder.getMetaMachine() instanceof IRecipeLogicMachine machine))
+                continue;
             var logic = machine.getRecipeLogic();
             int remaining = logic.getDuration() - logic.getProgress();
             if (!logic.isWorking() || logic.getLastRecipe() == null || remaining <= 0) continue;
@@ -50,7 +51,8 @@ final class ArcaneEffects {
 
     static boolean miningStorm(ServerPlayer player, int saturationLevel) {
         boolean haste = player.addEffect(new MobEffectInstance(MobEffects.DIG_SPEED, 30 * 20, 9));
-        boolean saturation = player.addEffect(new MobEffectInstance(MobEffects.SATURATION, 30 * 20, saturationLevel - 1));
+        boolean saturation = player
+                .addEffect(new MobEffectInstance(MobEffects.SATURATION, 30 * 20, saturationLevel - 1));
         return haste || saturation;
     }
 

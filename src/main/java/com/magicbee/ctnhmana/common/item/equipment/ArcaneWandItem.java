@@ -263,7 +263,8 @@ public class ArcaneWandItem extends Item implements HeldItemUIFactory.IHeldItemU
     public static void select(ServerPlayer player, UUID wand, String skillId) {
         var stack = player.getMainHandItem();
         if (!(stack.getItem() instanceof ArcaneWandItem) || !ownedBy(stack, player) ||
-                !wand.equals(id(stack)) || !hasLoadout(stack)) return;
+                !wand.equals(id(stack)) || !hasLoadout(stack))
+            return;
         var skill = ArcaneSkill.byId(skillId);
         if (skill == null || !activeSkills(stack).contains(skill)) return;
         stack.getOrCreateTag().putString(SELECTED, skill.id);
@@ -275,17 +276,20 @@ public class ArcaneWandItem extends Item implements HeldItemUIFactory.IHeldItemU
     public static boolean confirm(ServerPlayer player, UUID wand, List<ArcaneSkill> draft) {
         var stack = player.getMainHandItem();
         if (!(stack.getItem() instanceof ArcaneWandItem) || !ownedBy(stack, player) ||
-                wand == null || !wand.equals(id(stack))) return false;
+                wand == null || !wand.equals(id(stack)))
+            return false;
         // 服务端按绑定者的解锁次数复核替换权限，客户端的可编辑标记只用于界面。
         long version = ArcaneWandData.get(player.serverLevel()).unlockVersion(player.getUUID());
         var tag = stack.getOrCreateTag();
         List<ArcaneSkill> fixed = tag.getLong(LOCK_VERSION) < version ? List.of() : equipped(stack);
         if (!fixed.isEmpty() && (!upgraded(stack) || draft.size() <= fixed.size() ||
-                !draft.subList(0, fixed.size()).equals(fixed))) return false;
+                !draft.subList(0, fixed.size()).equals(fixed)))
+            return false;
         var active = draft.stream().filter(skill -> skill.active).toList();
         if (active.isEmpty() || active.size() > slots(stack, true) ||
                 draft.size() - active.size() > slots(stack, false) ||
-                draft.stream().distinct().count() != draft.size()) return false;
+                draft.stream().distinct().count() != draft.size())
+            return false;
         for (var skill : draft.subList(fixed.size(), draft.size())) {
             if (!meetsRequirement(player, skill)) return false;
         }
@@ -309,7 +313,8 @@ public class ArcaneWandItem extends Item implements HeldItemUIFactory.IHeldItemU
     @Override
     public void inventoryTick(ItemStack stack, Level level, Entity entity, int slot, boolean selected) {
         if (!(entity instanceof ServerPlayer player) || player.tickCount % 20 != 0 ||
-                !player.isAlive() || player.isSpectator()) return;
+                !player.isAlive() || player.isSpectator())
+            return;
         if (stack.hasTag() && stack.getTag().hasUUID(OWNER) && !ownedBy(stack, player)) return;
         refreshWand(stack, player.serverLevel());
         if (!hasLoadout(stack) || !ownedBy(stack, player)) return;

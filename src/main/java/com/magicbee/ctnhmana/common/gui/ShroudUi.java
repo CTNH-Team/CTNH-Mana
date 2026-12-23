@@ -51,11 +51,11 @@ public class ShroudUi implements IFancyUIProvider {
 
     // 图标按等级和列排列，前三级的说明与虚境.md 同序。
     private static final Item[][] EFFECTS = {
-        { Items.AMETHYST_SHARD, Items.SPYGLASS, Items.ENDER_PEARL, Items.BOOK },
-        { Items.GHAST_TEAR, Items.BLAZE_POWDER, Items.GOLDEN_APPLE, Items.COMPASS },
-        { Items.BLAZE_ROD, Items.ECHO_SHARD, Items.NETHER_STAR, Items.DIAMOND },
-        { Items.ENDER_EYE, Items.TOTEM_OF_UNDYING, Items.BEACON, Items.ELYTRA },
-        { Items.END_CRYSTAL, Items.DRAGON_EGG, Items.ENCHANTED_BOOK, Items.NETHERITE_INGOT }
+            { Items.AMETHYST_SHARD, Items.SPYGLASS, Items.ENDER_PEARL, Items.BOOK },
+            { Items.GHAST_TEAR, Items.BLAZE_POWDER, Items.GOLDEN_APPLE, Items.COMPASS },
+            { Items.BLAZE_ROD, Items.ECHO_SHARD, Items.NETHER_STAR, Items.DIAMOND },
+            { Items.ENDER_EYE, Items.TOTEM_OF_UNDYING, Items.BEACON, Items.ELYTRA },
+            { Items.END_CRYSTAL, Items.DRAGON_EGG, Items.ENCHANTED_BOOK, Items.NETHERITE_INGOT }
     };
 
     @CN("虚境探索")
@@ -637,7 +637,8 @@ public class ShroudUi implements IFancyUIProvider {
             var rune = ZenithMatrixMachine.thirdTierMaterial();
             int size = Math.max(10, Math.min(w / 9, h / 10));
             addWidget(new ImageWidget(w / 8, h * 83 / 100 - size / 2, size, size, new ItemStackTexture(rune))
-                    .setHoverTooltips(rune.getDescription().copy().append(" × " + ZenithMatrixMachine.ASCENSION_AMOUNT)));
+                    .setHoverTooltips(
+                            rune.getDescription().copy().append(" × " + ZenithMatrixMachine.ASCENSION_AMOUNT)));
             label(this, w * 57 / 100, h * 83 / 100, w * 2 / 3, font * 0.8f, SILVER,
                     () -> rune.getDescription().getString() + "  " +
                             counter(machine.submittedAmount(rune), ZenithMatrixMachine.ASCENSION_AMOUNT));

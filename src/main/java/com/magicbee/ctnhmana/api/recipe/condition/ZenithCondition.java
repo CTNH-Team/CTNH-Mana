@@ -112,6 +112,7 @@ public class ZenithCondition extends RecipeCondition<ZenithCondition> {
     @CN("%s\n%s\n%s\n")
     @EN("%s\n%s\n%s\n")
     static Lang Zenith_tooltip_all;
+
     /** 配方提示和矩阵界面共用接触等级的名称与颜色。 */
     public static Component contactName(int tier) {
         return switch (tier) {

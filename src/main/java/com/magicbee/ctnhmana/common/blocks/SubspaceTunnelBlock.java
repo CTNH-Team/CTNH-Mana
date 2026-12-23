@@ -4,7 +4,6 @@ import com.gregtechceu.gtceu.api.block.MetaMachineBlock;
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
 
-import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -63,7 +62,8 @@ public class SubspaceTunnelBlock extends MetaMachineBlock {
         if (level.isOutsideBuildHeight(pos) || !level.getWorldBorder().isWithinBounds(pos) ||
                 !level.hasChunkAt(pos) || !level.isEmptyBlock(pos) || !level.mayInteract(player, pos) ||
                 !player.mayUseItemAt(pos, face, context.getItemInHand()) ||
-                !level.isUnobstructed(state, pos, CollisionContext.empty())) return false;
+                !level.isUnobstructed(state, pos, CollisionContext.empty()))
+            return false;
 
         // onItemUseFirst 早于普通方块放置逻辑，主动通知领地保护，拒绝放置时不扣费。
         var snapshot = BlockSnapshot.create(level.dimension(), level, pos);

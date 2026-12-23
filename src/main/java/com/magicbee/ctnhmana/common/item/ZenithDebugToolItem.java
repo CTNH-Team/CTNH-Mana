@@ -119,15 +119,16 @@ public class ZenithDebugToolItem extends Item implements HeldItemUIFactory.IHeld
                 new TextTexture(() -> Component.translatableWithFallback(toggle.key(), "开启 / 关闭").getString())),
                 click -> {
                     if (click.isRemote || !(player.level() instanceof ServerLevel level) ||
-                            !holder.getHeld().is(this)) return;
+                            !holder.getHeld().is(this))
+                        return;
                     // 调试开关不触发入侵、不给予等级，也不删除已经取得的接触记录。
                     var data = ManaData.getOrCreate(level);
                     data.setZenithOpen(!data.isZenithOpen());
                 }).setHoverTexture(new ColorBorderTexture(2, 0xFFFFD681)));
         ui.widget(new ImageWidget(12, 40, 246, 1, new ColorRectTexture(0xFFB69251)));
-        ui.widget(new ImageWidget(12, 44, 246, 12, new TextTexture(() ->
-                Component.translatableWithFallback(paths.key(), "超主等级 · 当前维度共享").getString())
-                .setColor(0xFFFFD681)));
+        ui.widget(new ImageWidget(12, 44, 246, 12,
+                new TextTexture(() -> Component.translatableWithFallback(paths.key(), "超主等级 · 当前维度共享").getString())
+                        .setColor(0xFFFFD681)));
         for (int i = 0; i < ManaData.PATHS.size(); i++) {
             String type = ManaData.PATHS.get(i);
             int y = 58 + i * 19;
@@ -161,7 +162,8 @@ public class ZenithDebugToolItem extends Item implements HeldItemUIFactory.IHeld
         var button = new ButtonWidget(x, y, 25, 16, new GuiTextureGroup(
                 new ColorRectTexture(0xFF283051), new ColorBorderTexture(1, 0xFFB69251),
                 new TextTexture(delta > 0 ? "+" : "-")), click -> {
-                    if (click.isRemote || !(player instanceof ServerPlayer server) || !holder.getHeld().is(this)) return;
+                    if (click.isRemote || !(player instanceof ServerPlayer server) || !holder.getHeld().is(this))
+                        return;
                     // 调试只改当前维度的指定路线，不执行升华流程。
                     var data = ManaData.getOrCreate(server.serverLevel());
                     int old = data.get().getOrDefault(type, 0);

@@ -186,7 +186,8 @@ public final class PsionicAuraManager extends SavedData {
                 if (entity.isRemoved() || !(entity instanceof IMachineBlockEntity holder)) continue;
                 var machine = holder.getMetaMachine();
                 if (machine == null || machine instanceof IMultiPart ||
-                        (machine instanceof IMultiController controller && !controller.isFormed())) continue;
+                        (machine instanceof IMultiController controller && !controller.isFormed()))
+                    continue;
                 var block = entity.getBlockPos();
                 var aura = data.influenceAt(block.getX(), block.getZ());
                 if (aura != null && aura.type() == type && ++machines >= AscensionSurvey.MACHINE_GOAL) break;

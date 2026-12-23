@@ -62,7 +62,8 @@ public class CollapserRenderer extends EntityRenderer<Collapser> {
         model.animate(stride, Mth.sin(mob.getAttackAnim(partial) * Mth.PI),
                 (float) Math.toRadians(mob.getViewXRot(partial)),
                 age >= 0 ? 0 : (float) Math.toRadians(Mth.wrapDegrees(headYaw - bodyYaw)), lean);
-        model.draw(pose, buffers, light, LivingEntityRenderer.getOverlayCoords(mob, 0), age >= 0 ? flash : blink, flash, 1);
+        model.draw(pose, buffers, light, LivingEntityRenderer.getOverlayCoords(mob, 0), age >= 0 ? flash : blink, flash,
+                1);
         pose.popPose();
         super.render(mob, yaw, partial, pose, buffers, light);
     }

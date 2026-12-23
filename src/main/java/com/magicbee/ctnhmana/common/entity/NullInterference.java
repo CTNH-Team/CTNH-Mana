@@ -79,8 +79,8 @@ public final class NullInterference {
                     var machine = working(device);
                     int reward = device instanceof ControllerBlockEntity ? 100 :
                             machine instanceof IMultiController ? 80 :
-                            device instanceof PatternProviderBlockEntity ? 60 :
-                            machine != null ? 40 : device instanceof IInWorldGridNodeHost ? 20 : 0;
+                                    device instanceof PatternProviderBlockEntity ? 60 :
+                                            machine != null ? 40 : device instanceof IInWorldGridNodeHost ? 20 : 0;
                     if (reward > 0) result.add(new Candidate(device, reward));
                 }
             }

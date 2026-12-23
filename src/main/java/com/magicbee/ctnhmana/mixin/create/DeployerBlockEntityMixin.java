@@ -14,8 +14,10 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
 public abstract class DeployerBlockEntityMixin {
 
     // 只平移交互坐标与射线原点，保留 Create 的朝向、模拟玩家、权限和动作时序。
-    @ModifyArg(method = "tick", index = 2, at = @At(value = "INVOKE",
-            target = "Lcom/simibubi/create/content/kinetics/deployer/DeployerHandler;shouldActivate(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/Direction;)Z"))
+    @ModifyArg(method = "tick",
+               index = 2,
+               at = @At(value = "INVOKE",
+                        target = "Lcom/simibubi/create/content/kinetics/deployer/DeployerHandler;shouldActivate(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/Direction;)Z"))
     private BlockPos ctnhmana$checkTarget(BlockPos original) {
         return (Object) this instanceof SeerHandBlockEntity hand ? hand.target() : original;
     }
@@ -25,8 +27,10 @@ public abstract class DeployerBlockEntityMixin {
         return (Object) this instanceof SeerHandBlockEntity hand ? hand.target() : original;
     }
 
-    @ModifyArg(method = { "start", "activate" }, index = 0, at = @At(value = "INVOKE",
-            target = "Lnet/createmod/catnip/math/VecHelper;getCenterOf(Lnet/minecraft/core/Vec3i;)Lnet/minecraft/world/phys/Vec3;"))
+    @ModifyArg(method = { "start", "activate" },
+               index = 0,
+               at = @At(value = "INVOKE",
+                        target = "Lnet/createmod/catnip/math/VecHelper;getCenterOf(Lnet/minecraft/core/Vec3i;)Lnet/minecraft/world/phys/Vec3;"))
     private Vec3i ctnhmana$shiftOrigin(Vec3i original) {
         return (Object) this instanceof SeerHandBlockEntity hand ? hand.getBlockPos().offset(hand.offset()) : original;
     }

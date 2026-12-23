@@ -90,7 +90,8 @@ public final class NullDisguise {
     @SubscribeEvent
     public static void tick(LivingEvent.LivingTickEvent event) {
         if (!(event.getEntity() instanceof Mob mob) || !(mob.level() instanceof ServerLevel level) ||
-                !masked(mob) || !mob.isAlive()) return;
+                !masked(mob) || !mob.isAlive())
+            return;
         mob.clearFire();
         mob.setAirSupply(mob.getMaxAirSupply());
         var data = mob.getPersistentData();

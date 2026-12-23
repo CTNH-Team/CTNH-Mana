@@ -17,7 +17,8 @@ import tech.vixhentx.mcmod.ctnhlib.langprovider.Lang;
 
 public final class CMDamageTypes {
 
-    public static final ResourceKey<DamageType> SHROUD = ResourceKey.create(Registries.DAMAGE_TYPE, CTNHMana.id("shroud"));
+    public static final ResourceKey<DamageType> SHROUD = ResourceKey.create(Registries.DAMAGE_TYPE,
+            CTNHMana.id("shroud"));
     public static final TagKey<DamageType> IS_SHROUD = TagKey.create(Registries.DAMAGE_TYPE, CTNHMana.id("is_shroud"));
 
     private CMDamageTypes() {}

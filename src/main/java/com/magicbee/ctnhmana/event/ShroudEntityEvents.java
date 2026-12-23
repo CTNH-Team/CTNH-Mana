@@ -20,8 +20,8 @@ import com.magicbee.ctnhmana.registry.CMDamageTypes;
 @Mod.EventBusSubscriber(modid = CTNHMana.MODID)
 public final class ShroudEntityEvents {
 
-    public static final TagKey<EntityType<?>> SHROUD_ENTITY =
-            TagKey.create(Registries.ENTITY_TYPE, CTNHMana.id("shroud_entity"));
+    public static final TagKey<EntityType<?>> SHROUD_ENTITY = TagKey.create(Registries.ENTITY_TYPE,
+            CTNHMana.id("shroud_entity"));
 
     private ShroudEntityEvents() {}
 

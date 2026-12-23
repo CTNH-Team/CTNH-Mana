@@ -31,7 +31,8 @@ public abstract class NetworkStorageMixin {
     private void ctnhmana$unpackOrb(AEKey what, long amount, Actionable mode, IActionSource source,
                                     CallbackInfoReturnable<Long> result) {
         if (mountsInUse || amount <= 0 || !(what instanceof AEItemKey item) ||
-                !(item.getItem() instanceof CompressionOrbItem)) return;
+                !(item.getItem() instanceof CompressionOrbItem))
+            return;
 
         var drops = CompressionOrbItem.contents(item.toStack());
         if (drops.isEmpty()) return;

@@ -47,7 +47,8 @@ final class MinerLink implements IActionHost, QuantumEndpoint {
     void connect(ServerLevel level) {
         var target = findBridge(level, machine.singularity.getStackInSlot(0));
         if (target != null && bridge == target && managed != null && managed.getNode().getConnections().stream()
-                .anyMatch(edge -> edge.getOtherSide(managed.getNode()) == bridge)) return;
+                .anyMatch(edge -> edge.getOtherSide(managed.getNode()) == bridge))
+            return;
         disconnect();
         if (target == null) return;
         managed = GridHelper.createManagedNode(this, (link, node) -> link.machine.markDirty())

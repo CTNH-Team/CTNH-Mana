@@ -97,7 +97,8 @@ public class SaberWandItem extends WandOfTheForestItem {
     public static Optional<BlockPos> seerSource(ItemStack stack, Level level) {
         var tag = stack.getTag();
         if (tag == null || !tag.contains(SEER_SOURCE) ||
-                !level.dimension().location().toString().equals(tag.getString(SEER_DIMENSION))) return Optional.empty();
+                !level.dimension().location().toString().equals(tag.getString(SEER_DIMENSION)))
+            return Optional.empty();
         return Optional.of(BlockPos.of(tag.getLong(SEER_SOURCE)));
     }
 

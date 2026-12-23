@@ -73,12 +73,15 @@ final class MinerDisplacement {
             var pos = new BlockPos(origin.getX() + dx * 7, y + (i % 2 == 0 ? sign : -sign) * offset,
                     origin.getZ() + dz * 7);
             if (pos.getY() < level.getMinBuildHeight() + 3 || pos.getY() >= level.getMaxBuildHeight() - 3 ||
-                    !level.getWorldBorder().isWithinBounds(pos)) continue;
+                    !level.getWorldBorder().isWithinBounds(pos))
+                continue;
             var state = level.getBlockState(pos);
             if (state.hasBlockEntity() || !state.getFluidState().isEmpty() || state.getDestroySpeed(level, pos) < 0 ||
-                    state.is(Tags.Blocks.ORES)) continue;
+                    state.is(Tags.Blocks.ORES))
+                continue;
             if (!state.isAir() && !state.is(BlockTags.BASE_STONE_OVERWORLD) && !state.is(BlockTags.BASE_STONE_NETHER) &&
-                    !state.is(Blocks.END_STONE) && !state.is(Blocks.DIRT) && !state.is(Blocks.GRAVEL)) continue;
+                    !state.is(Blocks.END_STONE) && !state.is(Blocks.DIRT) && !state.is(Blocks.GRAVEL))
+                continue;
             if (mayBreak(machine, level, pos) && level.getBlockState(pos) == state) return pos;
         }
         return null;
@@ -109,7 +112,8 @@ final class MinerDisplacement {
         boolean committed = false;
         try {
             if (MinecraftForge.EVENT_BUS.post(new BlockEvent.EntityPlaceEvent(snapshot, level.getBlockState(to.below()),
-                    actor(machine, level)))) return false;
+                    actor(machine, level))))
+                return false;
             if (!(MetaMachine.getMachine(level, to) instanceof DisplacementMiner next)) return false;
             next.getHolder().self().load(saved);
             next.markDirty();

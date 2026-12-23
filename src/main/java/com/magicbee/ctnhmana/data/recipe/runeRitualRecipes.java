@@ -6,10 +6,8 @@ import com.gregtechceu.gtceu.api.item.tool.ToolHelper;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
 
 import net.minecraft.data.recipes.FinishedRecipe;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.common.Tags;
-import net.minecraftforge.registries.ForgeRegistries;
 
 import com.magicbee.ctnhmana.data.recipe.builder.botania.RuneRitualRecipeBuilder;
 import com.magicbee.ctnhmana.registry.CMBlocks;
@@ -167,31 +165,31 @@ public class runeRitualRecipes {
 
         // TODO: 待迁移CTNH Astral
         /*
-        RuneRitualRecipeBuilder.builder("starlight_rune")
-                .center(BROKEN_RUNE.asItem())
-                .runex(QUANTUM_STAR.asItem(), 0, -4)
-                .runez(QUANTUM_STAR.asItem(), -3, -0)
-                .runez(ForgeRegistries.ITEMS.getValue(new ResourceLocation("ad_astra:mars_stone")), -1, 0)
-                .runez(ForgeRegistries.ITEMS.getValue(new ResourceLocation("ad_astra:mars_stone")), -5, 0)
-                .runez(ForgeRegistries.ITEMS.getValue(new ResourceLocation("ad_astra:moon_cobblestone")), -2, 0)
-                .runez(ForgeRegistries.ITEMS.getValue(new ResourceLocation("ad_astra:moon_cobblestone")), -4, 0)
-                .runez(ForgeRegistries.ITEMS.getValue(new ResourceLocation("deep_aether:sterling_aercloud")), 1, -4)
-                .runez(HOLLOW_OAK_SAPLING.get().asItem(), 1, 4)
-                .rune(HOLLOW_OAK_SAPLING.get().asItem(), 0, 3)
-                .rune(HOLLOW_OAK_SAPLING.get().asItem(), 0, 5)
-                .rune(ForgeRegistries.ITEMS.getValue(new ResourceLocation("deep_aether:sterling_aercloud")), 0, -3)
-                .rune(ForgeRegistries.ITEMS.getValue(new ResourceLocation("deep_aether:sterling_aercloud")), 0, -5)
-                .rune4(ForgeRegistries.ITEMS.getValue(new ResourceLocation("ad_astra:mars_stone")), -2, 1)
-                .rune4(ForgeRegistries.ITEMS.getValue(new ResourceLocation("ad_astra:mars_stone")), -3, 2)
-                .rune4(ForgeRegistries.ITEMS.getValue(new ResourceLocation("ad_astra:mars_stone")), -4, 1)
-                .rune4(ForgeRegistries.ITEMS.getValue(new ResourceLocation("ad_astra:moon_cobblestone")), -3, 1)
-                .input(Zenith_essence.getBucket())
-                .input(Zenith_essence.getBucket())
-                .input(Zenith_essence.getBucket())
-                .output(STARLIGHT_RUNE.asItem())
-                .mana(500000)
-                .save(provider);
-        */
+         * RuneRitualRecipeBuilder.builder("starlight_rune")
+         * .center(BROKEN_RUNE.asItem())
+         * .runex(QUANTUM_STAR.asItem(), 0, -4)
+         * .runez(QUANTUM_STAR.asItem(), -3, -0)
+         * .runez(ForgeRegistries.ITEMS.getValue(new ResourceLocation("ad_astra:mars_stone")), -1, 0)
+         * .runez(ForgeRegistries.ITEMS.getValue(new ResourceLocation("ad_astra:mars_stone")), -5, 0)
+         * .runez(ForgeRegistries.ITEMS.getValue(new ResourceLocation("ad_astra:moon_cobblestone")), -2, 0)
+         * .runez(ForgeRegistries.ITEMS.getValue(new ResourceLocation("ad_astra:moon_cobblestone")), -4, 0)
+         * .runez(ForgeRegistries.ITEMS.getValue(new ResourceLocation("deep_aether:sterling_aercloud")), 1, -4)
+         * .runez(HOLLOW_OAK_SAPLING.get().asItem(), 1, 4)
+         * .rune(HOLLOW_OAK_SAPLING.get().asItem(), 0, 3)
+         * .rune(HOLLOW_OAK_SAPLING.get().asItem(), 0, 5)
+         * .rune(ForgeRegistries.ITEMS.getValue(new ResourceLocation("deep_aether:sterling_aercloud")), 0, -3)
+         * .rune(ForgeRegistries.ITEMS.getValue(new ResourceLocation("deep_aether:sterling_aercloud")), 0, -5)
+         * .rune4(ForgeRegistries.ITEMS.getValue(new ResourceLocation("ad_astra:mars_stone")), -2, 1)
+         * .rune4(ForgeRegistries.ITEMS.getValue(new ResourceLocation("ad_astra:mars_stone")), -3, 2)
+         * .rune4(ForgeRegistries.ITEMS.getValue(new ResourceLocation("ad_astra:mars_stone")), -4, 1)
+         * .rune4(ForgeRegistries.ITEMS.getValue(new ResourceLocation("ad_astra:moon_cobblestone")), -3, 1)
+         * .input(Zenith_essence.getBucket())
+         * .input(Zenith_essence.getBucket())
+         * .input(Zenith_essence.getBucket())
+         * .output(STARLIGHT_RUNE.asItem())
+         * .mana(500000)
+         * .save(provider);
+         */
 
         RuneRitualRecipeBuilder.builder("starlight_rune_from_proliferation")
                 .center(PROLIFERATION_RUNE.asItem())

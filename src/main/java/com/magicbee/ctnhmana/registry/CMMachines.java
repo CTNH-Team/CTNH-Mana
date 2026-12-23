@@ -30,8 +30,8 @@ import com.magicbee.ctnhmana.CTNHMana;
 import com.magicbee.ctnhmana.client.render.StarCakeMachineBERProvider;
 import com.magicbee.ctnhmana.common.DigitalWosMachine;
 import com.magicbee.ctnhmana.common.blockentity.SubspaceTunnelBlockEntity;
-import com.magicbee.ctnhmana.common.blocks.SubspaceTunnelBlock;
 import com.magicbee.ctnhmana.common.blockentity.machine.FlowerCakeBlockEntity;
+import com.magicbee.ctnhmana.common.blocks.SubspaceTunnelBlock;
 import com.magicbee.ctnhmana.common.item.FlowerCakeItem;
 import com.magicbee.ctnhmana.common.machine.FlowerCakeBlock;
 import com.magicbee.ctnhmana.common.machine.FlowerCakeMachine;
@@ -103,8 +103,8 @@ public class CMMachines {
             .blockProp(p -> p.strength(2.0F).lightLevel(state -> 9).pushReaction(PushReaction.BLOCK))
             // 方块状态使用手写的两种插槽模型，物品沿用空槽外观。
             .blockModel((ctx, provider) -> {})
-            .itemBuilder(item -> item.model((ctx, provider) ->
-                    provider.withExistingParent(ctx.getName(), CTNHMana.id("block/subspace_tunnel"))))
+            .itemBuilder(item -> item.model((ctx, provider) -> provider.withExistingParent(ctx.getName(),
+                    CTNHMana.id("block/subspace_tunnel"))))
             .tooltipBuilder((stack, lines) -> lines.add(SubspaceTunnelBlock.summonInfo.translate()))
             .register();
 

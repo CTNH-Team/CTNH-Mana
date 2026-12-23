@@ -17,16 +17,19 @@ import org.spongepowered.asm.mixin.injection.At;
 public abstract class ShroudDamageMixin {
 
     // 只修正未取消事件的数值，保留明确取消、增伤及事件副作用。每次调用独立，兼容嵌套伤害。
-    @ModifyExpressionValue(method = "onLivingHurt", at = @At(value = "INVOKE",
-            target = "Lnet/minecraftforge/event/entity/living/LivingHurtEvent;getAmount()F"))
+    @ModifyExpressionValue(method = "onLivingHurt",
+                           at = @At(value = "INVOKE",
+                                    target = "Lnet/minecraftforge/event/entity/living/LivingHurtEvent;getAmount()F"))
     private static float ctnhmana$beforeArmor(float result, LivingEntity target, DamageSource source, float incoming) {
         return source.is(CMDamageTypes.IS_SHROUD) ? Math.max(result, incoming) : result;
     }
 
     // 这里的 incoming 已扣除护甲和吸收生命值，不能再按最初的攻击面板补回。
-    @ModifyExpressionValue(method = "onLivingDamage", at = @At(value = "INVOKE",
-            target = "Lnet/minecraftforge/event/entity/living/LivingDamageEvent;getAmount()F"))
-    private static float ctnhmana$afterAbsorption(float result, LivingEntity target, DamageSource source, float incoming) {
+    @ModifyExpressionValue(method = "onLivingDamage",
+                           at = @At(value = "INVOKE",
+                                    target = "Lnet/minecraftforge/event/entity/living/LivingDamageEvent;getAmount()F"))
+    private static float ctnhmana$afterAbsorption(float result, LivingEntity target, DamageSource source,
+                                                  float incoming) {
         float damage = source.is(CMDamageTypes.IS_SHROUD) ? Math.max(result, incoming) : result;
         if (target instanceof Collapser collapser) damage = collapser.limitDamage(source, damage);
         damage = NullDisguise.limitDamage(target, source, damage);

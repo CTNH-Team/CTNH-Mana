@@ -141,7 +141,8 @@ public enum ArcaneSkill {
             () -> stormThreeInfo.translate());
     private static final Spell PULL_THREE = new Spell(1000, 240 * 20, player -> PsionicPull.mine(player, 8, 12),
             () -> pullThreeInfo.translate());
-    private static final Spell DOMAIN_TWO = new Spell(1250, 300 * 20, player -> ArcaneEffects.expandDomain(player, true),
+    private static final Spell DOMAIN_TWO = new Spell(1250, 300 * 20,
+            player -> ArcaneEffects.expandDomain(player, true),
             () -> domainTwoInfo.translate());
     private static final Spell RESONATE_TWO = new Spell(1000, 800 * 20, ArcaneEffects::resonate,
             ArcaneSkill::resonanceDescription);
@@ -300,7 +301,8 @@ public enum ArcaneSkill {
         return new Component[] {
                 spell.description.get(),
                 (this == DEEP_COMPRESSION ? DeepCompression.costText : costText)
-                        .translate(spell.cost, spell.cooldown / 20), required
+                        .translate(spell.cost, spell.cooldown / 20),
+                required
         };
     }
 

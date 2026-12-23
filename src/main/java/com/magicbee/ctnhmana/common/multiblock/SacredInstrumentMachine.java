@@ -160,7 +160,8 @@ public class SacredInstrumentMachine extends BaseManaMultiBlockMachine implement
                 if (chunk == null) continue;
                 for (var entity : chunk.getBlockEntities().values()) {
                     if (entity.isRemoved() || !(entity instanceof IMachineBlockEntity holder) ||
-                            center.distSqr(entity.getBlockPos()) > RADIUS * RADIUS) continue;
+                            center.distSqr(entity.getBlockPos()) > RADIUS * RADIUS)
+                        continue;
                     var target = holder.getMetaMachine();
                     if (target == null || target == this) continue;
                     var receiver = target.getTrait(CleanroomReceiverTrait.class);

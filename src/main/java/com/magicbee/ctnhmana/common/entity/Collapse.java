@@ -27,7 +27,14 @@ import com.magicbee.ctnhmana.registry.CMEntities;
 
 public class Collapse extends Monster {
 
-    private enum State { SEARCH, ROAM, APPROACH, HOVER, SHOOT, SHIFT }
+    private enum State {
+        SEARCH,
+        ROAM,
+        APPROACH,
+        HOVER,
+        SHOOT,
+        SHIFT
+    }
 
     private static final int SHOT_INTERVAL = 60;
     private static final int SHIFT_INTERVAL = 200;
@@ -35,8 +42,8 @@ public class Collapse extends Monster {
     private static final int RANGE = 32;
     private static final int SHOT_RANGE = 24;
     // 只同步动作起点，客户端按世界时间插值。正数表示开火，负数表示偏移，0 表示待机。
-    private static final EntityDataAccessor<Long> ACTION =
-            SynchedEntityData.defineId(Collapse.class, EntityDataSerializers.LONG);
+    private static final EntityDataAccessor<Long> ACTION = SynchedEntityData.defineId(Collapse.class,
+            EntityDataSerializers.LONG);
 
     private State state = State.SEARCH;
     private Vec3 destination = Vec3.ZERO;
@@ -289,7 +296,8 @@ public class Collapse extends Monster {
                 double radius = Math.sqrt(Mth.lerp(random.nextDouble(), inner * inner, outer * outer));
                 Vec3 pos = position().add(radius * Math.cos(angle), 0, radius * Math.sin(angle));
                 if (!server.hasChunkAt(BlockPos.containing(pos)) ||
-                        !server.getWorldBorder().isWithinBounds(BlockPos.containing(pos))) continue;
+                        !server.getWorldBorder().isWithinBounds(BlockPos.containing(pos)))
+                    continue;
                 particles(server);
                 teleportTo(pos.x, pos.y, pos.z);
                 shiftGrowth = Math.min(MAX_SHIFT_GROWTH, shiftGrowth + 1);

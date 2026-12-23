@@ -22,9 +22,9 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.common.util.LazyOptional;
+import net.minecraftforge.items.IItemHandler;
 import net.minecraftforge.items.ItemHandlerHelper;
 import net.minecraftforge.items.ItemStackHandler;
-import net.minecraftforge.items.IItemHandler;
 import net.minecraftforge.items.wrapper.RangedWrapper;
 
 import appeng.api.storage.MEStorage;
@@ -70,6 +70,7 @@ public class SeerHandBlockEntity extends DeployerBlockEntity {
 
     private IItemHandler armInput() {
         return new RangedWrapper(storage, 0, storage.getSlots()) {
+
             @Override
             public ItemStack extractItem(int slot, int amount, boolean simulate) {
                 return ItemStack.EMPTY;
@@ -125,7 +126,8 @@ public class SeerHandBlockEntity extends DeployerBlockEntity {
     public boolean setTarget(BlockPos pos) {
         var delta = pos.subtract(defaultTarget());
         if (pos.equals(worldPosition) || !withinCube(delta) ||
-                level.isOutsideBuildHeight(pos) || !level.getWorldBorder().isWithinBounds(pos)) return false;
+                level.isOutsideBuildHeight(pos) || !level.getWorldBorder().isWithinBounds(pos))
+            return false;
         var facing = getBlockState().getValue(FACING).getNormal();
         var right = side().getNormal();
         var up = right.cross(facing);
@@ -179,14 +181,16 @@ public class SeerHandBlockEntity extends DeployerBlockEntity {
         if (type != BeltProcessingBehaviour.TYPE || !(world instanceof ServerLevel level)) return original;
         var target = above.below(2);
         if (original != null && (!(original.blockEntity instanceof SeerHandBlockEntity local) ||
-                local.target().equals(target))) return original;
+                local.target().equals(target)))
+            return original;
         var targets = BELT_TARGETS.get(level);
         if (targets == null) return null;
         var hands = targets.get(target);
         if (hands == null) return null;
         for (var pos : hands) {
             if (level.hasChunkAt(pos) && level.getBlockEntity(pos) instanceof SeerHandBlockEntity hand &&
-                    target.equals(hand.target())) return hand.processingBehaviour;
+                    target.equals(hand.target()))
+                return hand.processingBehaviour;
         }
         return null;
     }
@@ -255,7 +259,8 @@ public class SeerHandBlockEntity extends DeployerBlockEntity {
     private void collect() {
         for (var entity : level.getEntitiesOfClass(ItemEntity.class, new AABB(worldPosition).inflate(1))) {
             if (!entity.isAlive() || entity.hasPickUpDelay() ||
-                    ((ItemEntityAccessor) entity).ctnhmana$getPickupTarget() != null) continue;
+                    ((ItemEntityAccessor) entity).ctnhmana$getPickupTarget() != null)
+                continue;
             var stack = entity.getItem();
             var left = deposit(stack);
             if (left.isEmpty()) entity.discard();

@@ -446,7 +446,8 @@ public class ZenithMatrixMachine extends ManaMultiBlockMachine implements IClean
         if (getLevel() instanceof ServerLevel level) {
             contactLevel = ManaData.getOrCreate(level).getShroudContactLevel();
             ascensionColumns = contactLevel == 1 && isZenithOpen && isFormed() ?
-                    PsionicAuraManager.get(level).countAtLeastTierOne(AuraType.INSTRUMENT_OF_DESIRE, ASCENSION_COLUMNS) :
+                    PsionicAuraManager.get(level).countAtLeastTierOne(AuraType.INSTRUMENT_OF_DESIRE,
+                            ASCENSION_COLUMNS) :
                     0;
         }
     }

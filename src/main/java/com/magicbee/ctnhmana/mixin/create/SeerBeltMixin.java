@@ -14,8 +14,9 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 @Mixin(value = BeltInventory.class, remap = false)
 public abstract class SeerBeltMixin {
 
-    @Redirect(method = "getBeltProcessingAtSegment", at = @At(value = "INVOKE",
-            target = "Lcom/simibubi/create/foundation/blockEntity/behaviour/BlockEntityBehaviour;get(Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;Lcom/simibubi/create/foundation/blockEntity/behaviour/BehaviourType;)Lcom/simibubi/create/foundation/blockEntity/behaviour/BlockEntityBehaviour;"))
+    @Redirect(method = "getBeltProcessingAtSegment",
+              at = @At(value = "INVOKE",
+                       target = "Lcom/simibubi/create/foundation/blockEntity/behaviour/BlockEntityBehaviour;get(Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;Lcom/simibubi/create/foundation/blockEntity/behaviour/BehaviourType;)Lcom/simibubi/create/foundation/blockEntity/behaviour/BlockEntityBehaviour;"))
     private BlockEntityBehaviour ctnhmana$findHand(BlockGetter world, BlockPos above, BehaviourType<?> type) {
         return SeerHandBlockEntity.findProcessor(world, above, type);
     }

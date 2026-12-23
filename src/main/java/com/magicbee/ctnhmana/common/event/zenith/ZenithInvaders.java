@@ -43,7 +43,8 @@ public final class ZenithInvaders {
     static boolean spawn(ServerLevel level, ServerPlayer player, int formation) {
         if (!player.isAlive() || player.isCreative() || player.isSpectator() ||
                 level.getDifficulty() == Difficulty.PEACEFUL ||
-                !level.getGameRules().getBoolean(GameRules.RULE_DOMOBSPAWNING)) return false;
+                !level.getGameRules().getBoolean(GameRules.RULE_DOMOBSPAWNING))
+            return false;
         int available = LOCAL_LIMIT - level.getEntitiesOfClass(Mob.class, player.getBoundingBox().inflate(32),
                 mob -> mob.isAlive() && ShroudEntityEvents.isShroud(mob)).size();
         if (available <= 0) return false;
@@ -103,12 +104,15 @@ public final class ZenithInvaders {
             for (int step = 0; step <= 8; step++) {
                 var pos = base.above(step % 2 == 0 ? -step / 2 : (step + 1) / 2);
                 if (!level.getWorldBorder().isWithinBounds(pos) || level.isOutsideBuildHeight(pos.below()) ||
-                        level.isOutsideBuildHeight(pos.above(2))) continue;
-                if (!flying && !level.getBlockState(pos.below()).isFaceSturdy(level, pos.below(), Direction.UP)) continue;
+                        level.isOutsideBuildHeight(pos.above(2)))
+                    continue;
+                if (!flying && !level.getBlockState(pos.below()).isFaceSturdy(level, pos.below(), Direction.UP))
+                    continue;
                 mob.moveTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, level.random.nextFloat() * 360, 0);
                 var box = mob.getBoundingBox();
                 if (!level.noCollision(box) || level.containsAnyLiquid(box) ||
-                        !level.getEntities(mob, box, entity -> entity.isAlive()).isEmpty()) continue;
+                        !level.getEntities(mob, box, entity -> entity.isAlive()).isEmpty())
+                    continue;
                 mob.setTarget(player);
                 if (!level.addFreshEntity(mob)) return false;
                 level.sendParticles(ParticleTypes.REVERSE_PORTAL, mob.getX(), mob.getY(0.5), mob.getZ(),

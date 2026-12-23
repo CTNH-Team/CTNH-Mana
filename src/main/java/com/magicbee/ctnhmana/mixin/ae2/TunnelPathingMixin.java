@@ -17,11 +17,13 @@ public abstract class TunnelPathingMixin {
     private Grid grid;
 
     // 无控制器的网络单独计算频道上限。只在重算路径时检查，不写入网络的永久频道设置。
-    @ModifyExpressionValue(method = "calculateAdHocChannels", at = @At(value = "INVOKE",
-            target = "Lappeng/api/networking/pathing/ChannelMode;getAdHocNetworkChannels()I"))
+    @ModifyExpressionValue(method = "calculateAdHocChannels",
+                           at = @At(value = "INVOKE",
+                                    target = "Lappeng/api/networking/pathing/ChannelMode;getAdHocNetworkChannels()I"))
     private int ctnhmana$tunnelChannels(int original) {
         if (original >= SubspaceTunnelBlockEntity.CHANNELS ||
-                grid.getMachines(SubspaceTunnelBlockEntity.class).isEmpty()) return original;
+                grid.getMachines(SubspaceTunnelBlockEntity.class).isEmpty())
+            return original;
         return SubspaceTunnelBlockEntity.CHANNELS;
     }
 }

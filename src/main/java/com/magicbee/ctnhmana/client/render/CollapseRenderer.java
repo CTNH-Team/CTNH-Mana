@@ -32,7 +32,8 @@ public class CollapseRenderer extends EntityRenderer<Collapse> {
         pose.scale(-1, -1, 1);
         pose.translate(0, -0.5, 0);
         float elapsed = entity.actionAge(partialTick);
-        model.render(pose, buffers, light, LivingEntityRenderer.getOverlayCoords(entity, 0), entity.tickCount + partialTick,
+        model.render(pose, buffers, light, LivingEntityRenderer.getOverlayCoords(entity, 0),
+                entity.tickCount + partialTick,
                 entity.action() > 0 ? elapsed : -1, entity.action() < 0 ? elapsed : -1);
         pose.popPose();
         super.render(entity, yaw, partialTick, pose, buffers, light);

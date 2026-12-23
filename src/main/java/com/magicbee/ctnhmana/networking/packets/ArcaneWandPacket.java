@@ -43,7 +43,8 @@ public class ArcaneWandPacket implements IPacket {
     public void execute(IHandlerContext handler) {
         var player = handler.getPlayer();
         if (player == null || !player.isAlive() || player.isSpectator() ||
-                !(player.getMainHandItem().getItem() instanceof ArcaneWandItem item)) return;
+                !(player.getMainHandItem().getItem() instanceof ArcaneWandItem item))
+            return;
         if (wand == null) item.openConfiguration(player);
         else ArcaneWandItem.select(player, wand, skill);
     }

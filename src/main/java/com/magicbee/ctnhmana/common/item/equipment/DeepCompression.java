@@ -61,7 +61,8 @@ public final class DeepCompression {
         // Forge 将双箱的两个方块合为一个物品接口，需要同时检查两侧的锁与权限。
         if (state.getBlock() instanceof ChestBlock chest) {
             if (state.getValue(ChestBlock.TYPE) != ChestType.SINGLE &&
-                    !accessible(player, pos.relative(ChestBlock.getConnectedDirection(state)))) return null;
+                    !accessible(player, pos.relative(ChestBlock.getConnectedDirection(state))))
+                return null;
             if (ChestBlock.getContainer(chest, state, level, pos, false) == null) return null;
         }
         var handler = device.getCapability(ForgeCapabilities.ITEM_HANDLER, context.getClickedFace()).orElse(null);

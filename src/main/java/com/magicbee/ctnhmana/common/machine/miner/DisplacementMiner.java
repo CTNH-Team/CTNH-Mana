@@ -35,7 +35,6 @@ import com.lowdragmc.lowdraglib.gui.widget.WidgetGroup;
 import com.lowdragmc.lowdraglib.syncdata.annotation.Persisted;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.TickTask;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
@@ -169,6 +168,7 @@ public class DisplacementMiner extends WorkableTieredMachine implements IFancyUI
 
     private static CustomItemStackHandler singleSlot() {
         return new CustomItemStackHandler() {
+
             @Override
             public int getSlotLimit(int slot) {
                 return 1;
@@ -241,9 +241,11 @@ public class DisplacementMiner extends WorkableTieredMachine implements IFancyUI
         for (var pos : BlockPos.betweenClosed(center.offset(-3, -3, -3), center.offset(3, 3, 3))) {
             if (level.isOutsideBuildHeight(pos) || !level.getWorldBorder().isWithinBounds(pos)) continue;
             var block = level.getBlockState(pos);
-            if (!block.is(Tags.Blocks.ORES) || block.hasBlockEntity() || block.getDestroySpeed(level, pos) < 0) continue;
+            if (!block.is(Tags.Blocks.ORES) || block.hasBlockEntity() || block.getDestroySpeed(level, pos) < 0)
+                continue;
             if (matcher != null && !matcher.test(block.getBlock().asItem().getDefaultInstance()) &&
-                    drops(level, pos).stream().noneMatch(stack -> stack.is(Tags.Items.RAW_MATERIALS) && matcher.test(stack))) {
+                    drops(level, pos).stream()
+                            .noneMatch(stack -> stack.is(Tags.Items.RAW_MATERIALS) && matcher.test(stack))) {
                 continue;
             }
             ores.add(pos.immutable());
@@ -309,7 +311,8 @@ public class DisplacementMiner extends WorkableTieredMachine implements IFancyUI
         level.getServer().tell(new TickTask(0, () -> {
             if (isInValid() || !isWorkingEnabled() || !autoShift || !scanned || !ores.isEmpty() ||
                     mana < SHIFT_COST || energyContainer.getEnergyStored() < EUT ||
-                    MetaMachine.getMachine(level, getPos()) != this) return;
+                    MetaMachine.getMachine(level, getPos()) != this)
+                return;
             link.connect(level);
             if (!link.online()) return;
             if (hasPendingOutput()) return;
@@ -339,7 +342,8 @@ public class DisplacementMiner extends WorkableTieredMachine implements IFancyUI
         ForgeChunkManager.setForcedChunkLoadingCallback(CTNHMana.MODID, (level, helper) -> {
             for (var pos : new ArrayList<>(helper.getBlockTickets().keySet())) {
                 if (!(MetaMachine.getMachine(level, pos) instanceof DisplacementMiner machine) ||
-                        !machine.isWorkingEnabled()) helper.removeAllTickets(pos);
+                        !machine.isWorkingEnabled())
+                    helper.removeAllTickets(pos);
             }
         });
     }
@@ -395,7 +399,9 @@ public class DisplacementMiner extends WorkableTieredMachine implements IFancyUI
                 new TextTexture(shiftOn.translate().getString()).setColor(0xFFCD96FF));
         group.addWidget(toggle);
         group.addWidget(new ButtonWidget(118, 64, 52, 16, new TextTexture(rescan.translate().getString()),
-                click -> { if (!click.isRemote) resetScan(); }));
+                click -> {
+                    if (!click.isRemote) resetScan();
+                }));
         for (int i = 0; i < 27; i++) {
             group.addWidget(new LargeStackSlotWidget(output.storage, i, 7 + i % 9 * 18, 86 + i / 9 * 18, true, false)
                     .setBackground(GuiTextures.SLOT));

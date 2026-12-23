@@ -37,12 +37,12 @@ public class Collapser extends Zombie {
     public static final double SPEED = 3;
     private static final int COOLDOWN = 400;
     private static final int MAX_DISTANCE = 24;
-    private static final EntityDataAccessor<Long> START =
-            SynchedEntityData.defineId(Collapser.class, EntityDataSerializers.LONG);
-    private static final EntityDataAccessor<Float> YAW =
-            SynchedEntityData.defineId(Collapser.class, EntityDataSerializers.FLOAT);
-    private static final EntityDataAccessor<Float> LENGTH =
-            SynchedEntityData.defineId(Collapser.class, EntityDataSerializers.FLOAT);
+    private static final EntityDataAccessor<Long> START = SynchedEntityData.defineId(Collapser.class,
+            EntityDataSerializers.LONG);
+    private static final EntityDataAccessor<Float> YAW = SynchedEntityData.defineId(Collapser.class,
+            EntityDataSerializers.FLOAT);
+    private static final EntityDataAccessor<Float> LENGTH = SynchedEntityData.defineId(Collapser.class,
+            EntityDataSerializers.FLOAT);
 
     private final Set<UUID> struck = new HashSet<>();
     private Vec3 origin;
@@ -151,7 +151,8 @@ public class Collapser extends Zombie {
     /** 在护甲和吸收生命值之后检查最终扣血量，致死一击同样能触发。 */
     public float limitDamage(DamageSource source, float amount) {
         if (amount <= 0 || level().isClientSide || !isAlive() || isNoAi() ||
-                source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return amount;
+                source.is(DamageTypeTags.BYPASSES_INVULNERABILITY))
+            return amount;
         long now = level().getGameTime();
         float floor = getMaxHealth() * 0.25F;
         if (!usedLastStand && getHealth() >= floor && getHealth() - amount < floor) {
@@ -232,7 +233,8 @@ public class Collapser extends Zombie {
         for (int i = 0; i <= 48; i++) {
             double length = preferred + (i % 2 == 0 ? -1 : 1) * ((i + 1) / 2) * 0.5;
             if (length < 12 || length > MAX_DISTANCE || length <= minimum ||
-                    !fits(position().add(axis.scale(length)))) continue;
+                    !fits(position().add(axis.scale(length))))
+                continue;
             origin = lastSafe = position();
             direction = axis;
             travelled = 0;
@@ -272,7 +274,8 @@ public class Collapser extends Zombie {
         AABB swept = getBoundingBox().expandTowards(movement).inflate(0.01);
         for (LivingEntity victim : level().getEntitiesOfClass(LivingEntity.class, swept)) {
             if (victim == this || victim.isAlliedTo(this) || ShroudEntityEvents.isShroud(victim) ||
-                    !canAttack(victim) || struck.contains(victim.getUUID())) continue;
+                    !canAttack(victim) || struck.contains(victim.getUUID()))
+                continue;
             // 用目标碰撞箱扩展自身半宽，再对脚点轨迹求交，排除对角线包围盒的两个空角。
             double half = getBbWidth() / 2;
             AABB box = victim.getBoundingBox().inflate(half, 0, half).expandTowards(0, -getBbHeight(), 0);

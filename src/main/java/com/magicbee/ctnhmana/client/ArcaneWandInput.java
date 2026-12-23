@@ -103,7 +103,8 @@ public final class ArcaneWandInput {
     public static void scroll(InputEvent.MouseScrollingEvent event) {
         var mc = Minecraft.getInstance();
         if (!holdingWand(mc) || !CMKeyBindings.SELECT_ARCANE_SKILL.isDown() ||
-                !begin(mc.player.getMainHandItem()) || event.getScrollDelta() == 0) return;
+                !begin(mc.player.getMainHandItem()) || event.getScrollDelta() == 0)
+            return;
         // 仅在选技能时拦截快捷栏滚动，首尾循环。
         event.setCanceled(true);
         index = Math.floorMod(index + (event.getScrollDelta() > 0 ? -1 : 1), options.size());

@@ -24,10 +24,10 @@ import java.util.List;
 
 public class NullBody extends Monster {
 
-    private static final EntityDataAccessor<BlockPos> CENTER =
-            SynchedEntityData.defineId(NullBody.class, EntityDataSerializers.BLOCK_POS);
-    private static final EntityDataAccessor<Long> END =
-            SynchedEntityData.defineId(NullBody.class, EntityDataSerializers.LONG);
+    private static final EntityDataAccessor<BlockPos> CENTER = SynchedEntityData.defineId(NullBody.class,
+            EntityDataSerializers.BLOCK_POS);
+    private static final EntityDataAccessor<Long> END = SynchedEntityData.defineId(NullBody.class,
+            EntityDataSerializers.LONG);
     public static final int CAST_TICKS = 100;
 
     @Override
@@ -138,7 +138,8 @@ public class NullBody extends Monster {
             var path = navigation.createPath(target, 4);
             if (path != null && path.getEndNode() != null &&
                     target.distToCenterSqr(Vec3.atBottomCenterOf(path.getEndNode().asBlockPos())) <= 36 &&
-                    navigation.moveTo(path, 1)) return;
+                    navigation.moveTo(path, 1))
+                return;
             unreachable.put(target, tickCount + 100);
             target = null;
             searchDelay = 10;

@@ -54,7 +54,8 @@ public class SeerHandBlock extends DeployerBlock {
                                  BlockHitResult hit) {
         var stack = player.getItemInHand(hand);
         if (AllItems.WRENCH.isIn(stack) || stack.getItem() instanceof SaberWandItem ||
-                !player.mayBuild() || player.isSpectator()) return InteractionResult.PASS;
+                !player.mayBuild() || player.isSpectator())
+            return InteractionResult.PASS;
         if (!(level.getBlockEntity(pos) instanceof SeerHandBlockEntity arm)) return InteractionResult.PASS;
         if (hit.getDirection() == state.getValue(FACING)) {
             if (!level.isClientSide && arm.getPlayer() == null) return InteractionResult.PASS;

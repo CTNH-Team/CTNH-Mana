@@ -134,7 +134,8 @@ public final class ArcaneWandUi {
         if (!locked) {
             confirmButton = new ButtonWidget(138, 178, 124, 22, new GuiTextureGroup(
                     new ColorRectTexture(0xFF342145), new ColorBorderTexture(1, GOLD),
-                    new TextTexture((fixed.isEmpty() ? confirmText : confirmAddition).translate().getString())), click -> {
+                    new TextTexture((fixed.isEmpty() ? confirmText : confirmAddition).translate().getString())),
+                    click -> {
                         if (!click.isRemote && player instanceof ServerPlayer server &&
                                 ArcaneWandItem.confirm(server, wand, draft)) {
                             server.closeContainer();

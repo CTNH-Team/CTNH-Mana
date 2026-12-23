@@ -34,7 +34,8 @@ public class ArcaneCogwheelBlockEntity extends GeneratingKineticBlockEntity impl
     // 动力源使用独立的基类，补回普通小齿轮的支架行为。
     @Override
     public void addBehaviours(List<BlockEntityBehaviour> behaviours) {
-        behaviours.add(new BracketedBlockEntityBehaviour(this, state -> state.getBlock() instanceof AbstractSimpleShaftBlock));
+        behaviours.add(
+                new BracketedBlockEntityBehaviour(this, state -> state.getBlock() instanceof AbstractSimpleShaftBlock));
         super.addBehaviours(behaviours);
     }
 

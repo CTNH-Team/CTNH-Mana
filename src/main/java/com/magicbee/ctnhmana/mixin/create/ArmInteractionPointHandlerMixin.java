@@ -20,8 +20,9 @@ public abstract class ArmInteractionPointHandlerMixin {
     @Unique
     private static boolean ctnhmana$selectingVoidArm;
 
-    @Redirect(method = "tick", at = @At(value = "INVOKE",
-            target = "Lcom/tterrag/registrate/util/entry/BlockEntry;isIn(Lnet/minecraft/world/item/ItemStack;)Z"))
+    @Redirect(method = "tick",
+              at = @At(value = "INVOKE",
+                       target = "Lcom/tterrag/registrate/util/entry/BlockEntry;isIn(Lnet/minecraft/world/item/ItemStack;)Z"))
     private static boolean ctnhmana$selectVoidArm(BlockEntry<?> arm, ItemStack stack) {
         if (arm.isIn(stack)) {
             ctnhmana$selectingVoidArm = false;
@@ -32,8 +33,10 @@ public abstract class ArmInteractionPointHandlerMixin {
         return true;
     }
 
-    @Redirect(method = "flushSettings", at = @At(value = "INVOKE", remap = true,
-            target = "Lnet/minecraft/core/BlockPos;closerThan(Lnet/minecraft/core/Vec3i;D)Z"))
+    @Redirect(method = "flushSettings",
+              at = @At(value = "INVOKE",
+                       remap = true,
+                       target = "Lnet/minecraft/core/BlockPos;closerThan(Lnet/minecraft/core/Vec3i;D)Z"))
     private static boolean ctnhmana$withinRange(BlockPos point, Vec3i center, double original) {
         // 放置最后一个物品后手中可能已经为空。若选点请求先于方块同步到达，沿用选点时的类型。
         var level = Minecraft.getInstance().level;
