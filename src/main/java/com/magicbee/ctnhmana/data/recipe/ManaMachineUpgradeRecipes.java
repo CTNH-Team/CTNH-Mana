@@ -18,7 +18,6 @@ import com.magicbee.ctnhmana.data.recipe.builder.botania.RuneAltarRecipeBuilder;
 import com.magicbee.ctnhmana.data.recipe.builder.botania.TerraPlateRecipeBuilder;
 import com.magicbee.ctnhmana.registry.*;
 import io.github.lounode.extrabotany.common.item.ExtraBotanyItems;
-import mythicbotany.register.ModItems;
 import vazkii.botania.common.block.BotaniaBlocks;
 import vazkii.botania.common.item.BotaniaItems;
 import vazkii.botania.common.lib.BotaniaTags;
@@ -43,9 +42,9 @@ public class ManaMachineUpgradeRecipes {
                 .save(provider);
         TerraPlateRecipeBuilder.builder("bt_update_t2")
                 .input(CMItems.SKY_FLOWER_SPEECH.asStack())
-                .input(ModItems.alfheimRune)
-                .input(ModItems.alfsteelIngot)
-                .input(ModItems.alfsteelTemplate)
+                .input(CMItems.ALFHEIM_RUNE.get())
+                .input(ChemicalHelper.get(ingot, CMMaterials.AlfSteel))
+                .input(ChemicalHelper.get(ingot, CMMaterials.AlfSteel))
                 .input(CustomTags.EV_CIRCUITS)
                 .output(CMItems.CLEAR_SKY_FLOWER_WISH.asStack())
                 .mana(500000)
@@ -121,7 +120,7 @@ public class ManaMachineUpgradeRecipes {
                 "ACA",
                 'A', CMItems.UPGRADE_RUNE_RANGE_1.asItem(),
                 'B', CMItems.MAGIC_CORE.asStack().getItem(),
-                'C', ModItems.alfsteelIngot.asItem());
+                'C', ChemicalHelper.get(ingot, CMMaterials.AlfSteel));
         VanillaRecipeHelper.addShapedRecipe(
                 provider, "range_3", new ItemStack(CMItems.UPGRADE_RUNE_RANGE_3.get(), 1),
                 "AAA",
@@ -145,7 +144,7 @@ public class ManaMachineUpgradeRecipes {
                 "ACA",
                 'A', CMItems.UPGRADE_RUNE_SPEED_1.get(),
                 'B', CMItems.MAGIC_CORE.asStack().getItem(),
-                'C', ModItems.alfsteelIngot.asItem());
+                'C', ChemicalHelper.get(ingot, CMMaterials.AlfSteel));
         VanillaRecipeHelper.addShapedRecipe(
                 provider, "speed_3", new ItemStack(CMItems.UPGRADE_RUNE_SPEED_3.get(), 1),
                 "AAA",
@@ -170,7 +169,7 @@ public class ManaMachineUpgradeRecipes {
                 "DCD",
                 'A', CMItems.UPGRADE_RUNE_TRANSLOCATION_1.get(),
                 'B', CMItems.MAGIC_CORE.asStack().getItem(),
-                'C', ModItems.alfsteelIngot.asItem(),
+                'C', ChemicalHelper.get(ingot, CMMaterials.AlfSteel),
                 'D', CMBlocks.PURE_LOGIC_CASING.get().asItem());
         VanillaRecipeHelper.addShapedRecipe(
                 provider, "capacity_3", new ItemStack(CMItems.UPGRADE_RUNE_TRANSLOCATION_3.get(), 1),

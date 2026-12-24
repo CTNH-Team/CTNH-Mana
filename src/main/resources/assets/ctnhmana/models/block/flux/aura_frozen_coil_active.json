@@ -1,4 +1,5 @@
 {
+  "render_type": "minecraft:cutout_mipped",
   "parent": "gtceu:block/cube_2_layer/all",
   "textures": {
     "bot_all": "ctnhmana:block/plasma_cooled_mana_core",

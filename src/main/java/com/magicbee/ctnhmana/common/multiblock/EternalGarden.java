@@ -54,8 +54,6 @@ public class EternalGarden extends RecipeElectricMultiblockMachine implements IT
     @Persisted
     private int Temperature = 0;
     @Persisted
-    private boolean wither = false;
-    @Persisted
     private boolean thunder = false;
     @Persisted
     private boolean burn = false;
@@ -170,26 +168,6 @@ public class EternalGarden extends RecipeElectricMultiblockMachine implements IT
             }
         }
         if (getOffsetTimer() % 20 == 0) {
-            if (wither) {
-                level = getLevel();
-                pos = getPos();
-                Holder<DamageType> type = level
-                        .registryAccess()
-                        .registryOrThrow(Registries.DAMAGE_TYPE)
-                        .getHolderOrThrow(DamageTypes.WITHER);
-                // forge文档真不如Fabric一根吧
-                DamageSource damageSource = new DamageSource(type);
-                var area = AABB.of(BoundingBox.fromCorners(pos.offset(-20, -10, -20), pos.offset(10, 10, 10)));
-                if (level != null) {
-                    var entities = level.getEntities(null, area);
-                    for (Entity i : entities) {
-                        if (!(i instanceof LivingEntity)) {
-                            continue;
-                        }
-                        i.hurt(damageSource, 6);
-                    }
-                }
-            }
             if (burn) {
                 level = getLevel();
                 pos = getPos();
@@ -228,7 +206,6 @@ public class EternalGarden extends RecipeElectricMultiblockMachine implements IT
             String type = recipe.data.getString("type");
             if (type.equals("water")) {
                 // 水绣球
-                mmachine.wither = false;
                 mmachine.thunder = false;
                 mmachine.burn = false;
                 mmachine.Temperature = 0;
@@ -244,7 +221,6 @@ public class EternalGarden extends RecipeElectricMultiblockMachine implements IT
             }
             if (type.equals("eat")) {
                 // 彼方兰
-                mmachine.wither = false;
                 mmachine.thunder = false;
                 mmachine.burn = false;
                 mmachine.Temperature = 0;
@@ -258,7 +234,6 @@ public class EternalGarden extends RecipeElectricMultiblockMachine implements IT
             }
             if (type.equals("fire")) {
                 // 炎修花烧燃料：先算并行，避免燃料耗尽后 multiply(0) 跑空配方
-                mmachine.wither = false;
                 mmachine.thunder = false;
                 mmachine.burn = false;
                 int temp = recipe.data.getInt("temp");
@@ -283,7 +258,6 @@ public class EternalGarden extends RecipeElectricMultiblockMachine implements IT
             }
             if (type.equals("boom")) {
                 // 热爆
-                mmachine.wither = false;
                 mmachine.thunder = false;
                 mmachine.burn = false;
                 mmachine.Temperature = 0;
@@ -295,25 +269,8 @@ public class EternalGarden extends RecipeElectricMultiblockMachine implements IT
                 return null;
             }
 
-            if (type.equals("wither")) {
-                // 凋零兔葵
-                mmachine.wither = true;
-                mmachine.thunder = false;
-                mmachine.burn = false;
-                mmachine.Temperature = 0;
-                int parallel = CTNHManaUtils.getParallelAmount(group, recipe, 4);
-                if (parallel <= 0) return INSUFFICIENT_INPUTS;
-                int outMul = Math.max(1, (int) (parallel * overclock));
-                CTNHManaUtils.multiplyInputs(recipe, parallel);
-                recipe.multiplyOutputs(outMul);
-                recipe.multiplyTickOutputs(outMul);
-                recipe.multiplyEUt(parallel);
-                recipe.parallels = parallel;
-                return null;
-            }
             if (type.equals("lighting")) {
                 // 雷德兰
-                mmachine.wither = false;
                 mmachine.thunder = true;
                 mmachine.burn = false;
                 mmachine.Temperature = 0;
@@ -342,7 +299,6 @@ public class EternalGarden extends RecipeElectricMultiblockMachine implements IT
             }
             if (type.equals("blame") || type.equals("flame")) {
                 // 炽玫瑰 / 热绣球（旧 data type=flame 兼容）
-                mmachine.wither = false;
                 mmachine.thunder = false;
                 mmachine.burn = true;
                 mmachine.Temperature = 0;
@@ -359,7 +315,6 @@ public class EternalGarden extends RecipeElectricMultiblockMachine implements IT
             }
             if (type.equals("fly")) {
                 // 勿落草
-                mmachine.wither = false;
                 mmachine.thunder = false;
                 mmachine.burn = false;
                 mmachine.Temperature = 0;

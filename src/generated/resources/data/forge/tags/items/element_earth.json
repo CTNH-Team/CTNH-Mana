@@ -1,6 +1,54 @@
 {
   "values": [
     {
+      "id": "botania:thermalily",
+      "required": false
+    },
+    {
+      "id": "botania:gourmaryllis",
+      "required": false
+    },
+    {
+      "id": "botania:munchdew",
+      "required": false
+    },
+    {
+      "id": "botania:narslimmus",
+      "required": false
+    },
+    {
+      "id": "botania:spectrolus",
+      "required": false
+    },
+    {
+      "id": "botania:rafflowsia",
+      "required": false
+    },
+    {
+      "id": "botania:dandelifeon",
+      "required": false
+    },
+    {
+      "id": "extrabotany:stonesia",
+      "required": false
+    },
+    {
+      "id": "extrabotany:tinkle",
+      "required": false
+    },
+    {
+      "id": "ctnhmana:blackvein_marigold",
+      "required": false
+    },
+    {
+      "id": "ctnhmana:semper_augustus",
+      "required": false
+    },
+    {
+      "id": "ctnhmana:genethistle",
+      "required": false
+    },
+    {
       "id": "botania:rune_earth",
       "required": false
     },
@@ -41,23 +89,23 @@
       "required": false
     },
     {
-      "id": "mythicbotany:vanaheim_rune",
+      "id": "ctnhmana:vanaheim_rune",
       "required": false
     },
     {
-      "id": "mythicbotany:midgard_rune",
+      "id": "ctnhmana:midgard_rune",
       "required": false
     },
     {
-      "id": "mythicbotany:joetunheim_rune",
+      "id": "ctnhmana:joetunheim_rune",
       "required": false
     },
     {
-      "id": "mythicbotany:muspelheim_rune",
+      "id": "ctnhmana:muspelheim_rune",
       "required": false
     },
     {
-      "id": "mythicbotany:nidavellir_rune",
+      "id": "ctnhmana:nidavellir_rune",
       "required": false
     },
     "ctnhmana:terra_stick_disintegrated",

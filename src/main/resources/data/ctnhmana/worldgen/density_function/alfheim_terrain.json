@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:add",
+  "argument1": {
+    "type": "minecraft:add",
+    "argument1": "ctnhmana:eternal_plains",
+    "argument2": "ctnhmana:mountain_lift"
+  },
+  "argument2": "ctnhmana:meadow_lift"
+}

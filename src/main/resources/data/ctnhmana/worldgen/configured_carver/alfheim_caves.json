@@ -1,0 +1,50 @@
+{
+  "type": "ctnhmana:alfheim_caves",
+  "config": {
+    "probability": 0.19,
+    "y": {
+      "type": "minecraft:uniform",
+      "min_inclusive": {
+        "absolute": 10
+      },
+      "max_inclusive": {
+        "absolute": 40
+      }
+    },
+    "yScale": {
+      "type": "minecraft:uniform",
+      "value": {
+        "min_inclusive": 0.35,
+        "max_exclusive": 0.85
+      }
+    },
+    "lava_level": {
+      "above_bottom": 0
+    },
+    "replaceable": [
+      "botania:livingrock",
+      "botania:metamorphic_mountain_stone"
+    ],
+    "horizontal_radius_multiplier": {
+      "type": "minecraft:uniform",
+      "value": {
+        "min_inclusive": 0.95,
+        "max_exclusive": 1.55
+      }
+    },
+    "vertical_radius_multiplier": {
+      "type": "minecraft:uniform",
+      "value": {
+        "min_inclusive": 0.85,
+        "max_exclusive": 1.35
+      }
+    },
+    "floor_level": {
+      "type": "minecraft:uniform",
+      "value": {
+        "min_inclusive": -1,
+        "max_exclusive": -0.4
+      }
+    }
+  }
+}

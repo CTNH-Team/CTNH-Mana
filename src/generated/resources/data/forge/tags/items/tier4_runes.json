@@ -1,39 +1,39 @@
 {
   "values": [
     {
-      "id": "mythicbotany:asgard_rune",
+      "id": "ctnhmana:asgard_rune",
       "required": false
     },
     {
-      "id": "mythicbotany:vanaheim_rune",
+      "id": "ctnhmana:vanaheim_rune",
       "required": false
     },
     {
-      "id": "mythicbotany:alfheim_rune",
+      "id": "ctnhmana:alfheim_rune",
       "required": false
     },
     {
-      "id": "mythicbotany:midgard_rune",
+      "id": "ctnhmana:midgard_rune",
       "required": false
     },
     {
-      "id": "mythicbotany:joetunheim_rune",
+      "id": "ctnhmana:joetunheim_rune",
       "required": false
     },
     {
-      "id": "mythicbotany:muspelheim_rune",
+      "id": "ctnhmana:muspelheim_rune",
       "required": false
     },
     {
-      "id": "mythicbotany:niflheim_rune",
+      "id": "ctnhmana:niflheim_rune",
       "required": false
     },
     {
-      "id": "mythicbotany:nidavellir_rune",
+      "id": "ctnhmana:nidavellir_rune",
       "required": false
     },
     {
-      "id": "mythicbotany:helheim_rune",
+      "id": "ctnhmana:helheim_rune",
       "required": false
     }
   ]

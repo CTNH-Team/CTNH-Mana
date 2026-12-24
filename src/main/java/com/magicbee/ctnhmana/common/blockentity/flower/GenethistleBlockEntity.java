@@ -2,6 +2,7 @@ package com.magicbee.ctnhmana.common.blockentity.flower;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
@@ -10,6 +11,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 
+import com.magicbee.ctnhmana.common.blockentity.FlowerBoxBlockEntity;
 import com.magicbee.ctnhmana.registry.CMBlocks;
 import org.jetbrains.annotations.Nullable;
 import vazkii.botania.api.block_entity.GeneratingFlowerBlockEntity;
@@ -99,14 +101,20 @@ public class GenethistleBlockEntity extends GeneratingFlowerBlockEntity {
             }
         }
         if (candidates.isEmpty()) {
-            level.setBlock(origin, Blocks.AIR.defaultBlockState(), 3);
+            leaveOrigin(origin);
             return;
         }
         BlockPos chosen = candidates.get(serverLevel.random.nextInt(candidates.size()));
         Vec3 center = Vec3.atCenterOf(origin);
         level.explode(null, center.x, center.y, center.z, 6.0F, Level.ExplosionInteraction.NONE);
         level.setBlock(chosen, CMBlocks.GENETHISTLE.getDefaultState(), 3);
-        level.setBlock(origin, Blocks.AIR.defaultBlockState(), 3);
+        leaveOrigin(origin);
+    }
+
+    private void leaveOrigin(BlockPos origin) {
+        var box = FlowerBoxBlockEntity.host(this);
+        if (box != null) box.wither(ItemStack.EMPTY);
+        else level.setBlock(origin, Blocks.AIR.defaultBlockState(), 3);
     }
 
     private boolean hasNearbyWaterOrLava(BlockPos center) {

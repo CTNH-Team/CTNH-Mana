@@ -5,12 +5,14 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 
 import com.magicbee.ctnhmana.CTNHMana;
+import com.magicbee.ctnhmana.client.ponder.mana.ElementRitualScenes;
 import com.magicbee.ctnhmana.client.ponder.mana.IndustrialAltar;
 import com.magicbee.ctnhmana.client.ponder.mana.MagicRituals;
 import com.magicbee.ctnhmana.client.ponder.mana.MysticSpire;
 import com.magicbee.ctnhmana.client.ponder.mana.TerraPlate;
 import com.magicbee.ctnhmana.registry.CMMultiblockMachines;
-import mythicbotany.register.ModBlocks;
+import com.magicbee.ctnhmana.registry.CMBlocks;
+import com.magicbee.ctnhmana.registry.multiblock.Botania;
 import vazkii.botania.common.block.BotaniaBlocks;
 import wayoftime.bloodmagic.common.item.BloodMagicItems;
 
@@ -19,6 +21,24 @@ public final class CTNHManaPonderScenes {
     private CTNHManaPonderScenes() {}
 
     public static void register(PonderSceneRegistrationHelper<ResourceLocation> helper) {
+        // 同一组教程从各自的操作开始，左右翻页即可查看上游和下游。
+        var box = CMBlocks.FLOWER_BOX.getId();
+        var relay = CMBlocks.ELEMENT_RELAY.getId();
+        var altar = Botania.ELEMENT_RITUAL_ALTAR.getId();
+        var stand = CMBlocks.RUNE_STAND.getId();
+        helper.forComponents(box)
+                .addStoryBoard("element_ritual/flower_box", ElementRitualScenes::flowerBox, CTNHManaPonderTags.Mana)
+                .addStoryBoard("element_ritual/relay", ElementRitualScenes::relay, CTNHManaPonderTags.Mana)
+                .addStoryBoard("element_ritual/altar", ElementRitualScenes::altar, CTNHManaPonderTags.Mana);
+        helper.forComponents(relay)
+                .addStoryBoard("element_ritual/relay", ElementRitualScenes::relay, CTNHManaPonderTags.Mana)
+                .addStoryBoard("element_ritual/altar", ElementRitualScenes::altar, CTNHManaPonderTags.Mana)
+                .addStoryBoard("element_ritual/flower_box", ElementRitualScenes::flowerBox, CTNHManaPonderTags.Mana);
+        helper.forComponents(altar, stand)
+                .addStoryBoard("element_ritual/altar", ElementRitualScenes::altar, CTNHManaPonderTags.Mana)
+                .addStoryBoard("element_ritual/flower_box", ElementRitualScenes::flowerBox, CTNHManaPonderTags.Mana)
+                .addStoryBoard("element_ritual/relay", ElementRitualScenes::relay, CTNHManaPonderTags.Mana);
+
         helper.forComponents(CMMultiblockMachines.MysticSpire.getId())
                 .addStoryBoard("mysticspire/scene1", MysticSpire::Scene1, CTNHManaPonderTags.Mana)
                 .addStoryBoard("mysticspire/scene2", MysticSpire::Scene2, CTNHManaPonderTags.Mana)
@@ -30,8 +50,8 @@ public final class CTNHManaPonderScenes {
         helper.forComponents(BuiltInRegistries.BLOCK.getKey(BotaniaBlocks.felPumpkin))
                 .addStoryBoard("blaze/common", MagicRituals::Blaze, CTNHManaPonderTags.Mana);
 
-        helper.forComponents(BuiltInRegistries.BLOCK.getKey(ModBlocks.centralRuneHolder))
-                .addStoryBoard("rune_rituals/common", MagicRituals::RuneRitual, CTNHManaPonderTags.Mana);
+    //     helper.forComponents(BuiltInRegistries.BLOCK.getKey(ModBlocks.centralRuneHolder))
+    //             .addStoryBoard("rune_rituals/common", MagicRituals::RuneRitual, CTNHManaPonderTags.Mana);
 
         helper.forComponents(BloodMagicItems.DUSK_RITUAL_DIVINER.getId())
                 .addStoryBoard("ritual_diviner/common", MagicRituals::RitualDiviner, CTNHManaPonderTags.Mana);

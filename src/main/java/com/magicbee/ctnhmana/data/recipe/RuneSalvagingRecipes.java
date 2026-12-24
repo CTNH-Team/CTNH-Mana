@@ -12,11 +12,10 @@ import com.magicbee.ctnhmana.registry.CMItems;
 
 import java.util.function.Consumer;
 
-import static mythicbotany.register.ModItems.*;
 import static vazkii.botania.common.item.BotaniaItems.*;
 
 /**
- * Salvaging recipes for Botania / MythicBotany runes → elemental spirits.
+ * Salvaging recipes for Botania / CTNH-Mana runes → elemental spirits.
  * Registered for both the Apotheosis Salvaging Table and the industrial machine.
  * <p>
  * Tier mappings follow {@link ItemTags} element tags
@@ -103,18 +102,18 @@ public class RuneSalvagingRecipes {
     }
 
     /**
-     * Tier 4 MythicBotany realm runes: 1-18 primary, 1-9 secondary, 0-1 rainbow (完美).
+     * Tier 4 CTNH-Mana realm runes: 1-18 primary, 1-9 secondary, 0-1 rainbow (完美).
      */
     private static void tier4(Consumer<FinishedRecipe> provider) {
-        realm(provider, "asgard", asgardRune, CMItems.SPIRIT_FIRE, CMItems.SPIRIT_WIND);
-        realm(provider, "vanaheim", vanaheimRune, CMItems.SPIRIT_WATER, CMItems.SPIRIT_EARTH);
-        realm(provider, "alfheim", alfheimRune, CMItems.SPIRIT_WIND, CMItems.SPIRIT_WATER);
-        realm(provider, "midgard", midgardRune, CMItems.SPIRIT_EARTH, CMItems.SPIRIT_WIND);
-        realm(provider, "joetunheim", joetunheimRune, CMItems.SPIRIT_EARTH, CMItems.SPIRIT_WATER);
-        realm(provider, "muspelheim", muspelheimRune, CMItems.SPIRIT_FIRE, CMItems.SPIRIT_EARTH);
-        realm(provider, "niflheim", niflheimRune, CMItems.SPIRIT_WATER, CMItems.SPIRIT_WIND);
-        realm(provider, "nidavellir", nidavellirRune, CMItems.SPIRIT_EARTH, CMItems.SPIRIT_FIRE);
-        realm(provider, "helheim", helheimRune, CMItems.SPIRIT_SIN, CMItems.SPIRIT_WATER);
+        realm(provider, "asgard", CMItems.ASGARD_RUNE.get(), CMItems.SPIRIT_FIRE, CMItems.SPIRIT_WIND);
+        realm(provider, "vanaheim", CMItems.VANAHEIM_RUNE.get(), CMItems.SPIRIT_WATER, CMItems.SPIRIT_EARTH);
+        realm(provider, "alfheim", CMItems.ALFHEIM_RUNE.get(), CMItems.SPIRIT_WIND, CMItems.SPIRIT_WATER);
+        realm(provider, "midgard", CMItems.MIDGARD_RUNE.get(), CMItems.SPIRIT_EARTH, CMItems.SPIRIT_WIND);
+        realm(provider, "joetunheim", CMItems.JOETUNHEIM_RUNE.get(), CMItems.SPIRIT_EARTH, CMItems.SPIRIT_WATER);
+        realm(provider, "muspelheim", CMItems.MUSPELHEIM_RUNE.get(), CMItems.SPIRIT_FIRE, CMItems.SPIRIT_EARTH);
+        realm(provider, "niflheim", CMItems.NIFLHEIM_RUNE.get(), CMItems.SPIRIT_WATER, CMItems.SPIRIT_WIND);
+        realm(provider, "nidavellir", CMItems.NIDAVELLIR_RUNE.get(), CMItems.SPIRIT_EARTH, CMItems.SPIRIT_FIRE);
+        realm(provider, "helheim", CMItems.HELHEIM_RUNE.get(), CMItems.SPIRIT_SIN, CMItems.SPIRIT_WATER);
     }
 
     private static void realm(Consumer<FinishedRecipe> provider, String name, Item rune,

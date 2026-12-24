@@ -9,23 +9,33 @@ import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import com.magicbee.ctnhmana.client.render.BeeNukeProjectileRenderer;
 import com.magicbee.ctnhmana.client.render.CollapseRenderer;
 import com.magicbee.ctnhmana.client.render.CollapserRenderer;
+import com.magicbee.ctnhmana.client.render.CressonRenderer;
 import com.magicbee.ctnhmana.client.render.DeltaSparkRenderer;
 import com.magicbee.ctnhmana.client.render.GiantBeeRenderer;
 import com.magicbee.ctnhmana.client.render.MaliciousThermalilyProjectileRenderer;
 import com.magicbee.ctnhmana.client.render.NullBodyRenderer;
 import com.magicbee.ctnhmana.client.render.OmegaSparkRenderer;
+import com.magicbee.ctnhmana.client.render.PixieRenderer;
+import com.magicbee.ctnhmana.client.render.RainbowFishRenderer;
 import com.magicbee.ctnhmana.client.render.RoyalServantBeeRenderer;
+import com.magicbee.ctnhmana.client.render.TerraWaveRenderer;
 import com.magicbee.ctnhmana.client.render.VoidBulletRenderer;
 import com.magicbee.ctnhmana.client.render.WitherAconiteProjectileRenderer;
 import com.magicbee.ctnhmana.common.entity.Collapse;
 import com.magicbee.ctnhmana.common.entity.Collapser;
+import com.magicbee.ctnhmana.common.entity.Cresson;
 import com.magicbee.ctnhmana.common.entity.DeltaSpark;
+import com.magicbee.ctnhmana.common.entity.Kingdom;
 import com.magicbee.ctnhmana.common.entity.GiantBee;
 import com.magicbee.ctnhmana.common.entity.NullBody;
 import com.magicbee.ctnhmana.common.entity.OmegaSpark;
+import com.magicbee.ctnhmana.common.entity.Pixie;
+import com.magicbee.ctnhmana.common.entity.RainbowFish;
 import com.magicbee.ctnhmana.common.entity.RoyalServantBee;
 import com.magicbee.ctnhmana.common.entity.projectile.BeeNukeProjectile;
+import com.magicbee.ctnhmana.common.entity.projectile.CressonMissile;
 import com.magicbee.ctnhmana.common.entity.projectile.MaliciousThermalilyProjectile;
+import com.magicbee.ctnhmana.common.entity.projectile.TerraWave;
 import com.magicbee.ctnhmana.common.entity.projectile.VoidBullet;
 import com.magicbee.ctnhmana.common.entity.projectile.WitherAconiteProjectile;
 import com.tterrag.registrate.util.entry.EntityEntry;
@@ -34,11 +44,57 @@ import static com.magicbee.ctnhmana.CTNHMana.REGISTRATE;
 
 public class CMEntities {
 
+    public static final EntityEntry<RainbowFish> RAINBOW_FISH = REGISTRATE
+            .entity("rainbow_fish", RainbowFish::new, MobCategory.WATER_AMBIENT)
+            .cnlang("彩虹鱼")
+            .lang("Rainbow Fish")
+            .properties(props -> props.sized(0.5F, 0.3F).setTrackingRange(6))
+            .attributes(RainbowFish::createAttributes)
+            .loot((tables, type) -> tables.add(type, LootTable.lootTable()))
+            .renderer(() -> RainbowFishRenderer::new)
+            .register();
+
     private static LootTable.Builder spiritFragmentLoot() {
         return LootTable.lootTable().withPool(LootPool.lootPool()
                 .setRolls(ConstantValue.exactly(1))
                 .add(LootItem.lootTableItem(CMItems.SPIRIT_REALM_FRAGMENT.get())));
     }
+
+    public static final EntityEntry<Cresson> CRESSON = REGISTRATE
+            .entity("cresson", Cresson::new, MobCategory.MONSTER)
+            .cnlang("无垠回荡克雷松")
+            .lang("Cresson, the Boundless Echo")
+            .properties(props -> props.sized(Cresson.SIZE, Cresson.SIZE).fireImmune().setTrackingRange(12).setUpdateInterval(1))
+            .attributes(Cresson::createAttributes)
+            .loot((tables, type) -> tables.add(type, LootTable.lootTable()))
+            .renderer(() -> CressonRenderer::new)
+            .register();
+
+    public static final EntityEntry<CressonMissile> CRESSON_MISSILE = REGISTRATE
+            .entity("cresson_missile", CressonMissile::new, MobCategory.MISC)
+            .cnlang("克雷松追踪导弹")
+            .lang("Cresson Missile")
+            .properties(props -> props.sized(0.5F, 0.5F).noSave().setTrackingRange(10).setUpdateInterval(1))
+            .renderer(() -> CressonRenderer.Missile::new)
+            .register();
+
+    public static final EntityEntry<Kingdom> KINGDOM = REGISTRATE
+            .entity("kingdom", Kingdom::new, MobCategory.MISC)
+            .cnlang("国度")
+            .lang("Kingdom")
+            .properties(props -> props.sized(0.1F, 0.1F).fireImmune().setTrackingRange(10))
+            .renderer(() -> CressonRenderer.Field::new)
+            .register();
+
+    public static final EntityEntry<Pixie> PIXIE = REGISTRATE
+            .entity("pixie", Pixie::new, MobCategory.CREATURE)
+            .cnlang("小精灵")
+            .lang("Pixie")
+            .properties(props -> props.sized(0.35F, 0.6F).setTrackingRange(8))
+            .attributes(Pixie::createAttributes)
+            .loot((tables, type) -> tables.add(type, LootTable.lootTable()))
+            .renderer(() -> PixieRenderer::new)
+            .register();
 
     public static final EntityEntry<NullBody> NULL_BODY = REGISTRATE
             .entity("null_body", NullBody::new, MobCategory.MONSTER)
@@ -68,6 +124,14 @@ public class CMEntities {
             .attributes(Collapse::createAttributes)
             .loot((tables, type) -> tables.add(type, spiritFragmentLoot()))
             .renderer(() -> CollapseRenderer::new)
+            .register();
+
+    public static final EntityEntry<TerraWave> TERRA_WAVE = REGISTRATE
+            .entity("terra_wave", TerraWave::new, MobCategory.MISC)
+            .cnlang("泰拉剑气")
+            .lang("Terra Wave")
+            .properties(props -> props.sized(1.4F, 0.6F).noSave().setTrackingRange(8).setUpdateInterval(1))
+            .renderer(() -> TerraWaveRenderer::new)
             .register();
 
     public static final EntityEntry<VoidBullet> VOID_BULLET = REGISTRATE

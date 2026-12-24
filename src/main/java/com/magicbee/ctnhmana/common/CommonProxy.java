@@ -1,6 +1,8 @@
 package com.magicbee.ctnhmana.common;
 
 import com.gregtechceu.gtceu.api.GTCEuAPI;
+import com.gregtechceu.gtceu.api.data.DimensionMarker;
+import com.gregtechceu.gtceu.common.data.GTDimensionMarkers;
 import com.gregtechceu.gtceu.api.data.chemical.material.event.MaterialEvent;
 import com.gregtechceu.gtceu.api.data.chemical.material.event.MaterialRegistryEvent;
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
@@ -11,6 +13,10 @@ import com.gregtechceu.gtceu.common.unification.material.MaterialRegistryManager
 import net.minecraft.data.DataGenerator;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.SpawnPlacements;
+import net.minecraft.world.entity.animal.WaterAnimal;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraftforge.event.entity.SpawnPlacementRegisterEvent;
 import net.minecraftforge.common.data.ExistingFileHelper;
 import net.minecraftforge.data.event.GatherDataEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -23,6 +29,7 @@ import com.magicbee.ctnhmana.CMConfig;
 import com.magicbee.ctnhmana.CTNHMana;
 import com.magicbee.ctnhmana.client.ponder.CTNHManaPonderPlugin;
 import com.magicbee.ctnhmana.common.machine.miner.DisplacementMiner;
+import com.magicbee.ctnhmana.common.world.Alfheim;
 import com.magicbee.ctnhmana.data.CMDatagen;
 import com.magicbee.ctnhmana.networking.packets.CMNetworking;
 import com.magicbee.ctnhmana.registry.*;
@@ -44,6 +51,10 @@ public class CommonProxy {
     public static void init() {
         IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
         modEventBus.addGenericListener(MachineDefinition.class, CommonProxy::registerMachines);
+        modEventBus.addGenericListener(DimensionMarker.class, CommonProxy::registerDimensionMarker);
+        Alfheim.FEATURES.register(modEventBus);
+        Alfheim.CARVERS.register(modEventBus);
+        Alfheim.DENSITIES.register(modEventBus);
         modEventBus.addGenericListener(GTRecipeType.class, CommonProxy::registerRecipeTypes);
         modEventBus.addGenericListener(RecipeConditionType.class, CommonProxy::registerRecipeConditions);
 
@@ -65,6 +76,11 @@ public class CommonProxy {
         GTMaterialAddon.init();
     }
 
+    public static void registerDimensionMarker(GTCEuAPI.RegisterEvent<ResourceLocation, DimensionMarker> event) {
+        GTDimensionMarkers.createAndRegister(Alfheim.LEVEL.location(), 3, () -> CMBlocks.ELVEN_GRASS_BLOCK.get(),
+                Alfheim.dimensionName.key());
+    }
+
     public static void registerMachines(GTCEuAPI.RegisterEvent<ResourceLocation, MachineDefinition> event) {
         CMMachines.init();
         CMMultiblockMachines.init();
@@ -81,6 +97,13 @@ public class CommonProxy {
     @SubscribeEvent
     public void registerMaterial(MaterialRegistryEvent event) {
         MaterialRegistryManager.getInstance().createRegistry(CTNHMana.MODID);
+    }
+
+    @SubscribeEvent
+    public void registerSpawns(SpawnPlacementRegisterEvent event) {
+        event.register(CMEntities.RAINBOW_FISH.get(), SpawnPlacements.Type.IN_WATER,
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, WaterAnimal::checkSurfaceWaterAnimalSpawnRules,
+                SpawnPlacementRegisterEvent.Operation.REPLACE);
     }
 
     @SubscribeEvent

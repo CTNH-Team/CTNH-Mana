@@ -27,7 +27,7 @@ public class CMTagPrefixes {
                         () -> BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_WHITE)
                                 .strength(2.0F, 10.0F).sound(SoundType.STONE)
                                 .instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops(),
-                        ResourceLocation.tryParse("botania:block/polished_livingrock"), false, false, true);
+                        ResourceLocation.fromNamespaceAndPath("botania", "block/livingrock"), false, false, true);
 
         oreLivingrock.addSecondaryMaterial(new MaterialStack(CMMaterials.Livingrock, TagPrefix.dust.materialAmount()));
     }

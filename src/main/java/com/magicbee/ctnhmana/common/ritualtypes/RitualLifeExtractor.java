@@ -17,8 +17,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 
+import com.magicbee.ctnhmana.common.entity.Pixie;
 import com.magicbee.ctnhmana.registry.CMMaterials;
-import mythicbotany.alfheim.content.AlfPixie;
 import wayoftime.bloodmagic.api.compat.EnumDemonWillType;
 import wayoftime.bloodmagic.demonaura.WorldDemonWillHandler;
 import wayoftime.bloodmagic.ritual.*;
@@ -68,9 +68,8 @@ public class RitualLifeExtractor extends Ritual {
         double CORROSIVEWILL = this.getWillRespectingConfig(world, pos, EnumDemonWillType.CORROSIVE, willConfig);
         double destructiveWill = this.getWillRespectingConfig(world, pos, EnumDemonWillType.DESTRUCTIVE, willConfig);
         double vengefulWill = this.getWillRespectingConfig(world, pos, EnumDemonWillType.VENGEFUL, willConfig);
-        var pixielList = world.getEntitiesOfClass(AlfPixie.class, axis);
+        var pixies = world.getEntitiesOfClass(Pixie.class, axis);
         var animalList = world.getEntitiesOfClass(Animal.class, axis);
-        var fxxk = world.getEntities(null, axis);
         Holder<DamageType> type = world
                 .registryAccess()
                 .registryOrThrow(Registries.DAMAGE_TYPE)
@@ -145,7 +144,7 @@ public class RitualLifeExtractor extends Ritual {
             ((ServerLevel) world).addFreshEntity(itemEntity);
             totalEffects++;
         }
-        for (AlfPixie pixie : pixielList) {
+        for (Pixie pixie : pixies) {
             if (totalEffects >= maxEffects) {
                 break;
             }

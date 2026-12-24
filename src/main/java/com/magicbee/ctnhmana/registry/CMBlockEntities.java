@@ -1,5 +1,13 @@
 package com.magicbee.ctnhmana.registry;
 
+import com.magicbee.ctnhmana.client.render.ElementRelayRenderer;
+import com.magicbee.ctnhmana.client.render.FlowerBoxRenderer;
+import com.magicbee.ctnhmana.client.render.RuneStandRenderer;
+import com.magicbee.ctnhmana.common.blockentity.ElementRelayBlockEntity;
+import com.magicbee.ctnhmana.common.blockentity.ElvenPlateBlockEntity;
+import com.magicbee.ctnhmana.common.blockentity.FlowerBoxBlockEntity;
+import com.magicbee.ctnhmana.common.blockentity.PixieHomeBlockEntity;
+import com.magicbee.ctnhmana.common.blockentity.RuneStandBlockEntity;
 import com.magicbee.ctnhmana.common.blockentity.WitherAconiteTrapBlockEntity;
 import com.magicbee.ctnhmana.common.blockentity.flower.AnattaLotusBlockEntity;
 import com.magicbee.ctnhmana.common.blockentity.flower.BlackVeinMarigoldBlockEntity;
@@ -15,6 +23,34 @@ import static com.magicbee.ctnhmana.CTNHMana.REGISTRATE;
 public class CMBlockEntities {
 
     public static void init() {}
+
+    public static final BlockEntityEntry<PixieHomeBlockEntity> PIXIE_HOME = REGISTRATE
+            .blockEntity("pixie_home", PixieHomeBlockEntity::new)
+            .validBlock(CMBlocks.PIXIE_HOME)
+            .register();
+
+    public static final BlockEntityEntry<ElementRelayBlockEntity> ELEMENT_RELAY = REGISTRATE
+            .blockEntity("element_relay", ElementRelayBlockEntity::new)
+            .validBlock(CMBlocks.ELEMENT_RELAY)
+            .renderer(() -> ElementRelayRenderer::new)
+            .register();
+
+    public static final BlockEntityEntry<FlowerBoxBlockEntity> FLOWER_BOX = REGISTRATE
+            .blockEntity("flower_box", FlowerBoxBlockEntity::new)
+            .validBlock(CMBlocks.FLOWER_BOX)
+            .renderer(() -> FlowerBoxRenderer::new)
+            .register();
+
+    public static final BlockEntityEntry<RuneStandBlockEntity> RUNE_STAND = REGISTRATE
+            .blockEntity("rune_stand", RuneStandBlockEntity::new)
+            .validBlock(CMBlocks.RUNE_STAND)
+            .renderer(() -> RuneStandRenderer::new)
+            .register();
+
+    public static final BlockEntityEntry<ElvenPlateBlockEntity> ELVEN_PLATE = REGISTRATE
+            .blockEntity("elven_plate", ElvenPlateBlockEntity::new)
+            .validBlock(CMBlocks.ELVEN_PLATE)
+            .register();
 
     public static BlockEntityEntry<DemonFlytrapBlockEntity> DEMON_FLYTRAP = REGISTRATE
             .blockEntity("demon_flytrap", DemonFlytrapBlockEntity::new)

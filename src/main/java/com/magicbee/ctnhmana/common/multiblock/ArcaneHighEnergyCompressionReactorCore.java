@@ -62,7 +62,6 @@ import static com.gregtechceu.gtceu.api.data.tag.TagPrefix.dust;
 import static com.magicbee.ctnhmana.data.lang.AHCCRuneLang.*;
 import static com.magicbee.ctnhmana.registry.CMGuiTextures.AHCC_BACKGROUND;
 import static com.magicbee.ctnhmana.registry.CMMaterials.Livingrock;
-import static mythicbotany.register.ModItems.*;
 
 public class ArcaneHighEnergyCompressionReactorCore extends RecipeMultiblockMachine implements IFancyUIMachine,
                                                     IDisplayUIMachine, IExplosionMachine, IChannelMachine,
@@ -458,7 +457,7 @@ public class ArcaneHighEnergyCompressionReactorCore extends RecipeMultiblockMach
             }
         }
         // 矮人国度符文：每个额外提供5地元素
-        int nidavellirRuneCount = getRuneCount(nidavellirRune);
+        int nidavellirRuneCount = getRuneCount(CMItems.NIDAVELLIR_RUNE.get());
         if (nidavellirRuneCount > 0) {
             elementMap.put(RuneElementType.EARTH,
                     elementMap.getOrDefault(RuneElementType.EARTH, 0) + nidavellirRuneCount * 5);
@@ -883,15 +882,15 @@ public class ArcaneHighEnergyCompressionReactorCore extends RecipeMultiblockMach
         if (stack.getItem().equals(BotaniaItems.runeEnvy)) return ahccRuneEnvy;
         if (stack.getItem().equals(BotaniaItems.runePride)) return ahccRunePride;
 
-        if (stack.getItem().equals(asgardRune)) return ahccRuneAsgard;
-        if (stack.getItem().equals(vanaheimRune)) return ahccRuneVanaheim;
-        if (stack.getItem().equals(alfheimRune)) return ahccRuneAlfheim;
-        if (stack.getItem().equals(midgardRune)) return ahccRuneMidgard;
-        if (stack.getItem().equals(joetunheimRune)) return ahccRuneJotunheim;
-        if (stack.getItem().equals(muspelheimRune)) return ahccRuneMuspelheim;
-        if (stack.getItem().equals(niflheimRune)) return ahccRuneNiflheim;
-        if (stack.getItem().equals(nidavellirRune)) return ahccRuneNidavellir;
-        if (stack.getItem().equals(helheimRune)) return ahccRuneHelheim;
+        if (stack.is(CMItems.ASGARD_RUNE.get())) return ahccRuneAsgard;
+        if (stack.is(CMItems.VANAHEIM_RUNE.get())) return ahccRuneVanaheim;
+        if (stack.is(CMItems.ALFHEIM_RUNE.get())) return ahccRuneAlfheim;
+        if (stack.is(CMItems.MIDGARD_RUNE.get())) return ahccRuneMidgard;
+        if (stack.is(CMItems.JOETUNHEIM_RUNE.get())) return ahccRuneJotunheim;
+        if (stack.is(CMItems.MUSPELHEIM_RUNE.get())) return ahccRuneMuspelheim;
+        if (stack.is(CMItems.NIFLHEIM_RUNE.get())) return ahccRuneNiflheim;
+        if (stack.is(CMItems.NIDAVELLIR_RUNE.get())) return ahccRuneNidavellir;
+        if (stack.is(CMItems.HELHEIM_RUNE.get())) return ahccRuneHelheim;
         return null;
     }
 
@@ -1181,10 +1180,10 @@ public class ArcaneHighEnergyCompressionReactorCore extends RecipeMultiblockMach
                         if (isValidLocation(i, j - 1) && heatmap[i][j - 1] > 0) heatmap[i][j - 1] *= multiplier;
                         if (isValidLocation(i, j + 1) && heatmap[i][j + 1] > 0) heatmap[i][j + 1] *= multiplier;
                     }
-                    if (stack.getItem().equals(asgardRune)) {
+                    if (stack.is(CMItems.ASGARD_RUNE.get())) {
                         // 阿斯加德符文（神域）：预留效果（暂未实现）
                     }
-                    if (stack.getItem().equals(vanaheimRune)) {
+                    if (stack.is(CMItems.VANAHEIM_RUNE.get())) {
                         // 华纳海姆符文（华纳神族/丰饶）：
                         // 增加 水元素*地元素*2 的热量上限
                         // 当(水元素+地元素)达到阈值时，额外乘算：
@@ -1199,16 +1198,16 @@ public class ArcaneHighEnergyCompressionReactorCore extends RecipeMultiblockMach
                         maxHeat += bonusMaxHeat;
                         stabilitymap[i][j] += 2;
                     }
-                    if (stack.getItem().equals(alfheimRune)) {
+                    if (stack.is(CMItems.ALFHEIM_RUNE.get())) {
                         // 亚尔夫海姆符文（精灵之国）：预留效果（暂未实现）
                     }
-                    if (stack.getItem().equals(midgardRune)) {
+                    if (stack.is(CMItems.MIDGARD_RUNE.get())) {
                         // 米德加德符文（人类世界/中庭）：预留效果（暂未实现）
                     }
-                    if (stack.getItem().equals(joetunheimRune)) {
+                    if (stack.is(CMItems.JOETUNHEIM_RUNE.get())) {
                         // 约顿海姆符文（巨人国度）：预留效果（暂未实现）
                     }
-                    if (stack.getItem().equals(muspelheimRune)) {
+                    if (stack.is(CMItems.MUSPELHEIM_RUNE.get())) {
                         // 穆斯贝尔海姆符文（火焰国度）：
                         // 1) 自身长十字范围（整行整列）所有注术单元产热+10%
                         // 2) 若火元素占比最多：
@@ -1290,10 +1289,10 @@ public class ArcaneHighEnergyCompressionReactorCore extends RecipeMultiblockMach
                             }
                         }
                     }
-                    if (stack.getItem().equals(niflheimRune)) {
+                    if (stack.is(CMItems.NIFLHEIM_RUNE.get())) {
                         // 尼福尔海姆符文（雾之国/寒雾与冰）：预留效果（暂未实现）
                     }
-                    if (stack.getItem().equals(nidavellirRune)) {
+                    if (stack.is(CMItems.NIDAVELLIR_RUNE.get())) {
                         // 尼达维勒符文（矮人国度/锻造）：
                         // 自身额外提供5地元素（已在元素统计阶段结算）
                         // 若地元素最多，且当前热量<上限50%，触发一次地系终端：
@@ -1339,7 +1338,7 @@ public class ArcaneHighEnergyCompressionReactorCore extends RecipeMultiblockMach
                         }
                         stabilitymap[i][j] += selfStabilityCost;
                     }
-                    if (stack.getItem().equals(helheimRune)) {
+                    if (stack.is(CMItems.HELHEIM_RUNE.get())) {
                         // 赫尔海姆符文（冥界/死亡）：预留效果（暂未实现）
                     }
                 } else {

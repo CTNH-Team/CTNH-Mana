@@ -1,4 +1,5 @@
 {
+  "render_type": "minecraft:cutout_mipped",
   "parent": "block/cube",
   "textures": {
     "static": "ctnhmana:block/zenith_eye_static",

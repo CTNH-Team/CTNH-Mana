@@ -11,12 +11,10 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
-import com.magicbee.ctnhmana.data.recipe.builder.botania.ElfPlateRecipeBuilder;
 import com.magicbee.ctnhmana.data.recipe.builder.botania.TerraPlateRecipeBuilder;
 import com.magicbee.ctnhmana.registry.*;
 import com.magicbee.ctnhmana.registry.CMMachines;
 import dev.shadowsoffire.apotheosis.adventure.Adventure;
-import mythicbotany.register.ModItems;
 import wayoftime.bloodmagic.common.fluid.BloodMagicFluids;
 
 import java.util.Locale;
@@ -197,7 +195,7 @@ public class ManaMachineRecipes {
                 .output(TWISTED_FUSION_MK1.asStack())
                 .mana(7777777)
                 .save(provider);
-        ElfPlateRecipeBuilder.builder("twist_reactor_mk2")
+        TerraPlateRecipeBuilder.builder("twist_reactor_mk2")
                 .input(TWISTED_FUSION_MK1.getItem())
                 .input(DIMENSION_TWISTED_COIL.asItem())
                 .input(SUPERNORMAL_MAGIC_CALCULATE_CORE.asItem())
@@ -205,6 +203,7 @@ public class ManaMachineRecipes {
                 .input(STARLIGHT_RUNE.asItem())
                 .output(TWISTED_FUSION_MK2.asStack())
                 .mana(77777777)
+                .allowReactor(false)
                 .save(provider);
         TerraPlateRecipeBuilder.builder("twist_reactor_mk3")
                 .input(TWISTED_FUSION_MK2.getItem())
@@ -233,7 +232,7 @@ public class ManaMachineRecipes {
                 .save(provider);
         GTRecipeTypes.ASSEMBLER_RECIPES.recipeBuilder("industral_blood_altar")// 工业血之祭坛
                 .inputItems(ChemicalHelper.get(gear, COAGULBLOODGOLD), 16)
-                .inputItems(BLANK_RUNE.get().asItem(), 16)
+                .inputItems(BLANK_RUNE_ITEM, 16)
                 .inputItems(BLOOD_ALTAR.get().asItem(), 1)
                 .inputItems(SLATE.get())
                 .inputFluids(FluidIngredient.of(BloodMagicFluids.LIFE_ESSENCE_FLUID.get(), 10000))
@@ -461,7 +460,7 @@ public class ManaMachineRecipes {
                 .inputItems(FIELD_GENERATOR_IV.asStack(16))
                 .inputItems(ChemicalHelper.get(plate, NiobiumTitanium), 64)
                 .inputItems(ChemicalHelper.get(wireGtOctal, Aerialite), 32)
-                .inputItems(ModItems.alfheimRune, 64)
+                .inputItems(ALFHEIM_RUNE.get(), 64)
                 .inputFluids(MANA_STABLE_COOLDOWN.getFluid(14400))
                 .inputFluids(Mana.getFluid(14400))
                 .inputFluids(Zenith_essence.getFluid(14400))

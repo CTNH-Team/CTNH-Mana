@@ -10,6 +10,7 @@ import net.minecraft.world.item.crafting.RecipeSerializer;
 
 import com.google.gson.JsonObject;
 import com.magicbee.ctnhmana.data.recipe.*;
+import com.magicbee.ctnhmana.common.world.LivingrockLayer;
 import com.magicbee.ctnhmana.registry.*;
 import org.jetbrains.annotations.Nullable;
 import tech.vixhentx.mcmod.ctnhlib.data.recipe.RecipeRemovalHelper;
@@ -48,6 +49,16 @@ public class CTNHManaGTAddon implements IGTAddon {
     }
 
     @Override
+    public void registerWorldgenLayers() {
+        LivingrockLayer.registerLayer();
+    }
+
+    @Override
+    public void registerOreVeins() {
+        LivingrockLayer.registerVeins();
+    }
+
+    @Override
     public void registerElements() {
         CMElements.init();
     }
@@ -70,7 +81,6 @@ public class CTNHManaGTAddon implements IGTAddon {
         ManaRecipes.init(provider);
         BeamsRecipes.init(provider);
         RuneAltarRecipes.init(provider);
-        runeRitualRecipes.init(provider);
         TerraPlateRecipes.init(provider);
         ManaPoolRecipes.init(provider);
         ManaMachineBlockRecipes.init(provider);
@@ -134,7 +144,6 @@ public class CTNHManaGTAddon implements IGTAddon {
         RecipeRemovalHelper.remove(new RemoveFilter().type("botania:runic_altar"));
         RecipeRemovalHelper.remove(new RemoveFilter().type("botania:terra_plate"));
         RecipeRemovalHelper.remove(new RemoveFilter().type("extrabotany:petal_apothecary"));
-        RecipeRemovalHelper.remove(new RemoveFilter().idRegex("mythicbotany:.*_runic_altar"));
         RecipeRemovalHelper.remove(new RemoveFilter().type("bloodmagic:soulforge"));
     }
 }

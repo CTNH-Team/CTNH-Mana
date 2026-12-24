@@ -10,17 +10,22 @@ import com.gregtechceu.gtceu.data.recipe.CustomTags;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.MobBucketItem;
+import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.item.Rarity;
 import net.minecraftforge.client.model.generators.ModelFile;
+import net.minecraftforge.common.ForgeSpawnEggItem;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.FluidUtil;
 
 import com.ctnhlang.CN;
 import com.ctnhlang.EN;
+import com.magicbee.ctnhmana.common.item.SpiritRealmFragmentItem;
 import com.magicbee.ctnhmana.common.item.ZenithDebugToolItem;
 import com.magicbee.ctnhmana.common.item.bloodmagicjade.JadeItem;
 import com.magicbee.ctnhmana.common.item.bosssummoner.BossSummonerBehavior;
@@ -32,10 +37,13 @@ import com.magicbee.ctnhmana.common.item.equipment.CompressionOrbItem;
 import com.magicbee.ctnhmana.common.item.equipment.KoishiEyeItem;
 import com.magicbee.ctnhmana.common.item.equipment.SaberWandItem;
 import com.magicbee.ctnhmana.common.item.equipment.ShroudTerminalItem;
+import com.magicbee.ctnhmana.common.item.equipment.SkyDestroyerItem;
 import com.magicbee.ctnhmana.common.item.equipment.TaintedBloodWeepingEye;
+import com.magicbee.ctnhmana.common.item.equipment.TerraBroadswordItem;
 import com.magicbee.ctnhmana.common.item.equipment.YurikoRingItem;
 import com.magicbee.ctnhmana.common.item.manamachineupgrade.*;
 import com.magicbee.ctnhmana.common.item.rune.IRuneItem;
+import com.magicbee.ctnhmana.common.item.rune.RuneElementType;
 import com.magicbee.ctnhmana.common.item.rune.SpireUpgradeRuneItem;
 import com.magicbee.ctnhmana.registry.items.CMFuelItems;
 import com.tterrag.registrate.util.entry.ItemEntry;
@@ -55,11 +63,48 @@ public class CMItems {
         REGISTRATE.creativeModeTab(() -> CMCreativeModeTabs.ITEM);
     }
 
+    private static ItemEntry<IRuneItem> tierFourRune(String name, String cnName, RuneElementType first,
+                                                     RuneElementType second) {
+        return REGISTRATE.item(name + "_rune", properties -> new IRuneItem(properties, List.of(first, second), 4))
+                .cnlang(cnName + "符文")
+                .tag(BotaniaTags.Items.RUNES)
+                .register();
+    }
+
     public static void registerItem() {
+        RAINBOW_FISH_BUCKET = REGISTRATE.item("rainbow_fish_bucket",
+                props -> new MobBucketItem(() -> CMEntities.RAINBOW_FISH.get(), () -> Fluids.WATER,
+                        () -> SoundEvents.BUCKET_EMPTY_FISH, props.stacksTo(1)))
+                .cnlang("彩虹鱼桶")
+                .lang("Bucket of Rainbow Fish")
+                .register();
+
+        PIXIE_SPAWN_EGG = REGISTRATE.item("pixie_spawn_egg",
+                props -> new ForgeSpawnEggItem(() -> CMEntities.PIXIE.get(), 0xF682B8, 0xFFE4F3, props))
+                .cnlang("小精灵刷怪蛋")
+                .lang("Pixie Spawn Egg")
+                .model((ctx, prov) -> prov.withExistingParent(ctx.getName(), prov.mcLoc("item/template_spawn_egg")))
+                .register();
+
+        ASGARD_RUNE = tierFourRune("asgard", "阿斯加德", FIRE, WIND);
+        VANAHEIM_RUNE = tierFourRune("vanaheim", "华纳海姆", WATER, EARTH);
+        ALFHEIM_RUNE = tierFourRune("alfheim", "精灵国", WIND, WATER);
+        MIDGARD_RUNE = tierFourRune("midgard", "米德加德", EARTH, WIND);
+        JOETUNHEIM_RUNE = tierFourRune("joetunheim", "约顿海姆", EARTH, WATER);
+        MUSPELHEIM_RUNE = tierFourRune("muspelheim", "穆斯贝尔海姆", FIRE, EARTH);
+        NIFLHEIM_RUNE = tierFourRune("niflheim", "尼福尔海姆", WATER, WIND);
+        NIDAVELLIR_RUNE = tierFourRune("nidavellir", "尼达维", EARTH, FIRE);
+        HELHEIM_RUNE = tierFourRune("helheim", "赫尔海姆", SIN, WATER);
+
         SPIRIT_REALM_FRAGMENT = REGISTRATE
-                .item("spirit_realm_fragment", Item::new)
+                .item("spirit_realm_fragment", SpiritRealmFragmentItem::new)
                 .cnlang("灵界碎片")
                 .lang("Spirit Realm Fragment")
+                .register();
+        INSTRUMENT_FRAGMENT = REGISTRATE
+                .item("instrument_fragment", SpiritRealmFragmentItem::new)
+                .cnlang("灵界碎片 · 调谐：器具")
+                .lang("Spirit Realm Fragment · Attuned: Instrument of Desire")
                 .register();
         BOSS_SUMMONER = REGISTRATE
                 .item("boss_summoner", ThrowItem::new)
@@ -280,6 +325,18 @@ public class CMItems {
                 .tag(CustomTags.IV_CIRCUITS)
                 .onRegister(attach(new TooltipBehavior(text -> itemTooltipsChange(will_crystal_circuit_lang, text))))
                 .register();
+        SKY_DESTROYER = REGISTRATE.item("sky_destroyer", SkyDestroyerItem::new)
+                .cnlang("天域毁灭者")
+                .lang("Sky Destroyer")
+                .tag(ItemTags.PICKAXES)
+                .model((ctx, provider) -> {})
+                .register();
+        TERRA_BROADSWORD = REGISTRATE.item("terra_broadsword", TerraBroadswordItem::new)
+                .cnlang("泰拉阔剑")
+                .lang("Terra Broadsword")
+                .tag(ItemTags.SWORDS)
+                .model((ctx, provider) -> {})
+                .register();
         SABER_WAND = REGISTRATE
                 .item("saber_wand", SaberWandItem::new)
                 .cnlang("§9电子精灵法杖")
@@ -307,8 +364,8 @@ public class CMItems {
                 .register();
         SHROUD_TERMINAL = REGISTRATE
                 .item("shroud_terminal", ShroudTerminalItem::new)
-                .cnlang("虚境指示终端")
-                .lang("Shroud Survey Terminal")
+                .cnlang("灵能光环指示终端")
+                .lang("Psionic Aura Survey Terminal")
                 .properties(properties -> properties.stacksTo(1).rarity(Rarity.RARE))
                 .model((ctx, provider) -> {
                     // 手绘终端模型随 src/main/resources 提供。
@@ -527,6 +584,17 @@ public class CMItems {
     public static ItemEntry<ThrowItem> ADVANCED_BOSS_SUMMONER;
     public static ItemEntry<ComponentItem> MANA_CIRCUIT_BOARD;
     public static ItemEntry<ComponentItem> ZENITH_STAR;
+    public static ItemEntry<ForgeSpawnEggItem> PIXIE_SPAWN_EGG;
+    public static ItemEntry<MobBucketItem> RAINBOW_FISH_BUCKET;
+    public static ItemEntry<IRuneItem> ASGARD_RUNE;
+    public static ItemEntry<IRuneItem> VANAHEIM_RUNE;
+    public static ItemEntry<IRuneItem> ALFHEIM_RUNE;
+    public static ItemEntry<IRuneItem> MIDGARD_RUNE;
+    public static ItemEntry<IRuneItem> JOETUNHEIM_RUNE;
+    public static ItemEntry<IRuneItem> MUSPELHEIM_RUNE;
+    public static ItemEntry<IRuneItem> NIFLHEIM_RUNE;
+    public static ItemEntry<IRuneItem> NIDAVELLIR_RUNE;
+    public static ItemEntry<IRuneItem> HELHEIM_RUNE;
     public static ItemEntry<IRuneItem> HORIZEN_RUNE;
     public static ItemEntry<IRuneItem> STARLIGHT_RUNE;
     public static ItemEntry<IRuneItem> TWIST_RUNE;
@@ -555,10 +623,13 @@ public class CMItems {
     public static ItemEntry<JadeItem> ETCHING_JADE;
     public static ItemEntry<JadeItem> SUPPRESSION_JADE;
     public static ItemEntry<JadeItem> EPHEMERAL_JADE;
+    public static ItemEntry<SkyDestroyerItem> SKY_DESTROYER;
+    public static ItemEntry<TerraBroadswordItem> TERRA_BROADSWORD;
     public static ItemEntry<SaberWandItem> SABER_WAND;
     public static ItemEntry<ArcaneWandItem> ARCANE_WAND;
     public static ItemEntry<ShroudTerminalItem> SHROUD_TERMINAL;
-    public static ItemEntry<Item> SPIRIT_REALM_FRAGMENT;
+    public static ItemEntry<SpiritRealmFragmentItem> SPIRIT_REALM_FRAGMENT;
+    public static ItemEntry<SpiritRealmFragmentItem> INSTRUMENT_FRAGMENT;
     public static ItemEntry<CompressionOrbItem> COMPRESSION_ORB;
     public static ItemEntry<CaduceusItem> CADUCEUS;
     public static ItemEntry<ComponentItem> BROKEN_RUNE;

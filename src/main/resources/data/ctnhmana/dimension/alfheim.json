@@ -1,0 +1,204 @@
+{
+  "type": "ctnhmana:alfheim",
+  "generator": {
+    "type": "minecraft:noise",
+    "settings": "ctnhmana:alfheim",
+    "biome_source": {
+      "type": "minecraft:multi_noise",
+      "biomes": [
+        {
+          "biome": "ctnhmana:glimmering_lake",
+          "parameters": {
+            "continentalness": [
+              -1.5,
+              -0.15
+            ],
+            "temperature": 0,
+            "humidity": [
+              -1.5,
+              1.5
+            ],
+            "erosion": [
+              -1.5,
+              0
+            ],
+            "weirdness": 0,
+            "depth": [
+              -1.5,
+              1.5
+            ],
+            "offset": 0
+          }
+        },
+        {
+          "biome": "ctnhmana:eternal_plains",
+          "parameters": {
+            "continentalness": [
+              -0.15,
+              0.3
+            ],
+            "temperature": 0,
+            "humidity": [
+              -0.36,
+              0.3
+            ],
+            "erosion": [
+              -1.5,
+              0
+            ],
+            "weirdness": 0,
+            "depth": [
+              -1.5,
+              1.5
+            ],
+            "offset": 0
+          }
+        },
+        {
+          "biome": "ctnhmana:rainbow_meadow",
+          "parameters": {
+            "continentalness": [
+              -0.15,
+              0.3
+            ],
+            "temperature": 0,
+            "humidity": [
+              -1.5,
+              -0.36
+            ],
+            "erosion": [
+              -1.5,
+              0
+            ],
+            "weirdness": 0,
+            "depth": [
+              -1.5,
+              1.5
+            ],
+            "offset": 0
+          }
+        },
+        {
+          "biome": "ctnhmana:glimmering_forest",
+          "parameters": {
+            "continentalness": [
+              -0.15,
+              0.3
+            ],
+            "temperature": 0,
+            "humidity": [
+              0.3,
+              1.5
+            ],
+            "erosion": [
+              -1.5,
+              0
+            ],
+            "weirdness": 0,
+            "depth": [
+              -1.5,
+              1.5
+            ],
+            "offset": 0
+          }
+        },
+        {
+          "biome": "ctnhmana:metamorphic_mountains",
+          "parameters": {
+            "continentalness": [
+              0.3,
+              0.41
+            ],
+            "temperature": 0,
+            "humidity": [
+              -1.5,
+              1.5
+            ],
+            "erosion": [
+              -1.5,
+              1.5
+            ],
+            "weirdness": 0,
+            "depth": [
+              -1.5,
+              1.5
+            ],
+            "offset": 0
+          }
+        },
+        {
+          "biome": "ctnhmana:metamorphic_mountains",
+          "parameters": {
+            "continentalness": [
+              0.41,
+              1.5
+            ],
+            "temperature": 0,
+            "humidity": [
+              -1.5,
+              1.5
+            ],
+            "erosion": [
+              -1.5,
+              1.5
+            ],
+            "weirdness": 0,
+            "depth": [
+              -1.5,
+              0
+            ],
+            "offset": 0
+          }
+        },
+        {
+          "biome": "ctnhmana:deep_oasis",
+          "parameters": {
+            "continentalness": [
+              0.41,
+              1.5
+            ],
+            "temperature": 0,
+            "humidity": [
+              -1.5,
+              1.5
+            ],
+            "erosion": [
+              -1.5,
+              1.5
+            ],
+            "weirdness": 0,
+            "depth": [
+              0,
+              1.5
+            ],
+            "offset": 0
+          }
+        },
+        {
+          "biome": "ctnhmana:great_rift",
+          "parameters": {
+            "continentalness": [
+              -0.15,
+              0.3
+            ],
+            "temperature": 0,
+            "humidity": [
+              -1.5,
+              1.5
+            ],
+            "erosion": [
+              0,
+              1.5
+            ],
+            "weirdness": 0,
+            "depth": [
+              -1.5,
+              1.5
+            ],
+            "offset": 0
+          }
+        }
+      ]
+    }
+  }
+}

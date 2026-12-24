@@ -8,6 +8,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -25,13 +26,17 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
 import com.magicbee.ctnhmana.CTNHMana;
+import com.magicbee.ctnhmana.common.flowerbox.FlowerElements;
 import com.magicbee.ctnhmana.client.gui.radial.CaduceusRadialMenu;
 import com.magicbee.ctnhmana.client.gui.radial.RadialMenuScreen;
 import com.magicbee.ctnhmana.common.capability.DamageClampCapability;
 import com.magicbee.ctnhmana.common.item.caduceus.CaduceusItem;
+import com.magicbee.ctnhmana.common.item.rune.IRuneItem;
+import com.magicbee.ctnhmana.common.item.rune.RuneElementType;
 import com.magicbee.ctnhmana.common.multiblock.HellForgeMachine;
 import com.magicbee.ctnhmana.networking.packets.IndexFortunaPacket;
 import com.magicbee.ctnhmana.registry.CMTags;
+import com.magicbee.ctnhmana.registry.multiblock.Botania;
 import tech.vixhentx.mcmod.ctnhlib.langprovider.Lang;
 import vazkii.botania.common.item.equipment.bauble.ThirdEyeItem;
 import vazkii.botania.common.lib.BotaniaTags;
@@ -42,7 +47,6 @@ import java.util.List;
 import static com.magicbee.ctnhmana.data.lang.ChineseLangHandler.*;
 import static com.magicbee.ctnhmana.event.CMKeyBindings.FORTUNA;
 import static com.magicbee.ctnhmana.event.CMKeyBindings.OPEN_CADUCEUS;
-import static mythicbotany.register.ModBlocks.petrunia;
 
 @Mod.EventBusSubscriber(modid = CTNHMana.MODID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class ForgeEventHandler {
@@ -59,18 +63,29 @@ public class ForgeEventHandler {
     public static void onItemTooltip(ItemTooltipEvent event) {
         ItemStack stack = event.getItemStack();
 
+        // 仅移除 GT 自动追加的多方块尺寸，保留思索入口以及高级物品信息。
+        if (stack.is(Botania.ELEMENT_RITUAL_ALTAR.getItem())) {
+            event.getToolTip().removeIf(line -> line.getContents() instanceof TranslatableContents text &&
+                    text.getKey().equals("gtceu.multiblock.dimension"));
+            return;
+        }
+
         if (stack.getItem() instanceof ThirdEyeItem) {
             var tooltips = event.getToolTip();
             tooltips = itemTooltipsAdd(satori_thirdeye_tooltip, tooltips);
-        } else if (stack.getItem().equals(petrunia.asItem())) {
-            var tooltips = event.getToolTip();
-            tooltips = itemTooltipsAdd(runeAltarFowerLang, tooltips);
         }
-        if (stack.is(BotaniaTags.Items.RUNES) || stack.is(CMTags.MANA_FUEL_STACK)) {
+        var flowerElements = FlowerElements.of(stack);
+        if (!flowerElements.isEmpty()) {
+            event.getToolTip().add(FlowerElements.choices(flowerElements));
+        }
+        IRuneItem localRune = stack.getItem() instanceof IRuneItem rune && rune.tier == 4 ? rune : null;
+        if (localRune != null || stack.is(BotaniaTags.Items.RUNES) || stack.is(CMTags.MANA_FUEL_STACK)) {
             var tooltips = event.getToolTip();
 
             int tier = 0;
-            if (stack.is(CMTags.TIER1_RUNES)) {
+            if (localRune != null) {
+                tier = localRune.tier;
+            } else if (stack.is(CMTags.TIER1_RUNES)) {
                 tier = 1;
             } else if (stack.is(CMTags.TIER2_RUNES)) {
                 tier = 2;
@@ -96,11 +111,12 @@ public class ForgeEventHandler {
                 tooltips.add(runeTierTags.translate(tier).withStyle(tierColor));
             }
 
-            boolean isFire = stack.is(CMTags.ELEMENT_FIRE);
-            boolean isWater = stack.is(CMTags.ELEMENT_WATER);
-            boolean isWind = stack.is(CMTags.ELEMENT_WIND);
-            boolean isEarth = stack.is(CMTags.ELEMENT_EARTH);
-            boolean isSin = stack.is(CMTags.ELEMENT_SIN);
+            List<RuneElementType> elements = localRune != null ? localRune.element : List.of();
+            boolean isFire = elements.contains(RuneElementType.FIRE) || stack.is(CMTags.ELEMENT_FIRE);
+            boolean isWater = elements.contains(RuneElementType.WATER) || stack.is(CMTags.ELEMENT_WATER);
+            boolean isWind = elements.contains(RuneElementType.WIND) || stack.is(CMTags.ELEMENT_WIND);
+            boolean isEarth = elements.contains(RuneElementType.EARTH) || stack.is(CMTags.ELEMENT_EARTH);
+            boolean isSin = elements.contains(RuneElementType.SIN) || stack.is(CMTags.ELEMENT_SIN);
 
             boolean hasElement = isFire || isWater || isWind || isEarth || isSin;
 

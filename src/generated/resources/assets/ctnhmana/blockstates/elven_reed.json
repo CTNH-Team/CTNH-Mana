@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "half=lower": {
+      "model": "ctnhmana:block/elven_reed_lower"
+    },
+    "half=upper": {
+      "model": "ctnhmana:block/elven_reed_upper"
+    }
+  }
+}

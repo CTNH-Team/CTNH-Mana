@@ -10,6 +10,7 @@ import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.phys.AABB;
@@ -17,7 +18,10 @@ import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.eventbus.api.Event;
 
 import com.magicbee.ctnhmana.CMConfig;
+import com.magicbee.ctnhmana.common.item.SpiritRealmFragmentItem;
+import com.magicbee.ctnhmana.common.machine.GemSublimatorMachine;
 import com.magicbee.ctnhmana.data.ManaData;
+import com.magicbee.ctnhmana.registry.CMItems;
 import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
 import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
@@ -25,6 +29,8 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.EnumMap;
 import java.util.EnumSet;
+import java.util.HashSet;
+import java.util.Set;
 
 /** 每个服务端维度独立持有一份。所有读写均在服务端主线程执行，不主动加载区块。 */
 public final class PsionicAuraManager extends SavedData {
@@ -37,6 +43,8 @@ public final class PsionicAuraManager extends SavedData {
     // 未加载区块冻结强度，只保留序列化数据，不参与每轮计算。
     private final Long2ObjectOpenHashMap<CompoundTag> dormant = new Long2ObjectOpenHashMap<>();
     private final Int2ObjectOpenHashMap<AuraType.Influence> affected = new Int2ObjectOpenHashMap<>();
+    private final Set<ItemEntity> fragments = new HashSet<>();
+    private final Set<GemSublimatorMachine> sublimators = new HashSet<>();
     private LongOpenHashSet dirtyChunks = new LongOpenHashSet();
     private LongOpenHashSet refreshing = new LongOpenHashSet();
     private long lastSurvey = Long.MIN_VALUE;
@@ -265,11 +273,46 @@ public final class PsionicAuraManager extends SavedData {
         return true;
     }
 
+    public void trackFragment(ItemEntity entity) {
+        fragments.add(entity);
+    }
+
+    public void removeFragment(ItemEntity entity) {
+        fragments.remove(entity);
+    }
+
+    public void trackSublimator(GemSublimatorMachine machine, boolean loaded) {
+        if (loaded) sublimators.add(machine);
+        else sublimators.remove(machine);
+    }
+
+    private int instrumentLoss(BlockPos pos, CMConfig.PsionicAura config) {
+        var data = active.get(chunkKey(pos));
+        if (data == null) return 0;
+        var state = data.influenceAt(pos.getX(), pos.getZ());
+        if (state == null || state.type() != AuraType.INSTRUMENT_OF_DESIRE) return 0;
+        return ChunkAuraData.decayAmount(data.strengthAt(pos.getX(), pos.getZ()), state, config);
+    }
+
+    /** 在自然衰减前统一结算，不扫描区块实体，也不因同列有多叠碎片而额外消耗强度。 */
+    private void attuneFragments(CMConfig.PsionicAura config) {
+        fragments.removeIf(entity -> {
+            if (!entity.isAlive() || !entity.getItem().is(CMItems.SPIRIT_REALM_FRAGMENT.get())) return true;
+            int loss = instrumentLoss(entity.blockPosition(), config);
+            if (loss > 0) SpiritRealmFragmentItem.attuneDrop(entity, loss);
+            return !entity.getItem().is(CMItems.SPIRIT_REALM_FRAGMENT.get());
+        });
+        for (var machine : sublimators) {
+            if (!machine.isInValid()) machine.attuneFragment(instrumentLoss(machine.getPos(), config));
+        }
+    }
+
     /** 仅在世界刻开始时调用一次。刻末刷新和生物查询绝不触发衰减。 */
     public void tickDecay() {
         if (active.isEmpty()) return;
         var config = CMConfig.INSTANCE.psionicAura;
         if (level.getGameTime() % config.decayInterval != 0) return;
+        attuneFragments(config);
         var iterator = active.long2ObjectEntrySet().fastIterator();
         while (iterator.hasNext()) {
             var entry = iterator.next();

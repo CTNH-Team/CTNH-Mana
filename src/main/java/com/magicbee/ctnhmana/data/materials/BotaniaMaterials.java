@@ -63,7 +63,7 @@ public class BotaniaMaterials {
                         GENERATE_FOIL, GENERATE_RING)
                 .ingot()
                 .color(0xFD9D31)
-                .iconSet(METALLIC)
+                .iconSet(ALFSTEEL_ICON_SET)
                 .cableProperties(GTValues.V[GTValues.EV], 12, 1, false)
                 .liquid()
                 .buildAndRegister();
@@ -121,6 +121,16 @@ public class BotaniaMaterials {
                 .cnlang("活石")
                 .dust()
                 .color(0xfafafa)
+                .buildAndRegister();
+
+        // 矿石、粉和选矿中间产物由 GT 生成，成品宝石与压缩块复用植物魔法。
+        Dragonstone = REGISTRATE.material(CTNHMana.id("dragonstone"))
+                .cnlang("龙石")
+                .gem()
+                .ore()
+                .color(0xE05EAE)
+                .secondaryColor(0x913A92)
+                .iconSet(MaterialIconSet.DIAMOND)
                 .buildAndRegister();
     }
 }

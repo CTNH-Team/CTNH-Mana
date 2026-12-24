@@ -1,6 +1,54 @@
 {
   "values": [
     {
+      "id": "botania:entropinnyum",
+      "required": false
+    },
+    {
+      "id": "botania:rosa_arcana",
+      "required": false
+    },
+    {
+      "id": "botania:spectrolus",
+      "required": false
+    },
+    {
+      "id": "botania:shulk_me_not",
+      "required": false
+    },
+    {
+      "id": "botania:dandelifeon",
+      "required": false
+    },
+    {
+      "id": "extrabotany:reikarlily",
+      "required": false
+    },
+    {
+      "id": "extrabotany:bellflower",
+      "required": false
+    },
+    {
+      "id": "extrabotany:resoncund",
+      "required": false
+    },
+    {
+      "id": "extrabotany:omniviolet",
+      "required": false
+    },
+    {
+      "id": "extrabotany:tinkle",
+      "required": false
+    },
+    {
+      "id": "ctnhmana:pararosia",
+      "required": false
+    },
+    {
+      "id": "ctnhmana:genethistle",
+      "required": false
+    },
+    {
       "id": "botania:rune_air",
       "required": false
     },
@@ -33,19 +81,19 @@
       "required": false
     },
     {
-      "id": "mythicbotany:asgard_rune",
+      "id": "ctnhmana:asgard_rune",
       "required": false
     },
     {
-      "id": "mythicbotany:alfheim_rune",
+      "id": "ctnhmana:alfheim_rune",
       "required": false
     },
     {
-      "id": "mythicbotany:midgard_rune",
+      "id": "ctnhmana:midgard_rune",
       "required": false
     },
     {
-      "id": "mythicbotany:niflheim_rune",
+      "id": "ctnhmana:niflheim_rune",
       "required": false
     }
   ]

@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:cache_2d",
+  "argument": {
+    "type": "minecraft:noise",
+    "noise": "ctnhmana:forest_humidity",
+    "xz_scale": 0.3125,
+    "y_scale": 0
+  }
+}

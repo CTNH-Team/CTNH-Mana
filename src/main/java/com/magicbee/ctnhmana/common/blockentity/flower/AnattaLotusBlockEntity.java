@@ -13,6 +13,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraftforge.common.ForgeHooks;
 
+import com.magicbee.ctnhmana.common.blockentity.FlowerBoxBlockEntity;
 import com.magicbee.ctnhmana.registry.CMBlocks;
 import org.jetbrains.annotations.Nullable;
 import vazkii.botania.api.block_entity.GeneratingFlowerBlockEntity;
@@ -31,6 +32,13 @@ public class AnattaLotusBlockEntity extends GeneratingFlowerBlockEntity {
     public boolean rebirth = false;
     public int waiting_time = 3000;
 
+    /** 仅恢复箱内焚我莲的轮回阶段，普通种植仍使用原本的存取规则。 */
+    public void restoreBoxCycle(boolean rebirth) {
+        this.rebirth = rebirth;
+        waiting_time = rebirth ? 300 : 3000;
+        MaxMana = rebirth ? 3333333 : 3000;
+    }
+
     @Override
     public int getColor() {
         return 0x785000;
@@ -41,6 +49,12 @@ public class AnattaLotusBlockEntity extends GeneratingFlowerBlockEntity {
         super.tickFlower();
         if (!this.level.isClientSide() && ticksExisted % waiting_time == 0) {
             if (this.rebirth) {
+                var box = FlowerBoxBlockEntity.host(this);
+                if (box != null) {
+                    // 延迟重生由花格箱保存，避免任务重置箱体或写入已卸载的区块。
+                    box.awaitRebirth(2000);
+                    return;
+                }
                 var serverLevel = level;
                 var pos = this.getBlockPos();
                 int respawnAt = level.getServer().getTickCount() + 2000;

@@ -1,0 +1,28 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "ctnhmana:item/terra_broadsword"
+  },
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [0, 90, 35],
+      "translation": [0, 18, 5.5],
+      "scale": [3.4, 3.4, 3.4]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [0, -90, -35],
+      "translation": [0, 18, 5.5],
+      "scale": [3.4, 3.4, 3.4]
+    },
+    "firstperson_righthand": {
+      "rotation": [0, 90, 65],
+      "translation": [4, 11, -2],
+      "scale": [2.72, 2.72, 2.72]
+    },
+    "firstperson_lefthand": {
+      "rotation": [0, -90, -65],
+      "translation": [4, 11, -2],
+      "scale": [2.72, 2.72, 2.72]
+    }
+  }
+}

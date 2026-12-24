@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:cache_2d",
+  "argument": {
+    "type": "ctnhmana:rift_border",
+    "humidity": "ctnhmana:forest_humidity",
+    "fracture": "ctnhmana:rift_fracture"
+  }
+}

@@ -12,6 +12,7 @@ import com.gregtechceu.gtceu.data.recipe.VanillaRecipeHelper;
 
 import net.minecraft.data.recipes.FinishedRecipe;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 
 import appeng.core.definitions.AEItems;
@@ -24,7 +25,6 @@ import com.magicbee.ctnhmana.registry.CMBlocks;
 import com.magicbee.ctnhmana.registry.CMItems;
 import com.magicbee.ctnhmana.registry.CMMaterials;
 import io.github.lounode.extrabotany.common.item.ExtraBotanyItems;
-import mythicbotany.register.ModItems;
 import vazkii.botania.common.block.BotaniaBlocks;
 import vazkii.botania.common.block.BotaniaFlowerBlocks;
 import vazkii.botania.common.item.BotaniaItems;
@@ -45,6 +45,28 @@ import static com.magicbee.ctnhmana.registry.CMRecipeTypes.MANA_REACTOR_RECIPES;
 public class ManaMachineBlockRecipes {
 
     public static void init(Consumer<FinishedRecipe> provider) {
+        VanillaRecipeHelper.addShapedRecipe(provider, "flower_box", FLOWER_BOX.asStack(),
+                "FTF", "LDL", "LLL",
+                'F', ChemicalHelper.get(foil, AlfSteel),
+                'T', ChemicalHelper.get(ingot, TerraSteel),
+                'L', BotaniaBlocks.livingwoodLog.asItem(),
+                'D', Blocks.DIRT.asItem());
+
+        VanillaRecipeHelper.addShapedRecipe(provider, "rune_stand", RUNE_STAND.asStack(),
+                "RRR", "AEA", "MMM",
+                'R', BotaniaItems.runeMana,
+                'A', Items.AMETHYST_SHARD,
+                'E', ChemicalHelper.get(ingot, AlfSteel),
+                'M', ChemicalHelper.get(ingot, ManaSteel));
+
+        VanillaRecipeHelper.addShapedRecipe(provider, "element_relay", ELEMENT_RELAY.asStack(),
+                " S ", "TAT", "LML",
+                'S', BotaniaItems.spark,
+                'L', BotaniaBlocks.livingrock.asItem(),
+                'T', ChemicalHelper.get(ingot, TerraSteel),
+                'A', ChemicalHelper.get(ingot, AlfSteel),
+                'M', ChemicalHelper.get(ingot, ManaSteel));
+
         GTRecipeTypes.ASSEMBLER_RECIPES.recipeBuilder("pure_block") // 纯净机械方块
                 .notConsumable(BotaniaFlowerBlocks.pureDaisy.asItem())
                 .inputItems(BotaniaBlocks.livingrock.asItem(), 2)
@@ -346,7 +368,7 @@ public class ManaMachineBlockRecipes {
                 .save(provider);
         MANA_REACTOR_RECIPES.recipeBuilder("arcane_glass_a") // 奥能屏蔽覆层玻璃
                 .inputItems(ENHANCED_MANA_GLASS.asStack(8))
-                .inputItems(ModItems.niflheimRune, 8)
+                .inputItems(CMItems.NIFLHEIM_RUNE.get(), 8)
                 .inputItems(GTBlocks.CASING_LAMINATED_GLASS.asStack(8))
                 .inputItems(ORICHALCOS_FRAME.asStack())
                 .outputItems(ARCANE_CONSTRAINT_COATED_GLASS.asItem(), 16)

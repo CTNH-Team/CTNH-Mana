@@ -16,10 +16,14 @@ import static com.magicbee.ctnhmana.registry.CMMultiblockMachines.RITUAL_MECHANI
 public class CTNHManaEmiPlugin implements EmiPlugin {
 
     @Override
-    public void initialize(EmiInitRegistry registry) {}
+    public void initialize(EmiInitRegistry registry) {
+        registry.addIngredientSerializer(ElementEmiStack.class, new ElementEmiStack.Serializer());
+    }
 
     @Override
     public void register(EmiRegistry registry) {
+        FlowerBoxEmiRecipe.register(registry);
+        ElementRitualEmiRecipe.register(registry);
         registry.addWorkstation(
                 GTRecipeEMICategory.CATEGORIES.apply(CMRecipeTypes.TwistCollapse.getCategory()),
                 EmiStack.of(AHCC.asStack()));

@@ -1,0 +1,40 @@
+{
+  "has_precipitation": false,
+  "temperature": 0.75,
+  "downfall": 0.55,
+  "effects": {
+    "fog_color": 10061222,
+    "sky_color": 6731001,
+    "water_color": 3784654,
+    "water_fog_color": 1270403,
+    "grass_color": 7692916,
+    "foliage_color": 8284553
+  },
+  "carvers": {
+    "air": [
+      "ctnhmana:alfheim_caves"
+    ]
+  },
+  "features": [
+    [
+      "ctnhmana:great_rift"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "ctnhmana:alfheim_flowers",
+      "ctnhmana:alfheim_grass"
+    ],
+    [
+      "ctnhmana:rift_scars"
+    ]
+  ],
+  "spawners": {},
+  "spawn_costs": {}
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "ctnhmana:block/tall_grass_ruin_lower"
+  }
+}

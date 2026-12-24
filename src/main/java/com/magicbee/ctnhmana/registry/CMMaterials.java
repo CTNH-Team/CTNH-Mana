@@ -10,7 +10,6 @@ import com.magicbee.ctnhmana.CTNHMana;
 import com.magicbee.ctnhmana.data.materials.BotaniaMaterials;
 import io.github.lounode.extrabotany.common.block.ExtraBotanyBlocks;
 import io.github.lounode.extrabotany.common.item.ExtraBotanyItems;
-import mythicbotany.register.ModItems;
 import vazkii.botania.common.block.BotaniaBlocks;
 import vazkii.botania.common.item.BotaniaItems;
 import wayoftime.bloodmagic.common.block.BloodMagicBlocks;
@@ -34,8 +33,10 @@ public class CMMaterials {
     public static Material SHADOWIUM;
 
     public static Material Livingrock;
+    public static Material Dragonstone;
 
     // 自定义图标集
+    public static final MaterialIconSet ALFSTEEL_ICON_SET = new MaterialIconSet("alfsteel", MaterialIconSet.METALLIC);
     public static final MaterialIconSet HEMOPLATINUM_ICON_SET = new MaterialIconSet("hemoplatinum",
             MaterialIconSet.METALLIC);
     public static final MaterialIconSet COAGULBLOODGOLD_ICON_SET = new MaterialIconSet("coagulbloodgold",
@@ -65,10 +66,6 @@ public class CMMaterials {
         TagPrefix.nugget.setIgnored(Elementium, () -> BotaniaItems.elementiumNugget);
         TagPrefix.block.setIgnoredBlock(Elementium, () -> BotaniaBlocks.elementiumBlock);
 
-        TagPrefix.ingot.setIgnored(AlfSteel, () -> ModItems.alfsteelIngot);
-        TagPrefix.nugget.setIgnored(AlfSteel, () -> ModItems.alfsteelNugget);
-        TagPrefix.block.setIgnoredBlock(AlfSteel, () -> mythicbotany.register.ModBlocks.alfsteelBlock);
-
         TagPrefix.ingot.setIgnored(Orichalcos, () -> ExtraBotanyItems.orichalcos);
         TagPrefix.nugget.setIgnored(Orichalcos, () -> ExtraBotanyItems.orichalcosNugget);
         TagPrefix.block.setIgnoredBlock(Orichalcos, () -> ExtraBotanyBlocks.orichalcosBlock);
@@ -89,6 +86,8 @@ public class CMMaterials {
         TagPrefix.block.setIgnoredBlock(SHADOWIUM, () -> ExtraBotanyBlocks.shadowiumBlock);
 
         TagPrefix.block.setIgnoredBlock(Livingrock, () -> BotaniaBlocks.livingrock);
+        TagPrefix.gem.setIgnored(Dragonstone, () -> BotaniaItems.dragonstone);
+        TagPrefix.block.setIgnoredBlock(Dragonstone, () -> BotaniaBlocks.dragonstoneBlock);
     }
 
     public static final Material Mana = REGISTRATE.material(CTNHMana.id("mana"))

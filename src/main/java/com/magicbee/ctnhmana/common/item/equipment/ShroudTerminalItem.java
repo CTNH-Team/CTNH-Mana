@@ -24,7 +24,7 @@ import tech.vixhentx.mcmod.ctnhlib.langprovider.Lang;
 
 import java.util.List;
 
-/** 虚境指示终端只读当前维度的灵能数据，不在物品上保存地图。 */
+/** 灵能光环指示终端只读当前维度的灵能数据，不在物品上保存地图。 */
 public class ShroudTerminalItem extends Item implements HeldItemUIFactory.IHeldItemUIHolder {
 
     @CN("右键查看周围 %s×%s 区块的灵能光环")

@@ -20,6 +20,9 @@ import com.magicbee.ctnhmana.CTNHMana;
 import com.magicbee.ctnhmana.client.render.EternalGardenRender;
 import com.magicbee.ctnhmana.client.render.ManaCondenserRender;
 import com.magicbee.ctnhmana.common.multiblock.EternalGarden;
+import com.magicbee.ctnhmana.common.multiblock.ElementRitualAltar;
+import com.magicbee.ctnhmana.client.render.ElementRitualRender;
+import static com.gregtechceu.gtceu.common.data.models.GTMachineModels.createBasicMachineModel;
 import com.magicbee.ctnhmana.common.multiblock.ManaCondenserMachine;
 import com.magicbee.ctnhmana.common.parts.CMPartsAbility;
 import com.magicbee.ctnhmana.registry.CMBlocks;
@@ -41,6 +44,25 @@ import static net.minecraft.world.level.block.Blocks.WATER;
 public class Botania {
 
     public static void init() {}
+
+    public static final MultiblockMachineDefinition ELEMENT_RITUAL_ALTAR = REGISTRATE
+            .multiblock("element_ritual_altar", ElementRitualAltar::new)
+            .rotationState(RotationState.NON_Y_AXIS)
+            .allowFlip(false)
+            .cnLangValue("元素共鸣仪式台")
+            .blockProp(p -> p.noOcclusion())
+            .pattern(definition -> FactoryBlockPattern.start()
+                    .aisle("R R", "   ")
+                    .aisle(" @ ", " C ")
+                    .aisle("R R", "   ")
+                    .where("@", Predicates.controller(Predicates.blocks(definition.get())))
+                    .where("C", Predicates.blocks(RITUAL_CROWN.get()))
+                    .where("R", Predicates.blocks(ELEMENT_RELAY.get()))
+                    .where(" ", Predicates.any())
+                    .build())
+            .model(createBasicMachineModel(CTNHMana.id("block/ritual_base"))
+                    .andThen(b -> b.addDynamicRenderer(ElementRitualRender::new)))
+            .register();
 
     public final static MultiblockMachineDefinition ETERNAL_GARDEN = REGISTRATE.multiblock("eternal_garden",
             EternalGarden::new)

@@ -31,12 +31,17 @@ import net.minecraft.Util;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
 
 import com.ctnhlang.CN;
 import com.ctnhlang.EN;
 import com.magicbee.ctnhmana.api.machine.gem.GemSublimatorRules;
 import com.magicbee.ctnhmana.api.machine.gem.GemSublimatorRules.MaterialBoost;
+import com.magicbee.ctnhmana.common.aura.AuraType;
+import com.magicbee.ctnhmana.common.aura.PsionicAuraManager;
+import com.magicbee.ctnhmana.common.item.SpiritRealmFragmentItem;
+import com.magicbee.ctnhmana.registry.CMItems;
 import dev.shadowsoffire.apotheosis.adventure.Adventure;
 import dev.shadowsoffire.apotheosis.adventure.affix.AffixHelper;
 import dev.shadowsoffire.apotheosis.adventure.loot.LootRarity;
@@ -91,7 +96,7 @@ public class GemSublimatorMachine extends WorkableTieredMachine implements IFanc
     /** 与 {@link GemSublimatorRules#MATERIAL_SLOTS} 长度一致 */
     public static final int MATERIAL_SLOTS = 5;
 
-    /** 主槽：Apoth 宝石 或 GT 精致宝石 */
+    /** 主槽：Apoth 宝石、GT 精致宝石或未完成调谐的灵界碎片。 */
     @Persisted
     protected final NotifiableItemStackHandler gemInventory;
     /** 宝石粉槽 */
@@ -133,6 +138,7 @@ public class GemSublimatorMachine extends WorkableTieredMachine implements IFanc
      * <li>0 = 空闲</li>
      * <li>1 = Apoth 稀有度升级</li>
      * <li>2 = 精致 → 有瑕疵转化</li>
+     * <li>3 = 灵界碎片调谐，进度由碎片保存</li>
      * </ul>
      */
     @Persisted
@@ -161,7 +167,8 @@ public class GemSublimatorMachine extends WorkableTieredMachine implements IFanc
 
     protected NotifiableItemStackHandler createGemHandler() {
         var handler = new NotifiableItemStackHandler(this, 1, IO.BOTH, IO.BOTH);
-        handler.setFilter(stack -> GemSublimatorRules.isApothGem(stack) || GemSublimatorRules.isExquisiteGem(stack));
+        handler.setFilter(stack -> stack.is(CMItems.SPIRIT_REALM_FRAGMENT.get()) ||
+                GemSublimatorRules.isApothGem(stack) || GemSublimatorRules.isExquisiteGem(stack));
         return handler;
     }
 
@@ -197,6 +204,7 @@ public class GemSublimatorMachine extends WorkableTieredMachine implements IFanc
     public void onLoad() {
         super.onLoad();
         if (isRemote()) return;
+        if (getLevel() instanceof ServerLevel level) PsionicAuraManager.get(level).trackSublimator(this, true);
         chargerInventory.setOnContentsChanged(this::updateBatterySubscription);
         updateBatterySubscription();
         // WorkLogic 负责周期性调用 serverRunningTick
@@ -205,6 +213,7 @@ public class GemSublimatorMachine extends WorkableTieredMachine implements IFanc
 
     @Override
     public void onUnload() {
+        if (getLevel() instanceof ServerLevel level) PsionicAuraManager.get(level).trackSublimator(this, false);
         super.onUnload();
         if (batterySubs != null) {
             batterySubs.unsubscribe();
@@ -272,6 +281,26 @@ public class GemSublimatorMachine extends WorkableTieredMachine implements IFanc
         }
 
         ItemStack gem = gemInventory.getStackInSlot(0);
+        if (gem.is(CMItems.SPIRIT_REALM_FRAGMENT.get())) {
+            // 只显示物品进度和处理输出，不进入耗粉、通电增速、自然爬行和珍宝材料加速逻辑。
+            if (runMode != 3) resetRun();
+            runMode = 3;
+            progress = SpiritRealmFragmentItem.progress(gem);
+            maxProgress = SpiritRealmFragmentItem.TARGET;
+            if (progress >= maxProgress) {
+                setStatus(WorkLogic.Status.IDLE);
+                var result = SpiritRealmFragmentItem.convert(gem);
+                if (!outputInventory.storage.insertItem(0, result, true).isEmpty()) return;
+                gemInventory.setStackInSlot(0, ItemStack.EMPTY);
+                outputInventory.storage.insertItem(0, result, false);
+                resetRun();
+            } else if (getLevel() instanceof ServerLevel level) {
+                var aura = PsionicAuraManager.get(level).influenceAt(getPos());
+                setStatus(aura != null && aura.type() == AuraType.INSTRUMENT_OF_DESIRE ?
+                        WorkLogic.Status.WORKING : WorkLogic.Status.IDLE);
+            }
+            return;
+        }
         RunContext ctx = resolveRun(gem);
         if (ctx == null) {
             // 无效输入或已满级 / 电压不够 / 完美占位拒绝
@@ -415,6 +444,16 @@ public class GemSublimatorMachine extends WorkableTieredMachine implements IFanc
         resetRun();
     }
 
+    /** 只有世界的衰减轮次可以推进调谐，机内工作速度与机器等级不参与计算。 */
+    public void attuneFragment(int loss) {
+        if (loss <= 0 || !isWorkingEnabled()) return;
+        var stack = gemInventory.getStackInSlot(GEM_SLOT);
+        if (stack.is(CMItems.SPIRIT_REALM_FRAGMENT.get()) &&
+                SpiritRealmFragmentItem.progress(stack) < SpiritRealmFragmentItem.TARGET) {
+            gemInventory.setStackInSlot(GEM_SLOT, SpiritRealmFragmentItem.advance(stack, loss));
+        }
+    }
+
     /** 清空本轮进度与扣粉标记，准备下一轮或进入 idle。 */
     private void resetRun() {
         progress = 0;
@@ -494,11 +533,13 @@ public class GemSublimatorMachine extends WorkableTieredMachine implements IFanc
             "§b吸收天地之精华§r",
             "将宝石升级到更高等级，并提供格雷宝石转化为神话宝石的配方",
             "启动不需要电量；不通电时进度缓慢增加，通电时进度会额外增加",
+            "灵界碎片仅按所在光环的自然流失量调谐，无需宝石粉，不受任何加速影响",
     })
     @EN({
             "§bAbsorb the Essence of Heaven and Earth§r",
             "Upgrade gems to higher rarities, and convert GregTech exquisite gems into Apotheosis gems",
             "No power required to start; progress grows slowly when unpowered, and faster when powered",
+            "Spirit Realm Fragments attune only at the local aura decay rate, without dust or speed bonuses",
     })
     public static Lang[] gemSublimatorTooltip;
 

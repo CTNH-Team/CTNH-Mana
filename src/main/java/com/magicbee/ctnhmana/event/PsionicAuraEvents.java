@@ -4,8 +4,10 @@ import com.gregtechceu.gtceu.api.machine.IMachineBlockEntity;
 
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.event.entity.EntityJoinLevelEvent;
 import net.minecraftforge.event.entity.EntityLeaveLevelEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingEvent;
@@ -18,6 +20,7 @@ import net.minecraftforge.fml.common.Mod;
 import com.magicbee.ctnhmana.CTNHMana;
 import com.magicbee.ctnhmana.common.aura.PsionicAuraManager;
 import com.magicbee.ctnhmana.common.multiblock.BaseManaMultiBlockMachine;
+import com.magicbee.ctnhmana.registry.CMItems;
 
 /** 只接收服务端事件，区块加载回调不读取方块，也不请求相邻区块。 */
 @Mod.EventBusSubscriber(modid = CTNHMana.MODID, bus = Mod.EventBusSubscriber.Bus.FORGE)
@@ -73,9 +76,20 @@ public final class PsionicAuraEvents {
         }
     }
 
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void onJoin(EntityJoinLevelEvent event) {
+        if (event.getLevel() instanceof ServerLevel level && event.getEntity() instanceof ItemEntity item &&
+                item.getItem().is(CMItems.SPIRIT_REALM_FRAGMENT.get())) {
+            PsionicAuraManager.get(level).trackFragment(item);
+        }
+    }
+
     /** 传送时按离开的维度清理，不能依赖实体当前所在的维度。 */
     @SubscribeEvent
     public static void onLeave(EntityLeaveLevelEvent event) {
+        if (event.getLevel() instanceof ServerLevel level && event.getEntity() instanceof ItemEntity item) {
+            PsionicAuraManager.get(level).removeFragment(item);
+        }
         if (event.getLevel() instanceof ServerLevel level && event.getEntity() instanceof LivingEntity entity) {
             PsionicAuraManager.get(level).removeLiving(entity);
         }

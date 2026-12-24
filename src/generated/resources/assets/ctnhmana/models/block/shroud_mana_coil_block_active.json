@@ -1,5 +1,6 @@
 {
   "parent": "ctnhmana:block/cube_2_layer/all",
+  "render_type": "minecraft:cutout_mipped",
   "textures": {
     "bot_all": "ctnhmana:block/casings/coils/shroud_coil",
     "top_all": "ctnhmana:block/casings/coils/shroud_coil_bloom"

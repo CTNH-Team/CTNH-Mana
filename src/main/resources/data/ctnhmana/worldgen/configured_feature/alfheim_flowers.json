@@ -1,0 +1,138 @@
+{
+  "type": "minecraft:flower",
+  "config": {
+    "tries": 28,
+    "xz_spread": 6,
+    "y_spread": 2,
+    "feature": {
+      "feature": {
+        "type": "botania:mystical_flower",
+        "config": {
+          "tall_chance": 0.05,
+          "to_place": {
+            "type": "minecraft:weighted_state_provider",
+            "entries": [
+              {
+                "data": {
+                  "Name": "botania:white_mystical_flower"
+                },
+                "weight": 1
+              },
+              {
+                "data": {
+                  "Name": "botania:orange_mystical_flower"
+                },
+                "weight": 1
+              },
+              {
+                "data": {
+                  "Name": "botania:magenta_mystical_flower"
+                },
+                "weight": 1
+              },
+              {
+                "data": {
+                  "Name": "botania:light_blue_mystical_flower"
+                },
+                "weight": 1
+              },
+              {
+                "data": {
+                  "Name": "botania:yellow_mystical_flower"
+                },
+                "weight": 1
+              },
+              {
+                "data": {
+                  "Name": "botania:lime_mystical_flower"
+                },
+                "weight": 1
+              },
+              {
+                "data": {
+                  "Name": "botania:pink_mystical_flower"
+                },
+                "weight": 1
+              },
+              {
+                "data": {
+                  "Name": "botania:gray_mystical_flower"
+                },
+                "weight": 1
+              },
+              {
+                "data": {
+                  "Name": "botania:light_gray_mystical_flower"
+                },
+                "weight": 1
+              },
+              {
+                "data": {
+                  "Name": "botania:cyan_mystical_flower"
+                },
+                "weight": 1
+              },
+              {
+                "data": {
+                  "Name": "botania:purple_mystical_flower"
+                },
+                "weight": 1
+              },
+              {
+                "data": {
+                  "Name": "botania:blue_mystical_flower"
+                },
+                "weight": 1
+              },
+              {
+                "data": {
+                  "Name": "botania:brown_mystical_flower"
+                },
+                "weight": 1
+              },
+              {
+                "data": {
+                  "Name": "botania:green_mystical_flower"
+                },
+                "weight": 1
+              },
+              {
+                "data": {
+                  "Name": "botania:red_mystical_flower"
+                },
+                "weight": 1
+              },
+              {
+                "data": {
+                  "Name": "botania:black_mystical_flower"
+                },
+                "weight": 1
+              }
+            ]
+          }
+        }
+      },
+      "placement": [
+        {
+          "type": "minecraft:block_predicate_filter",
+          "predicate": {
+            "type": "minecraft:matching_blocks",
+            "blocks": "minecraft:air"
+          }
+        },
+        {
+          "type": "minecraft:block_predicate_filter",
+          "predicate": {
+            "type": "minecraft:matching_blocks",
+            "offset": [
+              0,
+              -1,
+              0
+            ],
+            "blocks": "ctnhmana:elven_grass_block"
+          }
+        }
+      ]
+    }
+  }
+}

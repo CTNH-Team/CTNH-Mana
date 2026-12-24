@@ -12,9 +12,10 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraftforge.registries.ForgeRegistries;
 
-import com.magicbee.ctnhmana.data.recipe.builder.botania.ElfPlateRecipeBuilder;
 import com.magicbee.ctnhmana.data.recipe.builder.botania.TerraPlateRecipeBuilder;
 import com.magicbee.ctnhmana.registry.CMItems;
+import com.magicbee.ctnhmana.registry.CMBlocks;
+import com.magicbee.ctnhmana.registry.multiblock.Botania;
 import com.magicbee.ctnhmana.registry.CMMachines;
 import com.magicbee.ctnhmana.registry.CMMaterials;
 import com.magicbee.ctnhmana.registry.CMRecipeTypes;
@@ -28,13 +29,29 @@ import java.util.function.Consumer;
 
 import static com.magicbee.ctnhmana.registry.CMItems.*;
 import static io.github.lounode.extrabotany.common.item.ExtraBotanyItems.*;
-import static mythicbotany.register.ModItems.helheimRune;
 import static wayoftime.bloodmagic.common.item.BloodMagicItems.*;
 
 @SuppressWarnings("removal")
 public class TerraPlateRecipes {
 
     public static void init(Consumer<FinishedRecipe> provider) {
+        TerraPlateRecipeBuilder.builder("alfsteel_ingot")
+                .input(BotaniaItems.terrasteel, BotaniaItems.dragonstone, BotaniaItems.elementium,
+                        BotaniaBlocks.elfGlass.asItem(), RAINBOW_MANA_SPIRIT.get(),BotaniaItems.elfQuartz.asItem())
+                .output(ChemicalHelper.get(TagPrefix.ingot, CMMaterials.AlfSteel))
+                .mana(1_000_000)
+                .allowReactor(false)
+                .save(provider);
+
+        // 泰拉凝聚板按独立的输入项匹配，同种支架也要列出两次。
+        TerraPlateRecipeBuilder.builder("element_ritual_altar")
+                .input(CMBlocks.RUNE_STAND.asItem(), CMBlocks.RUNE_STAND.asItem(),
+                        ORICHALCOS_SPIRIT.get(), BotaniaItems.lifeEssence)
+                .output(Botania.ELEMENT_RITUAL_ALTAR.asStack())
+                .mana(1_000_000)
+                .allowReactor(false)
+                .save(provider);
+
         TerraPlateRecipeBuilder.builder("terrasteel123")// 泰拉钢
                 .input(new ItemStack(BotaniaItems.manaDiamond, 1))
                 .input(new ItemStack(BotaniaItems.manaPearl, 1))
@@ -85,7 +102,7 @@ public class TerraPlateRecipes {
                 .save(provider);
         TerraPlateRecipeBuilder.builder("koishi_pain")// 古明地眼
                 .input(BotaniaItems.runeLust)
-                .input(helheimRune, BotaniaItems.redString, BotaniaItems.thirdEye,
+                .input(HELHEIM_RUNE.get(), BotaniaItems.redString, BotaniaItems.thirdEye,
                         BotaniaFlowerBlocks.rosaArcana.asItem(), BloodMagicItems.LIFE_ESSENCE_BUCKET.get())
                 .input(ChemicalHelper.get(TagPrefix.dustTiny, GTMaterials.Stone, 1))
                 .input(CustomTags.KNIVES)
@@ -93,21 +110,23 @@ public class TerraPlateRecipes {
                 .mana(5145140)
                 .circuitMeta(10)
                 .save(provider);
-        ElfPlateRecipeBuilder.builder("saber_alf")
+        TerraPlateRecipeBuilder.builder("saber_alf")
                 .input(BotaniaItems.dreamwoodWand)
                 .input(CustomTags.HV_CIRCUITS)
-                .input(MAGIC_CORE.asStack().getItem())
-                .output(SABER_WAND.asStack().getItem())
+                .input(MAGIC_CORE.asStack())
+                .output(SABER_WAND.asStack())
                 .mana(1000000)
+                .allowReactor(false)
                 .save(provider);
-        ElfPlateRecipeBuilder.builder("star_cake")
+        TerraPlateRecipeBuilder.builder("star_cake")
                 .output(CMMachines.STAR_FLOWER_CAKE.asStack())
-                .input(Blocks.CAKE)
+                .input(Blocks.CAKE.asItem())
                 .input(BotaniaItems.flightTiara)
                 .input(BotaniaItems.runeGluttony)
-                .input(BotaniaFlowerBlocks.gourmaryllis)
-                .input(AllItems.BAR_OF_CHOCOLATE)
+                .input(BotaniaFlowerBlocks.gourmaryllis.asItem())
+                .input(AllItems.BAR_OF_CHOCOLATE.asStack())
                 .mana(90000)
+                .allowReactor(false)
                 .save(provider);
         TerraPlateRecipeBuilder.builder("mixin_will_steel")
                 .input(photonium)
@@ -120,22 +139,10 @@ public class TerraPlateRecipes {
                 .output(ChemicalHelper.get(TagPrefix.ingot, CMMaterials.PRIMOVOLITHEST))
                 .mana(77778)
                 .save(provider);
-        // ElfPlateRecipeBuilder.builder("oriculos")
-        // .input(photonium)
-        // .input(shadowium)
-        // .input(ModItems.alfsteelIngot)
-        // .input(BotaniaItems.manaSteel)
-        // .input(BotaniaItems.terrasteel)
-        // .input(BotaniaItems.gaiaIngot)
-        // .input(BotaniaItems.elementium)
-        // .input(theOrigin)
-        // .output(orichalcos)
-        // .mana(3000000)
-        // .save(provider);
         // CMRecipeTypes.MANA_REACTOR_RECIPES.recipeBuilder("oriculos_reactor")
         // .inputItems(photonium)
         // .inputItems(shadowium)
-        // .inputItems(ModItems.alfsteelIngot)
+        // .inputItems(ChemicalHelper.get(TagPrefix.ingot, CMMaterials.AlfSteel))
         // .inputItems(BotaniaItems.manaSteel)
         // .inputItems(BotaniaItems.terrasteel)
         // .inputItems(BotaniaItems.gaiaIngot)

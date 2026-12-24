@@ -2,28 +2,26 @@ package com.magicbee.ctnhmana.common.entity.projectile;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.projectile.ThrowableItemProjectile;
-import net.minecraft.world.item.Item;
+import net.minecraft.world.entity.projectile.ThrowableProjectile;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 
 import com.magicbee.ctnhmana.registry.CMBlocks;
-import mythicbotany.register.ModBlocks;
 
 /**
- * 凋灵兔葵投掷物（来源：神话魔力学）：由巨蜂巡空时抛下，落地后在落点无条件生成
+ * 凋灵兔葵投掷物：由巨蜂巡空时抛下，落地后在落点无条件生成
  * 悬浮的恶意凋零菟葵方块（该花会生成凋零雾，30 秒后爆炸）。
  */
-public class WitherAconiteProjectile extends ThrowableItemProjectile {
+public class WitherAconiteProjectile extends ThrowableProjectile {
 
     public WitherAconiteProjectile(EntityType<? extends WitherAconiteProjectile> type, Level level) {
         super(type, level);
     }
 
     @Override
-    protected Item getDefaultItem() {
-        return ModBlocks.witherAconite.asItem();
+    protected void defineSynchedData() {
+        // 外观由渲染器直接读取陷阱贴图，无需同步物品栈。
     }
 
     @Override

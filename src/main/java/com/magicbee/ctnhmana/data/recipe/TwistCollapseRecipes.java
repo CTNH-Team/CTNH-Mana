@@ -13,7 +13,6 @@ import com.magicbee.ctnhmana.api.recipe.condition.InfusionCellCastingCondition;
 import com.magicbee.ctnhmana.registry.CMItems;
 import com.magicbee.ctnhmana.registry.CMMaterials;
 import com.magicbee.ctnhmana.registry.items.CMFuelItems;
-import mythicbotany.register.ModItems;
 import vazkii.botania.common.item.BotaniaItems;
 import vazkii.botania.common.lib.BotaniaTags;
 import wayoftime.bloodmagic.common.fluid.BloodMagicFluids;
@@ -83,7 +82,7 @@ public class TwistCollapseRecipes {
         MANA_REACTOR_RECIPES.recipeBuilder("spark_recycle")
                 .inputItems(SPARK_STICK_DISINTEGRATED)
                 .circuitMeta(16)
-                .outputItems(ModItems.muspelheimRune, 4)
+                .outputItems(CMItems.MUSPELHEIM_RUNE.get(), 4)
                 .outputItems(BotaniaItems.corporeaSpark, 8)
                 .outputItems(CMFuelItems.SPARK_SUBSTRATE, 4)
                 .chancedOutput(dust, CMMaterials.AlfSteel, 4, 1111, 0)
@@ -99,7 +98,7 @@ public class TwistCollapseRecipes {
                 .inputItems(ChemicalHelper.get(TagPrefix.foil, CMMaterials.Aerialite), 64)
                 .inputItems(GTItems.FLUID_CELL_LARGE_TITANIUM)
                 .inputItems(CMFuelItems.SPARK_SUBSTRATE, 4)
-                .inputItems(ModItems.muspelheimRune, 16)
+                .inputItems(CMItems.MUSPELHEIM_RUNE.get(), 16)
                 .outputItems(ADVANCED_SPARK_STICK)
                 .addCondition(new InfusionCellCastingCondition(1000 * 10))
                 .duration(100)
@@ -108,7 +107,7 @@ public class TwistCollapseRecipes {
         MANA_REACTOR_RECIPES.recipeBuilder("ex_spark_recycle")
                 .inputItems(ADVANCED_SPARK_STICK_DISINTEGRATED)
                 .circuitMeta(16)
-                .outputItems(ModItems.muspelheimRune, 4)
+                .outputItems(CMItems.MUSPELHEIM_RUNE.get(), 4)
                 .outputItems(BotaniaItems.corporeaSpark, 8)
                 .outputItems(CMFuelItems.SPARK_SUBSTRATE, 16)
                 .chancedOutput(dust, CMMaterials.SHADOWIUM, 4, 2500, 0)
@@ -168,7 +167,7 @@ public class TwistCollapseRecipes {
                 .save(provider);
 
         MANA_FUEL_INFUSER_RECIPES.recipeBuilder("u_fuel_recipe")
-                .inputItems(ModItems.muspelheimRune, 8)
+                .inputItems(CMItems.MUSPELHEIM_RUNE.get(), 8)
                 .inputItems(ChemicalHelper.get(dust, Uranium235), 256)
                 .inputItems(ChemicalHelper.get(dust, Europium), 8)
                 .inputFluids(UraniumHexafluoride.getFluid(324))

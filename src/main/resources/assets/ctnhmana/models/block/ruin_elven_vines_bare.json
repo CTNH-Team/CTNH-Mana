@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "ctnhmana:block/ruin_elven_vines_bare"
+  }
+}

@@ -7,7 +7,8 @@ import net.minecraft.world.item.Items;
 
 import com.magicbee.ctnhmana.CTNHMana;
 import com.magicbee.ctnhmana.registry.CMMultiblockMachines;
-import mythicbotany.register.ModBlocks;
+import com.magicbee.ctnhmana.registry.CMBlocks;
+import com.magicbee.ctnhmana.registry.multiblock.Botania;
 import tech.vixhentx.mcmod.ctnhlib.client.ponder.CTNHPonderTagHelper;
 import vazkii.botania.common.block.BotaniaBlocks;
 import wayoftime.bloodmagic.common.item.BloodMagicItems;
@@ -29,10 +30,14 @@ public final class CTNHManaPonderTags {
                 .register();
 
         helper.addToTag(Mana)
+                .add(CMBlocks.FLOWER_BOX.getId())
+                .add(CMBlocks.ELEMENT_RELAY.getId())
+                .add(Botania.ELEMENT_RITUAL_ALTAR.getId())
+                .add(CMBlocks.RUNE_STAND.getId())
                 .add(CMMultiblockMachines.MysticSpire.getId())
                 .add(CMMultiblockMachines.INDUSTRIAL_ALTAR.getId())
                 .add(BuiltInRegistries.BLOCK.getKey(BotaniaBlocks.felPumpkin))
-                .add(BuiltInRegistries.BLOCK.getKey(ModBlocks.centralRuneHolder))
+                // .add(BuiltInRegistries.BLOCK.getKey(ModBlocks.centralRuneHolder))
                 .add(BloodMagicItems.DUSK_RITUAL_DIVINER.getId())
                 .add(BuiltInRegistries.BLOCK.getKey(BotaniaBlocks.terraPlate));
 

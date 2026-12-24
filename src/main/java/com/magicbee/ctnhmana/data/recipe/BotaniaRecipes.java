@@ -14,7 +14,6 @@ import net.minecraftforge.common.Tags;
 import appeng.core.definitions.AEItems;
 import com.magicbee.ctnhmana.data.recipe.builder.botania.PetalRecipeBuilder;
 import com.magicbee.ctnhmana.registry.CMBlocks;
-import com.magicbee.ctnhmana.registry.CMItems;
 import vazkii.botania.common.block.BotaniaFlowerBlocks;
 import vazkii.botania.common.item.BotaniaItems;
 import wayoftime.bloodmagic.common.item.BloodMagicItems;
@@ -26,8 +25,6 @@ import static com.magicbee.ctnhmana.registry.CMMaterials.*;
 import static com.magicbee.ctnhmana.registry.CMRecipeTypes.MANA_FORGE_RECIPES;
 import static io.github.lounode.extrabotany.common.block.flower.ExtrabotanyFlowerBlocks.*;
 import static io.github.lounode.extrabotany.common.item.ExtraBotanyItems.*;
-import static mythicbotany.register.ModBlocks.*;
-import static mythicbotany.register.ModItems.*;
 
 public class BotaniaRecipes {
 
@@ -297,66 +294,6 @@ public class BotaniaRecipes {
                 .output(new ItemStack(BotaniaFlowerBlocks.jiyuulia.asItem(), 1))
                 .reagent(Tags.Items.SEEDS)
                 .save(provider);
-        PetalRecipeBuilder.builder("witheraconite")// 乌头莲
-                .input(BLACK, BLACK)
-                .input(runePride)
-                .input(new ItemStack(Items.WITHER_ROSE))
-                .input(ChemicalHelper.get(TagPrefix.ingot, AlfSteel, 1))
-                .input(ChemicalHelper.get(TagPrefix.ingot, Elementium, 1))
-                .input(ChemicalHelper.get(TagPrefix.ingot, TerraSteel, 1))
-                .input(ChemicalHelper.get(TagPrefix.ingot, ManaSteel, 1))
-                .input(CMItems.ENDSLATE.asStack())
-                .input(new ItemStack(ChemicalHelper.get(TagPrefix.ingot, PRIMOVOLITHEST).getItem()))
-                .input(new ItemStack(Items.NETHER_STAR))
-                .input(new ItemStack(alfsteelSword))
-                .output(new ItemStack(witherAconite.asItem(), 1))
-                .reagent(Tags.Items.SEEDS)
-                .save(provider);
-        PetalRecipeBuilder.builder("aquapanthus")// 水莲
-                .input(BLUE, BLUE, GREEN, GREEN, CYAN, LIGHTBLUE)
-                .input(runeWater)
-                .output(new ItemStack(aquapanthus.asItem(), 1))
-                .reagent(Tags.Items.SEEDS)
-                .save(provider);
-        PetalRecipeBuilder.builder("exoblaze")// 烈焰莲
-                .input(LIGHTGRAY, GRAY, YELLOW, YELLOW)
-                .input(runeFire)
-                .input(new ItemStack(Items.BLAZE_POWDER))
-                .output(new ItemStack(exoblaze.asItem(), 1))
-                .reagent(Tags.Items.SEEDS)
-                .save(provider);
-        PetalRecipeBuilder.builder("raindeletia")// 雨莲
-                .input(WHITE, MAGENTA, BLUE, LIGHTBLUE)
-                .input(runeWater, runeSpring)
-                .input(new ItemStack(Items.BLAZE_POWDER))
-                .output(new ItemStack(raindeletia.asItem(), 1))
-                .reagent(Tags.Items.SEEDS)
-                .save(provider);
-        PetalRecipeBuilder.builder("hellebore")// 铁筷子莲
-                .input(CYAN, PURPLE, RED, RED)
-                .input(runeFire)
-                .input(new ItemStack(Items.BLAZE_POWDER))
-                .output(new ItemStack(hellebore.asItem(), 1))
-                .reagent(Tags.Items.SEEDS)
-                .save(provider);
-        PetalRecipeBuilder.builder("feysythia")// 仙女莲
-                .input(YELLOW, YELLOW, GREEN, GREEN)
-                .input(runeFire, runeAutumn)
-                .input(new ItemStack(Items.BLAZE_POWDER))
-                .output(new ItemStack(feysythia.asItem(), 1))
-                .reagent(Tags.Items.SEEDS)
-                .save(provider);
-        PetalRecipeBuilder.builder("petrunia")// 矮牵牛莲
-                .input(GREEN, GREEN, RED, RED, RED)
-                .input(runeFire, runeMana)
-                .input(ChemicalHelper.get(TagPrefix.ingot, AlfSteel, 1))
-                .input(ChemicalHelper.get(TagPrefix.ingot, Elementium, 1))
-                .input(ChemicalHelper.get(TagPrefix.ingot, TerraSteel, 1))
-                .input(ChemicalHelper.get(TagPrefix.ingot, ManaSteel, 1))
-                .input(new ItemStack(Items.BLAZE_POWDER))
-                .output(new ItemStack(petrunia.asItem(), 1))
-                .reagent(Tags.Items.SEEDS)
-                .save(provider);
         PetalRecipeBuilder.builder("reikarlily")// 蕾卡尔莲
                 .input(LIGHTBLUE, LIGHTBLUE, BLUE, BLUE, CYAN)
                 .input(runeSloth, runeEnvy, runePride, gaiaSpirit)
@@ -507,7 +444,7 @@ public class BotaniaRecipes {
                 .input(moonlightLily.asItem().getDefaultInstance())
                 .input(BotaniaFlowerBlocks.hydroangeas.asItem().getDefaultInstance())
                 .input(edelweiss.asItem().getDefaultInstance())
-                .input(raindeletia.asItem().getDefaultInstance())
+                .input(BotaniaFlowerBlocks.hydroangeas.asItem().getDefaultInstance())
                 .input(bellflower.asItem().getDefaultInstance())
                 .input(theUniverse.asItem().getDefaultInstance())
                 .input(AEItems.SINGULARITY.asItem().getDefaultInstance())

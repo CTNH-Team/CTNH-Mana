@@ -1,6 +1,42 @@
 {
   "values": [
     {
+      "id": "botania:hydroangeas",
+      "required": false
+    },
+    {
+      "id": "botania:narslimmus",
+      "required": false
+    },
+    {
+      "id": "botania:dandelifeon",
+      "required": false
+    },
+    {
+      "id": "extrabotany:edelweiss",
+      "required": false
+    },
+    {
+      "id": "extrabotany:moonlight_lily",
+      "required": false
+    },
+    {
+      "id": "extrabotany:twinstar",
+      "required": false
+    },
+    {
+      "id": "extrabotany:blood_enchantress",
+      "required": false
+    },
+    {
+      "id": "ctnhmana:blood_antiaris",
+      "required": false
+    },
+    {
+      "id": "ctnhmana:genethistle",
+      "required": false
+    },
+    {
       "id": "botania:rune_water",
       "required": false
     },
@@ -33,23 +69,23 @@
       "required": false
     },
     {
-      "id": "mythicbotany:vanaheim_rune",
+      "id": "ctnhmana:vanaheim_rune",
       "required": false
     },
     {
-      "id": "mythicbotany:alfheim_rune",
+      "id": "ctnhmana:alfheim_rune",
       "required": false
     },
     {
-      "id": "mythicbotany:joetunheim_rune",
+      "id": "ctnhmana:joetunheim_rune",
       "required": false
     },
     {
-      "id": "mythicbotany:niflheim_rune",
+      "id": "ctnhmana:niflheim_rune",
       "required": false
     },
     {
-      "id": "mythicbotany:helheim_rune",
+      "id": "ctnhmana:helheim_rune",
       "required": false
     }
   ]

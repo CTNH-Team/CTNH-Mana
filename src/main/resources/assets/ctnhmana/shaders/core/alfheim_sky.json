@@ -1,0 +1,17 @@
+{
+  "vertex": "ctnhmana:alfheim_sky",
+  "fragment": "ctnhmana:alfheim_sky",
+  "attributes": ["Position"],
+  "samplers": [],
+  "uniforms": [
+    {
+      "name": "InverseSky",
+      "type": "matrix4x4",
+      "count": 16,
+      "values": [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]
+    },
+    { "name": "Phase", "type": "float", "count": 1, "values": [0] },
+    { "name": "Ruin", "type": "float", "count": 1, "values": [0] },
+    { "name": "Look", "type": "float", "count": 3, "values": [0, 0, 1] }
+  ]
+}

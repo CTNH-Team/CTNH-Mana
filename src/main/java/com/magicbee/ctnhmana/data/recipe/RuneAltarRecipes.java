@@ -12,6 +12,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 
 import com.hollingsworth.arsnouveau.setup.registry.BlockRegistry;
 import com.magicbee.ctnhmana.data.recipe.builder.botania.RuneAltarRecipeBuilder;
+import com.magicbee.ctnhmana.registry.CMItems;
 import vazkii.botania.common.block.BotaniaBlocks;
 import vazkii.botania.common.item.BotaniaItems;
 
@@ -23,7 +24,6 @@ import static com.magicbee.ctnhmana.data.recipe.utils.BotaniaIngredients.*;
 import static com.magicbee.ctnhmana.registry.CMMaterials.*;
 import static com.simibubi.create.AllItems.*;
 import static io.github.lounode.extrabotany.common.item.ExtraBotanyItems.*;
-import static mythicbotany.register.ModItems.*;
 import static net.minecraft.world.item.Items.*;
 import static twilightforest.init.TFBlocks.*;
 import static twilightforest.init.TFItems.*;
@@ -38,21 +38,21 @@ public class RuneAltarRecipes {
                 .input(new ItemStack(BotaniaItems.rainbowRod))
                 .input(new ItemStack(Items.NETHERITE_INGOT))
                 .mana(20000)
-                .output(new ItemStack(asgardRune, 1))
+                .output(CMItems.ASGARD_RUNE.asStack())
                 .save(provider);
         RuneAltarRecipeBuilder.builder("helheim_rune")// 赫尔海姆符文
                 .input(runeEnvy, runeFire, runeAutumn)
                 .input(new ItemStack(Items.GOLD_INGOT))
                 .input(Tags.Items.HEADS)
                 .mana(20000)
-                .output(new ItemStack(helheimRune, 1))
+                .output(CMItems.HELHEIM_RUNE.asStack())
                 .save(provider);
         RuneAltarRecipeBuilder.builder("muspelheim_rune")// 穆斯贝尔海姆符文
                 .input(runeWrath, runeSummer, runeFire)
                 .input(MAGMA_BLOCK)
                 .input(NETHER_BRICK)
                 .mana(20000)
-                .output(new ItemStack(muspelheimRune, 1))
+                .output(CMItems.MUSPELHEIM_RUNE.asStack())
                 .save(provider);
         RuneAltarRecipeBuilder.builder("earth_rune")// 大地符文
                 .input(new ItemStack(SANDSTONE))
@@ -69,7 +69,7 @@ public class RuneAltarRecipes {
                 .input(new ItemStack(BRICK))
                 .input(runeGluttony, runeEarth, runeAutumn)
                 .mana(20000)
-                .output(new ItemStack(joetunheimRune, 1))
+                .output(CMItems.JOETUNHEIM_RUNE.asStack())
                 .save(provider);
         RuneAltarRecipeBuilder.builder("autumn_rune")// 秋之符文
                 .input(runeFire, runeAir)
@@ -84,7 +84,7 @@ public class RuneAltarRecipes {
                 .input(ChemicalHelper.get(ingot, TerraSteel))
                 .input(new ItemStack(BotaniaBlocks.alfPortal.asItem()))
                 .mana(20000)
-                .output(new ItemStack(vanaheimRune, 1))
+                .output(CMItems.VANAHEIM_RUNE.asStack())
                 .save(provider);
         RuneAltarRecipeBuilder.builder("winter_rune")// 冬之符文
                 .input(runeWater, runeEarth)
@@ -129,7 +129,7 @@ public class RuneAltarRecipes {
                 .input(BotaniaItems.elementium)
                 .input(JUNGLE_LEAVES)
                 .mana(20000)
-                .output(new ItemStack(alfheimRune, 1))
+                .output(CMItems.ALFHEIM_RUNE.asStack())
                 .save(provider);
         RuneAltarRecipeBuilder.builder("mana_rune")// 魔力符文
                 .input(BotaniaItems.manaBottle)
@@ -155,7 +155,7 @@ public class RuneAltarRecipes {
                 .input(Blocks.GRASS_BLOCK.asItem())
                 .input(BotaniaItems.manaSteel)
                 .mana(20000)
-                .output(new ItemStack(midgardRune, 1))
+                .output(CMItems.MIDGARD_RUNE.asStack())
                 .save(provider);
         RuneAltarRecipeBuilder.builder("air_rune")// 风之符文
                 .input(new ItemStack(BlockRegistry.VEXING_LOG.asItem(), 1))
@@ -172,14 +172,14 @@ public class RuneAltarRecipes {
                 .input(Blocks.BLUE_ICE.asItem())
                 .input(IRON_INGOT)
                 .mana(20000)
-                .output(new ItemStack(niflheimRune, 1))
+                .output(CMItems.NIFLHEIM_RUNE.asStack())
                 .save(provider);
         RuneAltarRecipeBuilder.builder("nidavellir_rune")// 尼达维符文
                 .input(runeEarth, runeWinter, runeSloth)
                 .input(Blocks.IRON_BLOCK.asItem())
                 .input(COPPER_INGOT)
                 .mana(20000)
-                .output(new ItemStack(nidavellirRune, 1))
+                .output(CMItems.NIDAVELLIR_RUNE.asStack())
                 .save(provider);
         RuneAltarRecipeBuilder.builder("envy_rune")// 嫉妒符文
                 .input(runeWater, runeWinter)

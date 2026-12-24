@@ -6,6 +6,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
+import com.magicbee.ctnhmana.common.blockentity.FlowerBoxBlockEntity;
 import com.magicbee.ctnhmana.registry.CMBlocks;
 import org.jetbrains.annotations.Nullable;
 import vazkii.botania.api.block_entity.GeneratingFlowerBlockEntity;
@@ -19,17 +20,25 @@ public class TulpenmanieBlockEntity extends GeneratingFlowerBlockEntity {
     }
 
     public int burstMana = 670000;
+    private int principal;
 
     @Override
     public void writeToPacketNBT(CompoundTag tag) {
         super.writeToPacketNBT(tag);
         tag.putInt("BurstMana", burstMana);
+        tag.putInt("BoxPrincipal", principal);
     }
 
     @Override
     public void readFromPacketNBT(CompoundTag tag) {
         super.readFromPacketNBT(tag);
         burstMana = tag.getInt("BurstMana");
+        principal = tag.getInt("BoxPrincipal");
+    }
+
+    /** 花格箱只能提取增殖收益，邻池输入始终留在花内。 */
+    public int generatedMana() {
+        return Math.max(0, getMana() - principal);
     }
 
     public int getRange() {
@@ -49,7 +58,12 @@ public class TulpenmanieBlockEntity extends GeneratingFlowerBlockEntity {
     @Override
     public void tickFlower() {
         super.tickFlower();
+        var box = FlowerBoxBlockEntity.host(this);
         if (burstMana <= 0) {
+            if (box != null) {
+                box.wither(CMBlocks.Tulpenmanie.asStack());
+                return;
+            }
             if (this.level.isClientSide()) {
 
             } else {
@@ -73,8 +87,13 @@ public class TulpenmanieBlockEntity extends GeneratingFlowerBlockEntity {
                 continue;
             }
             if (level.getBlockEntity(adjacentPos) instanceof ManaPoolBlockEntity me && me.getCurrentMana() >= 100) {
-                me.receiveMana(-500);
-                this.addMana(500);
+                // 至少为下一次增殖预留空间，否则本金填满花后将永远无法产出收益。
+                int space = getMaxMana() - getMana() - getMaxMana() / 1000 * 2;
+                int amount = box == null ? 500 : Math.min(500, Math.min(me.getCurrentMana(), space));
+                if (amount <= 0) continue;
+                me.receiveMana(-amount);
+                this.addMana(amount);
+                if (box != null) principal += amount;
                 this.burstMana -= 50;
             }
         }

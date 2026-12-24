@@ -18,7 +18,6 @@ import static com.gregtechceu.gtceu.common.data.GTItems.*;
 import static com.magicbee.ctnhmana.registry.CMItems.*;
 import static com.magicbee.ctnhmana.registry.CMMaterials.*;
 import static io.github.lounode.extrabotany.common.item.ExtraBotanyItems.*;
-import static mythicbotany.register.ModItems.*;
 import static net.minecraft.world.item.Items.*;
 import static vazkii.botania.common.block.BotaniaBlocks.*;
 import static vazkii.botania.common.item.BotaniaItems.*;
@@ -32,12 +31,6 @@ public class ManaPoolRecipes {
                 .input(DIODE.asStack())
                 .output(MANA_DIODE.asStack())
                 .mana(10000)
-                .circuitMeta(1)
-                .save(provider);
-        ManaInfusionRecipeBuilder.builder("gjallar_hornempty")// 加拉尔号角（空）
-                .input(Ingredient.of(grassHorn))
-                .output(gjallarHornEmpty.getDefaultInstance())
-                .mana(20000)
                 .circuitMeta(1)
                 .save(provider);
         ManaInfusionRecipeBuilder.builder("blocks_manasteel1")// 魔力钢块

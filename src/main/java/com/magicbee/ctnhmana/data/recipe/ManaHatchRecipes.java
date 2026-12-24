@@ -14,7 +14,6 @@ import com.magicbee.ctnhmana.registry.CMBlocks;
 import com.magicbee.ctnhmana.registry.CMItems;
 import com.magicbee.ctnhmana.registry.CMMachines;
 import com.magicbee.ctnhmana.registry.CMMaterials;
-import mythicbotany.register.ModItems;
 import vazkii.botania.common.block.BotaniaBlocks;
 import vazkii.botania.common.item.BotaniaItems;
 import wayoftime.bloodmagic.common.item.BloodMagicItems;
@@ -41,7 +40,7 @@ public class ManaHatchRecipes {
                 .inputItems(ChemicalHelper.get(TagPrefix.gear, CMMaterials.Elementium), 4)
                 .inputItems(GTMachines.FLUID_IMPORT_HATCH[2].asStack())
                 .inputItems(BotaniaItems.spark)
-                .inputItems(ModItems.alfheimRune)
+                .inputItems(CMItems.ALFHEIM_RUNE.get())
                 .outputItems(CMMachines.ADVANCED_MANA_HATCH.asStack())
                 .EUt(120)
                 .duration(200)
@@ -52,8 +51,8 @@ public class ManaHatchRecipes {
                 .inputItems(ChemicalHelper.get(TagPrefix.gear, CMMaterials.TerraSteel), 4)
                 .inputItems(GTMachines.FLUID_IMPORT_HATCH[4].asStack())
                 .inputItems(BotaniaItems.corporeaSpark)
-                .inputItems(ModItems.vanaheimRune)
-                .inputItems(ModItems.asgardRune)
+                .inputItems(CMItems.VANAHEIM_RUNE.get())
+                .inputItems(CMItems.ASGARD_RUNE.get())
                 .outputItems(CMMachines.GIGA_MANA_HATCH.asStack())
                 .EUt(320)
                 .duration(200)

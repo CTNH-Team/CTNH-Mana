@@ -4,12 +4,13 @@ import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
 
 import net.minecraft.data.recipes.FinishedRecipe;
 
+import com.magicbee.ctnhmana.registry.CMItems;
+
 import java.util.function.Consumer;
 
 import static com.gregtechceu.gtceu.api.data.tag.TagPrefix.*;
 import static com.magicbee.ctnhmana.registry.CMMaterials.*;
 import static com.magicbee.ctnhmana.registry.CMRecipeTypes.*;
-import static mythicbotany.register.ModItems.*;
 import static vazkii.botania.common.item.BotaniaItems.*;
 
 public class GaiaReactorRecipes {
@@ -66,15 +67,15 @@ public class GaiaReactorRecipes {
                 .outputFluids(Mana.getFluid(4500))
                 .outputItems(ChemicalHelper.get(ingot, Elementium), 4)
                 .outputItems(runeMana, 2)
-                .chancedOutput(asgardRune.getDefaultInstance(), (int) 2000f, 1)
-                .chancedOutput(vanaheimRune.getDefaultInstance(), (int) 2000f, 1)
-                .chancedOutput(alfheimRune.getDefaultInstance(), (int) 2000f, 1)
-                .chancedOutput(midgardRune.getDefaultInstance(), (int) 2000f, 1)
-                .chancedOutput(joetunheimRune.getDefaultInstance(), (int) 2000f, 1)
-                .chancedOutput(muspelheimRune.getDefaultInstance(), (int) 2000f, 1)
-                .chancedOutput(niflheimRune.getDefaultInstance(), (int) 2000f, 1)
-                .chancedOutput(nidavellirRune.getDefaultInstance(), (int) 2000f, 1)
-                .chancedOutput(helheimRune.getDefaultInstance(), (int) 2000f, 1)
+                .chancedOutput(CMItems.ASGARD_RUNE.asStack(), (int) 2000f, 1)
+                .chancedOutput(CMItems.VANAHEIM_RUNE.asStack(), (int) 2000f, 1)
+                .chancedOutput(CMItems.ALFHEIM_RUNE.asStack(), (int) 2000f, 1)
+                .chancedOutput(CMItems.MIDGARD_RUNE.asStack(), (int) 2000f, 1)
+                .chancedOutput(CMItems.JOETUNHEIM_RUNE.asStack(), (int) 2000f, 1)
+                .chancedOutput(CMItems.MUSPELHEIM_RUNE.asStack(), (int) 2000f, 1)
+                .chancedOutput(CMItems.NIFLHEIM_RUNE.asStack(), (int) 2000f, 1)
+                .chancedOutput(CMItems.NIDAVELLIR_RUNE.asStack(), (int) 2000f, 1)
+                .chancedOutput(CMItems.HELHEIM_RUNE.asStack(), (int) 2000f, 1)
                 .chancedOutput(ChemicalHelper.get(ingot, AlfSteel), (int) 2000f, 1)
                 .EUt(9126000 / 1200)
                 .duration(1200)

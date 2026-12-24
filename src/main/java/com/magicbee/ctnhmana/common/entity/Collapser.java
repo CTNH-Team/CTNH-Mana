@@ -35,7 +35,7 @@ public class Collapser extends Zombie {
     public static final int WINDUP = 5;
     public static final int RECOVERY = 10;
     public static final double SPEED = 3;
-    private static final int COOLDOWN = 400;
+    private static final int COOLDOWN = 200;
     private static final int MAX_DISTANCE = 24;
     private static final EntityDataAccessor<Long> START = SynchedEntityData.defineId(Collapser.class,
             EntityDataSerializers.LONG);
@@ -66,6 +66,8 @@ public class Collapser extends Zombie {
 
     public Collapser(EntityType<? extends Collapser> type, Level level) {
         super(type, level);
+        // 同一批入侵的坍缩者错开首轮突刺，读档时沿用已保存的就绪时间。
+        if (!level.isClientSide) readyAt = level.getGameTime() + (1 + random.nextInt(10)) * 20L;
     }
 
     public static AttributeSupplier.Builder createAttributes() {
@@ -342,7 +344,7 @@ public class Collapser extends Zombie {
     @Override
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
-        readyAt = tag.getLong("DashReady");
+        if (tag.contains("DashReady")) readyAt = tag.getLong("DashReady");
         usedLastStand = tag.getBoolean("LastStandUsed");
         retaliationAt = tag.getLong("RetaliationAt");
         attacker = tag.hasUUID("DashAttacker") ? tag.getUUID("DashAttacker") : null;

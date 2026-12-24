@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:cache_2d",
+  "argument": {
+    "type": "minecraft:mul",
+    "argument1": {
+      "type": "minecraft:clamp",
+      "min": 0,
+      "max": 1,
+      "input": {
+        "type": "minecraft:mul",
+        "argument1": 3.5,
+        "argument2": {
+          "type": "minecraft:add",
+          "argument1": -0.3,
+          "argument2": "ctnhmana:alfheim_mountains"
+        }
+      }
+    },
+    "argument2": {
+      "type": "minecraft:add",
+      "argument1": 3.65,
+      "argument2": {
+        "type": "minecraft:mul",
+        "argument1": -1.95,
+        "argument2": {
+          "type": "minecraft:abs",
+          "argument": "ctnhmana:alfheim_crags"
+        }
+      }
+    }
+  }
+}

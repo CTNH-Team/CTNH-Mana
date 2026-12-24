@@ -1,5 +1,6 @@
 {
   "parent": "minecraft:block/cube_all",
+  "render_type": "minecraft:cutout_mipped",
   "textures": {
     "all": "ctnhmana:block/casings/gearbox/elemental_steel_gearbox_casing"
   }

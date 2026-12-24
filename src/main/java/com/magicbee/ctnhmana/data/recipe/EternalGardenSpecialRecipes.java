@@ -50,7 +50,6 @@ public class EternalGardenSpecialRecipes {
             case "eat" -> eternalFoodRecipeLang;
             case "fire" -> eternalCoalRecipeLang;
             case "boom" -> boomRecipeLang;
-            case "wither" -> witherRecipeLang;
             case "lighting" -> data.getBoolean("light") ? lightingStormRecipeLang : lightingRecipeLang;
             case "blame", "flame" -> blameRecipeLang;
             case "fly" -> flyRecipeLang;
@@ -110,16 +109,6 @@ public class EternalGardenSpecialRecipes {
             "scales all contents by available inputs"
     })
     public static Lang[] boomRecipeLang;
-
-    @CN({
-            "凋零菟葵：运行时对周围生物施加凋零伤害",
-            "最大并行4；产出×并行×电压超频"
-    })
-    @EN({
-            "Wither Aconite: withers nearby living entities while running",
-            "max parallel 4; output × parallel × voltage OC"
-    })
-    public static Lang[] witherRecipeLang;
 
     @CN({
             "雷卡兰：雷暴时产出×300×电压超频",

@@ -15,11 +15,8 @@ import vazkii.botania.common.block.BotaniaFlowerBlocks;
 
 import java.util.function.Consumer;
 
-import static com.gregtechceu.gtceu.common.data.GTItems.QUANTUM_STAR;
 import static com.gregtechceu.gtceu.common.data.GTMaterials.*;
 import static io.github.lounode.extrabotany.common.block.flower.ExtrabotanyFlowerBlocks.reikarlily;
-import static mythicbotany.register.ModBlocks.witherAconite;
-import static net.minecraft.world.item.Items.NETHER_STAR;
 
 /**
  * Registered Eternal Garden flower recipes. Dynamic food/fuel recipes stay in
@@ -92,26 +89,6 @@ public class EternalGardenRecipes {
                 .circuitMeta(3)
                 .EUt(256)
                 .duration(50)
-                .save(provider);
-
-        // 凋零菟葵
-        CMRecipeTypes.ETERNAL_GARDEN.recipeBuilder(CTNHMana.id("wither_aconite_nether_star"))
-                .notConsumable(witherAconite.asItem())
-                .inputItems(NETHER_STAR)
-                .outputFluids(CMMaterials.Mana.getFluid(100000))
-                .addData("type", "wither")
-                .circuitMeta(1)
-                .EUt(256)
-                .duration(2000)
-                .save(provider);
-        CMRecipeTypes.ETERNAL_GARDEN.recipeBuilder(CTNHMana.id("wither_aconite_quantum_star"))
-                .notConsumable(witherAconite.asItem())
-                .inputItems(QUANTUM_STAR)
-                .outputFluids(CMMaterials.Mana.getFluid(400000))
-                .addData("type", "wither")
-                .circuitMeta(2)
-                .EUt(256)
-                .duration(2500)
                 .save(provider);
 
         // 雷卡兰

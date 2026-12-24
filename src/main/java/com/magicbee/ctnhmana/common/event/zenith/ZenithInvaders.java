@@ -15,6 +15,7 @@ import net.minecraft.world.level.GameRules;
 
 import com.ctnhlang.CN;
 import com.ctnhlang.EN;
+import com.magicbee.ctnhmana.common.entity.Cresson;
 import com.magicbee.ctnhmana.event.ShroudEntityEvents;
 import com.magicbee.ctnhmana.registry.CMEntities;
 import tech.vixhentx.mcmod.ctnhlib.langprovider.Lang;
@@ -39,13 +40,23 @@ public final class ZenithInvaders {
 
     private ZenithInvaders() {}
 
+    /** 首领仅调用大型生物阵型，不触发随机扣血、清空电量等其他重度事件。 */
+    public static boolean summonWave(ServerLevel level, ServerPlayer player, Cresson boss) {
+        return spawn(level, player, 1 + level.random.nextInt(3), boss.remainingGuards());
+    }
+
     /** 仅在抽中生物事件时查询附近数量，伪装宿主也占用名额。 */
     static boolean spawn(ServerLevel level, ServerPlayer player, int formation) {
+        return spawn(level, player, formation, -1);
+    }
+
+    private static boolean spawn(ServerLevel level, ServerPlayer player, int formation, int guardSlots) {
+        boolean bossWave = guardSlots >= 0;
         if (!player.isAlive() || player.isCreative() || player.isSpectator() ||
                 level.getDifficulty() == Difficulty.PEACEFUL ||
-                !level.getGameRules().getBoolean(GameRules.RULE_DOMOBSPAWNING))
+                (!bossWave && !level.getGameRules().getBoolean(GameRules.RULE_DOMOBSPAWNING)))
             return false;
-        int available = LOCAL_LIMIT - level.getEntitiesOfClass(Mob.class, player.getBoundingBox().inflate(32),
+        int available = bossWave ? 8 : LOCAL_LIMIT - level.getEntitiesOfClass(Mob.class, player.getBoundingBox().inflate(32),
                 mob -> mob.isAlive() && ShroudEntityEvents.isShroud(mob)).size();
         if (available <= 0) return false;
 
@@ -78,7 +89,11 @@ public final class ZenithInvaders {
         for (int i = 0; i < group.size() && spawned < available; i++) {
             double angle = start + i * Math.PI * 2 / group.size();
             var type = group.get(i);
-            if (place(level, player, type, angle, type == eye)) spawned++;
+            if (bossWave && type == eye && guardSlots == 0) type = striker;
+            if (place(level, player, type, angle, type == eye)) {
+                spawned++;
+                if (bossWave && type == eye) guardSlots--;
+            }
         }
         if (spawned == 0) return false;
         if (warning != null) {

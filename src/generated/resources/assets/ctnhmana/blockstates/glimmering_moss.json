@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "ctnhmana:block/glimmering_moss"
+      },
+      {
+        "model": "ctnhmana:block/glimmering_moss",
+        "y": 90
+      },
+      {
+        "model": "ctnhmana:block/glimmering_moss",
+        "y": 180
+      },
+      {
+        "model": "ctnhmana:block/glimmering_moss",
+        "y": 270
+      }
+    ]
+  }
+}

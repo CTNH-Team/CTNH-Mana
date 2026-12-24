@@ -39,6 +39,8 @@ public final class NullInterference {
     private static final String UNTIL = "ctnhmana:overwrite_until";
     private static final Map<ServerLevel, Map<BlockPos, Effect>> ACTIVE = new HashMap<>();
     private static final Map<ServerLevel, HashSet<LevelChunk>> LOADED = new HashMap<>();
+    // 同一 tick 多片国度可能覆盖同一批设备，在世界 tick 末尾合并眼睛标记同步。
+    private static final HashSet<ServerLevel> DIRTY = new HashSet<>();
 
     private record Effect(BlockEntity device, long until, long nextPulse) {}
 
@@ -69,13 +71,19 @@ public final class NullInterference {
 
     // 只查看已加载区块内的方块实体。GT 与 AE 双重身份的设备也只记一次。
     static List<Candidate> scan(ServerLevel level, BlockPos center, int radius) {
+        return scan(level, center, radius, false);
+    }
+
+    private static List<Candidate> scan(ServerLevel level, BlockPos center, int radius, boolean kingdom) {
         List<Candidate> result = new ArrayList<>();
         for (int x = (center.getX() - radius) >> 4; x <= (center.getX() + radius) >> 4; x++) {
             for (int z = (center.getZ() - radius) >> 4; z <= (center.getZ() + radius) >> 4; z++) {
                 var chunk = level.getChunkSource().getChunkNow(x, z);
                 if (chunk == null) continue;
                 for (var device : chunk.getBlockEntities().values()) {
-                    if (device.isRemoved() || device.getBlockPos().distSqr(center) > radius * radius) continue;
+                    if (device.isRemoved()) continue;
+                    if (kingdom ? !Kingdom.covers(center, radius, device.getBlockPos()) :
+                            device.getBlockPos().distSqr(center) > radius * radius) continue;
                     var machine = working(device);
                     int reward = device instanceof ControllerBlockEntity ? 100 :
                             machine instanceof IMultiController ? 80 :
@@ -99,7 +107,14 @@ public final class NullInterference {
     }
 
     static boolean cast(ServerLevel level, BlockPos center) {
-        var targets = scan(level, center, RADIUS);
+        return interfere(level, scan(level, center, RADIUS), level.getGameTime() + 600);
+    }
+
+    static void kingdom(ServerLevel level, BlockPos center, int radius, long until) {
+        interfere(level, scan(level, center, radius, true), until);
+    }
+
+    private static boolean interfere(ServerLevel level, List<Candidate> targets, long until) {
         if (targets.isEmpty()) return false;
         long now = level.getGameTime();
         var effects = ACTIVE.computeIfAbsent(level, key -> new HashMap<>());
@@ -110,12 +125,13 @@ public final class NullInterference {
             boolean extend = old != null && old.device == device;
             if (!extend) refresh.addAll(nodes(device));
             // 刷新时不重置脉冲，避免多个空值体连续施法反而推迟回退。
-            effects.put(candidate.pos(), new Effect(device, now + 600, extend ? old.nextPulse : now + 20));
-            device.getPersistentData().putLong(UNTIL, now + 600);
+            if (extend && old.until >= until) continue;
+            DIRTY.add(level);
+            effects.put(candidate.pos(), new Effect(device, until, extend ? old.nextPulse : now + 20));
+            device.getPersistentData().putLong(UNTIL, until);
             device.setChanged();
         }
         refresh.forEach(GridNodeAccessor::ctnhmana$refreshConnections);
-        sync(level, effects);
         return true;
     }
 
@@ -160,6 +176,7 @@ public final class NullInterference {
         if (event.getLevel() instanceof ServerLevel level) {
             ACTIVE.remove(level);
             LOADED.remove(level);
+            DIRTY.remove(level);
         }
     }
 
@@ -199,7 +216,7 @@ public final class NullInterference {
             }
         }
         refresh.forEach(GridNodeAccessor::ctnhmana$refreshConnections);
-        if (effects.isEmpty() || now % 20 == 0) sync(level, effects);
+        if (DIRTY.remove(level) || effects.isEmpty() || now % 20 == 0) sync(level, effects);
         if (effects.isEmpty()) ACTIVE.remove(level);
     }
 

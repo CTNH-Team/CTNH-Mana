@@ -37,7 +37,7 @@ public class Collapse extends Monster {
     }
 
     private static final int SHOT_INTERVAL = 60;
-    private static final int SHIFT_INTERVAL = 200;
+    private static final int SHIFT_INTERVAL = 100;
     private static final int MAX_SHIFT_GROWTH = 6;
     private static final int RANGE = 32;
     private static final int SHOT_RANGE = 24;

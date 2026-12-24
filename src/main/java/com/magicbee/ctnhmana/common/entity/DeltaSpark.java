@@ -33,7 +33,6 @@ import com.magicbee.ctnhmana.common.item.equipment.SaberWandItem;
 import com.magicbee.ctnhmana.common.multiblock.MysticSpire;
 import com.magicbee.ctnhmana.common.multiblock.SpireBigMath;
 import lombok.Getter;
-import mythicbotany.functionalflora.WitherAconite;
 import vazkii.botania.api.block.WandHUD;
 import vazkii.botania.api.block_entity.GeneratingFlowerBlockEntity;
 import vazkii.botania.api.item.SparkEntity;
@@ -403,7 +402,7 @@ public class DeltaSpark extends SparkBaseEntity implements SparkEntity, ManaColl
                             }
                         }
                     }
-                    if (be instanceof GeneratingFlowerBlockEntity || be instanceof WitherAconite) {
+                    if (be instanceof GeneratingFlowerBlockEntity) {
                         BlockPos bePos = be.getBlockPos();
                         if (bePos.getY() >= centerPos.getY() - radius * 2 &&
                                 bePos.getY() <= centerPos.getY() + radius * 2 &&

@@ -182,17 +182,6 @@ public class ChineseLangHandler {
             "§o准备好成为自动化大师了吗？§r"
     })
     public static Lang[] centralControlBusLang;
-    @CN({
-            "从魔力池处吸收魔力",
-            "当符文仪式材料准备就绪后，每秒消耗自己所有的魔力缓存并且为符文仪式累计进度",
-            "当需要的魔力累计足够时，自动执行符文仪式"
-    })
-    @EN({
-            "从魔力池处吸收魔力",
-            "当符文仪式材料准备就绪后，每秒消耗自己所有的魔力缓存并且为符文仪式累计进度",
-            "当需要的魔力累计足够时，自动执行符文仪式"
-    })
-    public static Lang[] runeAltarFowerLang;
 
     @CN({
             "该符文具有以下元素类型:",

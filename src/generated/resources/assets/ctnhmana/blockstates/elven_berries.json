@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "berries=false": {
+      "model": "ctnhmana:block/elven_berries"
+    },
+    "berries=true": {
+      "model": "ctnhmana:block/elven_berries_ripe"
+    }
+  }
+}

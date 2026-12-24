@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "half=lower": {
+      "model": "ctnhmana:block/glimmer_grass_lower"
+    },
+    "half=upper": {
+      "model": "ctnhmana:block/glimmer_grass_upper"
+    }
+  }
+}

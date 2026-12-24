@@ -1,0 +1,18 @@
+{
+  "parent": "minecraft:block/block",
+  "dynamic_renders": [
+    {
+      "type": "ctnhmana:element_ritual"
+    }
+  ],
+  "loader": "gtceu:machine",
+  "machine": "ctnhmana:element_ritual_altar",
+  "variants": {
+    "is_formed=false": {
+      "model": "ctnhmana:block/ritual_base"
+    },
+    "is_formed=true": {
+      "model": "ctnhmana:block/ritual_base"
+    }
+  }
+}

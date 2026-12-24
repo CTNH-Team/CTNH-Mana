@@ -16,7 +16,7 @@ import com.magicbee.ctnhmana.api.recipe.condition.ZenithCondition;
 import com.magicbee.ctnhmana.common.multiblock.SacredInstrumentMachine;
 import com.magicbee.ctnhmana.registry.*;
 import com.magicbee.ctnhmana.registry.multiblock.ZenithMachine;
-import mythicbotany.register.ModItems;
+import com.simibubi.create.AllBlocks;
 import vazkii.botania.common.item.BotaniaItems;
 import wayoftime.bloodmagic.common.fluid.BloodMagicFluids;
 import wayoftime.bloodmagic.common.item.BloodMagicItems;
@@ -26,6 +26,54 @@ import java.util.function.Consumer;
 public class ZenithRecipes {
 
     public static void init(Consumer<FinishedRecipe> provider) {
+        GTRecipeTypes.ASSEMBLER_RECIPES.recipeBuilder("shroud_terminal")
+                .inputItems(GTItems.TERMINAL)
+                .inputItems(GTItems.COVER_SCREEN)
+                .inputItems(TagPrefix.wireGtSingle, CMMaterials.Orichalcos, 5)
+                .inputItems(TagPrefix.wireGtSingle, CMMaterials.PRIMOVOLITHEST, 16)
+                .inputItems(TagPrefix.gem, CMMaterials.Psionic_Medulla, 1)
+                .inputItems(CMItems.SPIRIT_REALM_FRAGMENT)
+                .inputFluids(CMMaterials.Zenith_essence, 500)
+                .outputItems(CMItems.SHROUD_TERMINAL)
+                .EUt(GTValues.V[GTValues.MV])
+                .duration(3333 * 20)
+                .save(provider);
+
+        CMRecipeTypes.MANA_REACTOR_RECIPES.recipeBuilder("arcane_spinning_cogwheel")
+                .addCondition(new ZenithCondition(true, "GT", 3))
+                .inputItems(AllBlocks.COGWHEEL.asStack(2))
+                .inputItems(TagPrefix.gem, CMMaterials.Psionic_Medulla, 2)
+                .inputItems(CMItems.INSTRUMENT_FRAGMENT)
+                .inputFluids(CMMaterials.Zenith_essence, 200)
+                .outputItems(CMKinetics.ARCANE_COGWHEEL.asStack(2))
+                .EUt(GTValues.V[GTValues.IV])
+                .duration(1000 * 20)
+                .save(provider);
+
+        CMRecipeTypes.MANA_REACTOR_RECIPES.recipeBuilder("void_mechanical_arm")
+                .addCondition(new ZenithCondition(true, "GT", 3))
+                .inputItems(AllBlocks.MECHANICAL_ARM.asStack())
+                .inputItems(TagPrefix.gem, CMMaterials.Psionic_Medulla, 1)
+                .inputItems(CMItems.INSTRUMENT_FRAGMENT, 4)
+                .inputItems(GTItems.ROBOT_ARM_LuV)
+                .inputFluids(CMMaterials.Zenith_essence, 100)
+                .outputItems(CMKinetics.VOID_ARM.asStack())
+                .EUt(GTValues.V[GTValues.LuV])
+                .duration(1000 * 20)
+                .save(provider);
+
+        CMRecipeTypes.MANA_REACTOR_RECIPES.recipeBuilder("seer_hand")
+                .addCondition(new ZenithCondition(true, "GT", 3))
+                .inputItems(AllBlocks.DEPLOYER.asStack())
+                .inputItems(TagPrefix.gem, CMMaterials.Psionic_Medulla, 1)
+                .inputItems(CMItems.INSTRUMENT_FRAGMENT, 4)
+                .inputItems(GTItems.ROBOT_ARM_LuV)
+                .inputFluids(CMMaterials.Zenith_essence, 100)
+                .outputItems(CMKinetics.SEER_HAND.asStack())
+                .EUt(GTValues.V[GTValues.LuV])
+                .duration(1000 * 20)
+                .save(provider);
+
         CMRecipeTypes.INSTRUMENT_DIFFUSION.recipeBuilder("instrument_diffusion")
                 .notConsumable(CMBlocks.ZENITH_EYE.asStack())
                 .duration(SacredInstrumentMachine.PERIOD)
@@ -252,7 +300,7 @@ public class ZenithRecipes {
         CMRecipeTypes.ZENITH_CIRCUIT.recipeBuilder("mana_ev")
                 .inputItems(CMItems.ZENITH_SOC, 1)
                 .inputItems(ChemicalHelper.get(TagPrefix.screw, CMMaterials.TerraSteel), 7)
-                .inputItems(ModItems.niflheimRune, 7)
+                .inputItems(CMItems.NIFLHEIM_RUNE.get(), 7)
                 .inputFluids(CMMaterials.Zenith_essence, 42)
                 .inputFluids(CMMaterials.AlfSteel, 77)
                 .outputItems(CMItems.MANA_INTEGRATED_CIRCUIT, 7)

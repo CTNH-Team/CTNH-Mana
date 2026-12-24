@@ -8,9 +8,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 
 import com.magicbee.ctnhmana.CTNHMana;
+import com.magicbee.ctnhmana.common.blockentity.ElvenPlateBlockEntity;
 import com.magicbee.ctnhmana.common.blockentity.machine.FlowerCakeBlockEntity;
-import mythicbotany.functionalflora.base.FunctionalFlowerBase;
-import mythicbotany.infuser.TileManaInfuser;
 import snownee.jade.api.BlockAccessor;
 import snownee.jade.api.IBlockComponentProvider;
 import snownee.jade.api.IServerDataProvider;
@@ -38,7 +37,6 @@ public class ThirdEyeStatusProvider implements IBlockComponentProvider, IServerD
             var capData = blockAccessor.getServerData().getCompound(getUid().toString());
             var helper = tooltip.getElementHelper();
             if (be instanceof BindableSpecialFlowerBlockEntity ||
-                    be instanceof FunctionalFlowerBase ||
                     be instanceof ManaReceiver) {
                 var mana = capData.getLong("mana_x");
                 var maxmana = capData.getLong("max_mana_x");
@@ -55,7 +53,8 @@ public class ThirdEyeStatusProvider implements IBlockComponentProvider, IServerD
                                     true));
                 }
             }
-            if (be instanceof TerrestrialAgglomerationPlateBlockEntity plate || be instanceof TileManaInfuser) {
+            if (be instanceof TerrestrialAgglomerationPlateBlockEntity ||
+                    be instanceof ElvenPlateBlockEntity) {
                 var plate_mana = capData.getLong("plate_mana");
                 var required_mana = capData.getLong("required_mana");
                 if (required_mana > 0) {
@@ -93,9 +92,11 @@ public class ThirdEyeStatusProvider implements IBlockComponentProvider, IServerD
             mana = cake.getManaTrait().getCurrentMana();
             max_mana = cake.getManaTrait().getMaxBTMana();
         }
-        if (be instanceof TileManaInfuser infuser) {
-            plate_mana = infuser.getCurrentMana();
-            required_mana = infuser.getAvailableSpaceForMana() + plate_mana;
+        if (be instanceof ElvenPlateBlockEntity plate) {
+            mana = plate.getCurrentMana();
+            max_mana = ElvenPlateBlockEntity.CAPACITY;
+            plate_mana = plate.paidMana();
+            required_mana = plate.requiredMana();
         }
         if (be instanceof TerrestrialAgglomerationPlateBlockEntity plate) {
             plate_mana = plate.getCurrentMana();
@@ -104,10 +105,6 @@ public class ThirdEyeStatusProvider implements IBlockComponentProvider, IServerD
         if (be instanceof BindableSpecialFlowerBlockEntity flower) {
             mana = flower.getMana();
             max_mana = flower.getMaxMana();
-        }
-        if (be instanceof FunctionalFlowerBase flower) {
-            mana = flower.getCurrentMana();
-            max_mana = flower.maxMana;
         }
         data.putInt("plate_mana", plate_mana);
         data.putInt("required_mana", required_mana);

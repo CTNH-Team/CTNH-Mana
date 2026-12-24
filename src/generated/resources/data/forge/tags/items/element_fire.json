@@ -1,6 +1,42 @@
 {
   "values": [
     {
+      "id": "botania:endoflame",
+      "required": false
+    },
+    {
+      "id": "botania:thermalily",
+      "required": false
+    },
+    {
+      "id": "botania:entropinnyum",
+      "required": false
+    },
+    {
+      "id": "extrabotany:reikarlily",
+      "required": false
+    },
+    {
+      "id": "extrabotany:sunshine_lily",
+      "required": false
+    },
+    {
+      "id": "extrabotany:twinstar",
+      "required": false
+    },
+    {
+      "id": "ctnhmana:blackvein_marigold",
+      "required": false
+    },
+    {
+      "id": "ctnhmana:anatta_lotus",
+      "required": false
+    },
+    {
+      "id": "ctnhmana:genethistle",
+      "required": false
+    },
+    {
       "id": "botania:rune_fire",
       "required": false
     },
@@ -33,15 +69,15 @@
       "required": false
     },
     {
-      "id": "mythicbotany:asgard_rune",
+      "id": "ctnhmana:asgard_rune",
       "required": false
     },
     {
-      "id": "mythicbotany:muspelheim_rune",
+      "id": "ctnhmana:muspelheim_rune",
       "required": false
     },
     {
-      "id": "mythicbotany:nidavellir_rune",
+      "id": "ctnhmana:nidavellir_rune",
       "required": false
     },
     "ctnhmana:spark_stick_disintegrated",

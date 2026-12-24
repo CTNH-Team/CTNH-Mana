@@ -1,0 +1,7 @@
+{
+  "parent": "ctnhmana:block/rainbow_petals",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "petals": "ctnhmana:block/ruin_rainbow_petals"
+  }
+}

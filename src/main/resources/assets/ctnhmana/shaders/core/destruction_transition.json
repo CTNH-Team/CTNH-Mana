@@ -1,0 +1,12 @@
+{
+  "blend": { "func": "add", "srcrgb": "srcalpha", "dstrgb": "1-srcalpha" },
+  "vertex": "ctnhmana:destruction_transition",
+  "fragment": "ctnhmana:destruction_transition",
+  "attributes": ["Position"],
+  "samplers": [],
+  "uniforms": [
+    { "name": "Age", "type": "float", "count": 1, "values": [0] },
+    { "name": "Aperture", "type": "float", "count": 1, "values": [1] },
+    { "name": "Aspect", "type": "float", "count": 1, "values": [1] }
+  ]
+}

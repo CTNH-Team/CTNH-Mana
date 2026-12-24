@@ -20,6 +20,7 @@ import net.minecraft.server.TickTask;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraftforge.fluids.FluidStack;
 
+import com.magicbee.ctnhmana.common.item.equipment.SkyDestroyerItem;
 import com.magicbee.ctnhmana.common.parts.ManaHatch;
 import com.magicbee.ctnhmana.registry.CMGuiTextures;
 import lombok.Getter;
@@ -84,6 +85,7 @@ public class BloodManaHatch extends ManaHatch implements IDistinctPart {
     public BloodManaHatch(IMachineBlockEntity holder, long max_Mana, long max_LP, int LP_CONVERT_RATE, int capacity,
                           int maxDemonWill, double FLUID_LP_CONVERT_SPEED) {
         super(holder, max_Mana, max_LP, 0, capacity);
+        inventory.setFilter(stack -> stack.getItem() instanceof SkyDestroyerItem);
         blood_inventory = attachTrait(createMachineStorageOrb());
         soul_inventory = attachTrait(createMachineStorageGem());
         this.LP_CONVERT_RATE = LP_CONVERT_RATE;
@@ -139,7 +141,10 @@ public class BloodManaHatch extends ManaHatch implements IDistinctPart {
     public Widget createUIWidget() {
         var group = new DraggableScrollableWidgetGroup(0, 0, 176, 124).setBackground(CMGuiTextures.BM_BACKGROUND);
         var container = new WidgetGroup(176 / 2 - 13, 124 / 2 - 26, 26, 26);
-        var container2 = new WidgetGroup(176 / 2 - 13, 124 / 2 + 26, 26, 26);
+        // 将基类的工具槽放在血宝珠槽左侧，不占用宝珠和意志宝石的位置。
+        group.addWidget(new SlotWidget(inventory.storage, 0, 176 / 2 - 33, 124 / 2 - 22, true, true)
+                .setBackgroundTexture(GuiTextures.SLOT)
+                .setIngredientIO(IngredientIO.INPUT));
         var speed_progress2 = (new ProgressWidget(this.get_MP, 176 - 24 - 4 - 4, 124 / 2 - 26, 24, 112,
                 new ProgressTexture(CMGuiTextures.PROGRESS_BAR_BM_MANA_HATCH_EMPTY,
                         CMGuiTextures.PROGRESS_BAR_BM_MANA_HATCH_DYNAMIC)

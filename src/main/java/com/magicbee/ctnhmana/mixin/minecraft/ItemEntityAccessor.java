@@ -12,4 +12,7 @@ public interface ItemEntityAccessor {
 
     @Accessor("target")
     UUID ctnhmana$getPickupTarget();
+
+    @Accessor("age")
+    void ctnhmana$setAge(int age);
 }

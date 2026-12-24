@@ -1,0 +1,89 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:single",
+      "resource": "botania:block/white_mushroom",
+      "sprite": "ctnhmana:ruin/mushroom"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "botania:block/livingrock",
+      "sprite": "ctnhmana:ruin/livingrock"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "botania:block/metamorphic_mountain_stone",
+      "sprite": "ctnhmana:ruin/mountain_stone"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "botania:block/white_mystical_flower",
+      "sprite": "ctnhmana:ruin/mystical_flower"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "botania:block/white_shiny_flower",
+      "sprite": "ctnhmana:ruin/shiny_flower"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "botania:block/white_double_flower",
+      "sprite": "ctnhmana:ruin/double_flower"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "botania:block/white_double_flower_top",
+      "sprite": "ctnhmana:ruin/double_flower_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "minecraft:block/water_still",
+      "sprite": "ctnhmana:ruin/water_still"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "minecraft:block/water_flow",
+      "sprite": "ctnhmana:ruin/water_flow"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "minecraft:block/water_overlay",
+      "sprite": "ctnhmana:ruin/water_overlay"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "botania:block/dreamwood_log_top",
+      "sprite": "ctnhmana:ruin/wood/dreamwood_log_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "botania:block/glimmering_dreamwood_log",
+      "sprite": "ctnhmana:ruin/wood/glimmering_dreamwood_log"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "botania:block/glimmering_dreamwood_log_1",
+      "sprite": "ctnhmana:ruin/wood/glimmering_dreamwood_log_1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "botania:block/glimmering_dreamwood_log_2",
+      "sprite": "ctnhmana:ruin/wood/glimmering_dreamwood_log_2"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "botania:block/glimmering_dreamwood_log_3",
+      "sprite": "ctnhmana:ruin/wood/glimmering_dreamwood_log_3"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "botania:block/glimmering_dreamwood_log_4",
+      "sprite": "ctnhmana:ruin/wood/glimmering_dreamwood_log_4"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "botania:block/glimmering_dreamwood_log_5",
+      "sprite": "ctnhmana:ruin/wood/glimmering_dreamwood_log_5"
+    }
+  ]
+}

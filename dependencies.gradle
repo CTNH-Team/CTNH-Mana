@@ -15,11 +15,8 @@ dependencies {
     // botania
     modImplementation(ctnh.patchouli)
     modImplementation(ctnh.botania)
-    modImplementation(ctnh.mythicbotany)
     modImplementation(ctnh.extrabotany)
     modImplementation(ctnh.eventwrapper)
-    annotationProcessor(ctnh.libx)
-    modImplementation(ctnh.libx)
 
     // Blood Magic
     modImplementation(ctnh.bloodmagic)

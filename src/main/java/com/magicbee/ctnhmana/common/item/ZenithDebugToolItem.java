@@ -25,6 +25,8 @@ import net.minecraft.world.level.Level;
 import com.ctnhlang.CN;
 import com.ctnhlang.EN;
 import com.magicbee.ctnhmana.api.recipe.condition.ZenithCondition;
+import com.magicbee.ctnhmana.common.event.DestructionSeason;
+import com.magicbee.ctnhmana.common.world.Alfheim;
 import com.magicbee.ctnhmana.data.ArcaneWandData;
 import com.magicbee.ctnhmana.data.ManaData;
 import com.magicbee.ctnhmana.registry.CMGuiTextures;
@@ -65,6 +67,12 @@ public class ZenithDebugToolItem extends Item implements HeldItemUIFactory.IHeld
     @CN("开启 / 关闭")
     @EN("Toggle")
     public static Lang toggle;
+    @CN("亚尔夫海姆 · 毁灭季")
+    @EN("Alfheim · Season of Ruin")
+    public static Lang ruinSeason;
+    @CN("切换毁灭季")
+    @EN("Toggle ruin")
+    public static Lang toggleRuin;
     @CN("超主等级 · 当前维度共享")
     @EN("Overlord levels · This dimension")
     public static Lang paths;
@@ -105,7 +113,7 @@ public class ZenithDebugToolItem extends Item implements HeldItemUIFactory.IHeld
 
     @Override
     public ModularUI createUI(Player player, HeldItemUIFactory.HeldItemHolder holder) {
-        var ui = new ModularUI(270, 180, holder, player).background(CMGuiTextures.SHROUND_BACKGROUND);
+        var ui = new ModularUI(270, 211, holder, player).background(CMGuiTextures.SHROUND_BACKGROUND);
         // 面板由服务端提供文本，客户端无需读取或保存世界数据。
         ui.widget(new ComponentPanelWidget(14, 17, lines -> {
             lines.clear();
@@ -154,6 +162,27 @@ public class ZenithDebugToolItem extends Item implements HeldItemUIFactory.IHeld
             server.displayClientMessage(Component.translatableWithFallback(wandsUnlocked.key(),
                     "你的所有法杖已解锁，按 N 重新选择技能"), true);
         }));
+        // 深境之星可从其他维度操作，季节始终属于亚尔夫海姆。
+        ui.widget(new ComponentPanelWidget(14, 184, lines -> {
+            lines.clear();
+            if (!(player instanceof ServerPlayer server)) return;
+            var level = server.serverLevel().getServer().getLevel(Alfheim.LEVEL);
+            if (level != null) {
+                lines.add(Component.translatableWithFallback(ruinSeason.key(), "亚尔夫海姆 · 毁灭季")
+                        .append("  ").append(state(DestructionSeason.isActive(level))));
+            }
+        }).setMaxWidthLimit(158));
+        ui.widget(new ButtonWidget(178, 177, 80, 23, new GuiTextureGroup(
+                new ColorRectTexture(0xFF382250), new ColorBorderTexture(1, 0xFFBB75ED),
+                new TextTexture(() -> Component.translatableWithFallback(toggleRuin.key(), "切换毁灭季").getString())),
+                click -> {
+                    if (click.isRemote || !(player instanceof ServerPlayer server) || !holder.getHeld().is(this)) return;
+                    var level = server.serverLevel().getServer().getLevel(Alfheim.LEVEL);
+                    if (level == null) return;
+                    boolean entering = !DestructionSeason.isActive(level);
+                    if (entering && server.serverLevel() == level) server.closeContainer();
+                    DestructionSeason.set(level, entering);
+                }).setHoverTexture(new ColorBorderTexture(2, 0xFFE6AEFF)));
         return ui;
     }
 

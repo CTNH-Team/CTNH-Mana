@@ -1,0 +1,28 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "ctnhmana:item/sky_destroyer"
+  },
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [0, -90, 55],
+      "translation": [0, 14, 0.25],
+      "scale": [2.975, 2.975, 2.975]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [0, 90, -55],
+      "translation": [0, 14, 0.25],
+      "scale": [2.975, 2.975, 2.975]
+    },
+    "firstperson_righthand": {
+      "rotation": [0, -90, 25],
+      "translation": [3.75, 8.5, 0.5],
+      "scale": [2.38, 2.38, 2.38]
+    },
+    "firstperson_lefthand": {
+      "rotation": [0, 90, -25],
+      "translation": [3.75, 8.5, 0.5],
+      "scale": [2.38, 2.38, 2.38]
+    }
+  }
+}

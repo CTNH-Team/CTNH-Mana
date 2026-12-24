@@ -1,6 +1,54 @@
 {
   "values": [
     {
+      "id": "botania:gourmaryllis",
+      "required": false
+    },
+    {
+      "id": "botania:kekimurus",
+      "required": false
+    },
+    {
+      "id": "botania:rosa_arcana",
+      "required": false
+    },
+    {
+      "id": "botania:rafflowsia",
+      "required": false
+    },
+    {
+      "id": "botania:shulk_me_not",
+      "required": false
+    },
+    {
+      "id": "extrabotany:edelweiss",
+      "required": false
+    },
+    {
+      "id": "extrabotany:omniviolet",
+      "required": false
+    },
+    {
+      "id": "extrabotany:blood_enchantress",
+      "required": false
+    },
+    {
+      "id": "ctnhmana:blood_antiaris",
+      "required": false
+    },
+    {
+      "id": "ctnhmana:anatta_lotus",
+      "required": false
+    },
+    {
+      "id": "ctnhmana:pararosia",
+      "required": false
+    },
+    {
+      "id": "ctnhmana:semper_augustus",
+      "required": false
+    },
+    {
       "id": "botania:rune_mana",
       "required": false
     },
@@ -41,7 +89,7 @@
       "required": false
     },
     {
-      "id": "mythicbotany:helheim_rune",
+      "id": "ctnhmana:helheim_rune",
       "required": false
     },
     "ctnhmana:mixed_will_stick_disintegrated",

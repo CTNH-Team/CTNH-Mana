@@ -1,5 +1,6 @@
 {
   "parent": "minecraft:block/cube_all",
+  "render_type": "minecraft:translucent",
   "textures": {
     "all": "ctnhmana:block/casings/arcane_resistance_coated_glass"
   }

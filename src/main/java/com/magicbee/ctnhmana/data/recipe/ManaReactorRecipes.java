@@ -5,6 +5,7 @@ import com.gregtechceu.gtceu.api.recipe.ingredient.fluid.FluidIngredient;
 import com.gregtechceu.gtceu.common.data.GTItems;
 import com.gregtechceu.gtceu.common.data.GTMachines;
 import com.gregtechceu.gtceu.common.data.GTRecipeTypes;
+import com.gregtechceu.gtceu.data.recipe.CustomTags;
 
 import net.minecraft.data.recipes.FinishedRecipe;
 import net.minecraft.resources.ResourceLocation;
@@ -13,6 +14,8 @@ import net.minecraftforge.registries.ForgeRegistries;
 
 import com.hollingsworth.arsnouveau.setup.registry.BlockRegistry;
 import com.magicbee.ctnhmana.api.recipe.condition.ZenithCondition;
+import com.magicbee.ctnhmana.registry.CMBlocks;
+import com.magicbee.ctnhmana.registry.CMMultiblockMachines;
 import com.magicbee.ctnhmana.registry.multiblock.Botania;
 import vazkii.botania.common.item.BotaniaItems;
 import vazkii.botania.common.lib.BotaniaTags;
@@ -29,7 +32,6 @@ import static com.magicbee.ctnhmana.registry.CMRecipeTypes.*;
 import static com.magicbee.ctnhmana.registry.multiblock.ManaMachine.*;
 import static dev.shadowsoffire.apotheosis.ench.Ench.Items.*;
 import static io.github.lounode.extrabotany.common.item.ExtraBotanyItems.*;
-import static mythicbotany.register.ModItems.*;
 import static vazkii.botania.common.block.BotaniaBlocks.*;
 import static vazkii.botania.common.block.BotaniaFlowerBlocks.pureDaisy;
 import static vazkii.botania.common.item.BotaniaItems.*;
@@ -38,6 +40,43 @@ import static vazkii.botania.common.item.BotaniaItems.*;
 public class ManaReactorRecipes {
 
     public static void init(Consumer<FinishedRecipe> provider) {
+        MANA_REACTOR_RECIPES.recipeBuilder("sacred_instrument")
+                .addCondition(new ZenithCondition(true, "GT", 2))
+                .inputItems(INSTRUMENT_FRAGMENT, 4)
+                .inputItems(ChemicalHelper.get(gem, Psionic_Medulla, 4))
+                .inputItems(CustomTags.LuV_CIRCUITS, 16)
+                .inputItems(CMBlocks.FIELD_RESTRICTION_CASING.asStack(2))
+                .inputItems(ChemicalHelper.get(gear, Orichalcos, 2))
+                .inputFluids(Zenith_essence.getFluid(1000))
+                .outputItems(CMMultiblockMachines.SACRED_INSTRUMENT.asStack())
+                .EUt(V[LuV] * 4 / 5)
+                .duration(100 * 20)
+                .save(provider);
+
+        MANA_REACTOR_RECIPES.recipeBuilder("arcane_wand")
+                .addCondition(ZenithCondition.anyResonance(1))
+                .inputItems(SABER_WAND)
+                .inputItems(SPIRIT_REALM_FRAGMENT, 16)
+                .inputItems(ChemicalHelper.get(gem, Psionic_Medulla, 16))
+                .inputFluids(Zenith_essence.getFluid(1000))
+                .outputItems(ARCANE_WAND)
+                .EUt(8192)
+                .duration(1000 * 20)
+                .save(provider);
+
+        MANA_REACTOR_RECIPES.recipeBuilder("horizen_rune")
+                .addCondition(new ZenithCondition(true, "GT", 1))
+                .inputItems(BotaniaItems.runeEarth, 32)
+                .inputItems(MIDGARD_RUNE.get(), 16)
+                .inputItems(GTItems.QUANTUM_EYE, 16)
+                .inputItems(BROKEN_RUNE)
+                .inputItems(ORICHALCOS_SPIRIT, 2)
+                .inputFluids(Zenith_essence.getFluid(2000))
+                .outputItems(HORIZEN_RUNE)
+                .EUt(8192)
+                .duration(30 * 20)
+                .save(provider);
+
         MANA_REACTOR_RECIPES.recipeBuilder("blocks_manasteel2")
                 .addCondition(new ZenithCondition(false))
                 .inputItems(Items.IRON_INGOT, 9)
@@ -102,7 +141,7 @@ public class ManaReactorRecipes {
                 .inputItems(BotaniaItems.elfQuartz)
                 .inputFluids(Mana, 10000)
                 .inputItems(elfGlass.asItem(), 1)
-                .chancedOutput(alfsteelIngot.getDefaultInstance(), (int) 5000f, 15)
+                .chancedOutput(ingot, AlfSteel, 5000, 15)
                 .duration(1600)
                 .circuitMeta(0)
                 .EUt(480)
@@ -115,7 +154,7 @@ public class ManaReactorRecipes {
                 .inputFluids(Mana, 8000)
                 .inputItems(elfGlass.asItem(), 1)
                 .notConsumable(ELF_CATALYST)
-                .chancedOutput(alfsteelIngot.getDefaultInstance(), (int) 6000f, 15)
+                .chancedOutput(ingot, AlfSteel, 6000, 15)
                 .duration(800)
                 .circuitMeta(1)
                 .EUt(1680)
@@ -128,16 +167,16 @@ public class ManaReactorRecipes {
                 .inputFluids(Mana, 2000)
                 .inputItems(elfGlass.asItem(), 1)
                 .notConsumable(TERRA_CATALYST)
-                .outputItems(alfsteelIngot)
+                .outputItems(ingot, AlfSteel)
                 .duration(800)
                 .circuitMeta(1)
                 .EUt(1680)
                 .save(provider);
         MANA_REACTOR_RECIPES.recipeBuilder("terra_catalyst")
                 .addCondition(new ZenithCondition(false))
-                .inputItems(niflheimRune, 64)
+                .inputItems(NIFLHEIM_RUNE.get(), 64)
                 .inputItems(gaiaIngot, 64)
-                .inputItems(alfsteelIngot, 128)
+                .inputItems(ingot, AlfSteel, 128)
                 .inputFluids(Mana, 12 * 1000)
                 .inputItems(runeMana, 64)
                 .inputItems(ELF_CATALYST)
@@ -295,7 +334,7 @@ public class ManaReactorRecipes {
                 .addCondition(new ZenithCondition(false))
                 .inputItems(GTItems.QUANTUM_STAR)
                 .inputItems(runeMana)
-                .inputItems(vanaheimRune, 1)
+                .inputItems(VANAHEIM_RUNE.get(), 1)
                 .inputItems(STARLIGHT_RUNE)
                 .inputItems(ChemicalHelper.get(ingot, Ultra_Mana), 4)
                 .inputFluids(Mana.getFluid(360 * 1000))
@@ -310,7 +349,7 @@ public class ManaReactorRecipes {
                 .inputItems(STARLIGHT_RUNE)
                 .inputItems(RUNE_CIRCUIT_BOARD, 32)
                 .inputItems(ChemicalHelper.get(foil, Ultra_Mana), 32)
-                .inputItems(vanaheimRune, 1)
+                .inputItems(VANAHEIM_RUNE.get(), 1)
                 .inputItems(ChemicalHelper.get(ingot, Ultra_Mana), 4)
                 .inputFluids(MANA_STABLE_COOLDOWN.getFluid(16 * 1000))
                 .inputFluids(Zenith_essence.getFluid(4 * 1000))
@@ -321,7 +360,7 @@ public class ManaReactorRecipes {
                 .save(provider);
         MANA_REACTOR_RECIPES.recipeBuilder("infused_plus_mana_dust")
                 .addCondition(new ZenithCondition(false))
-                .inputItems(midgardRune)
+                .inputItems(MIDGARD_RUNE.get())
                 .inputItems(runeMana)
                 .inputItems(ChemicalHelper.get(dust, Unstable_Plus_Mana), 1)
                 .inputFluids(MANA_STABLE_COOLDOWN.getFluid(16 * 1000))
@@ -332,7 +371,7 @@ public class ManaReactorRecipes {
                 .EUt(1145141919810L)
                 .save(provider);
         GTRecipeTypes.LARGE_CHEMICAL_RECIPES.recipeBuilder("mana_stable")// 魔力稳定剂
-                .inputItems(niflheimRune)
+                .inputItems(NIFLHEIM_RUNE.get())
                 .inputItems(runeWinter)
                 .inputFluids(PolyvinylChloride.getFluid(1000))
                 .inputFluids(Neon.getFluid(1000))

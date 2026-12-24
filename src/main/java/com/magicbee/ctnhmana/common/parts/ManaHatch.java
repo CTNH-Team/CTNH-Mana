@@ -29,7 +29,9 @@ import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.common.util.LazyOptional;
 
 import com.magicbee.ctnhmana.api.machine.trait.BTManaContainerTrait;
+import com.magicbee.ctnhmana.common.item.equipment.SkyDestroyerItem;
 import com.magicbee.ctnhmana.common.parts.ManaHatches.BloodManaHatch;
+import com.magicbee.ctnhmana.common.parts.ManaHatches.CreativeManaHatch;
 import com.magicbee.ctnhmana.registry.CMGuiTextures;
 import com.magicbee.ctnhmana.registry.CMItems;
 import com.magicbee.ctnhmana.registry.CMMaterials;
@@ -282,7 +284,21 @@ public class ManaHatch extends MultiblockPartMachine implements IDistinctPart, I
     }
 
     private void updateManaPower() {
-        ConvertSubs = subscribeServerTick(ConvertSubs, this::ConvertMana);
+        // 派生仓还会单独订阅转化逻辑，工具充能仅挂在基类订阅上，每 tick 结算一次。
+        ConvertSubs = subscribeServerTick(ConvertSubs, () -> {
+            ConvertMana();
+            chargeSkyDestroyer();
+        });
+    }
+
+    private void chargeSkyDestroyer() {
+        ItemStack stack = inventory.getStackInSlot(0);
+        if (!(stack.getItem() instanceof SkyDestroyerItem)) return;
+        long budget = this instanceof CreativeManaHatch ? Long.MAX_VALUE : Math.min(Mana, maxMana / 100);
+        if (budget <= 0 || (!stack.isDamaged() && SkyDestroyerItem.rank(stack) == SkyDestroyerItem.Rank.Ω)) return;
+        ItemStack charged = stack.copy();
+        long cost = SkyDestroyerItem.charge(charged, budget);
+        if (cost > 0 && consumeManaIfEnough(cost)) inventory.setStackInSlot(0, charged);
     }
 
     public void ConvertMana() {

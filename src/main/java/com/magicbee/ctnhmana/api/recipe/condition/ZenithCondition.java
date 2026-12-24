@@ -6,11 +6,13 @@ import com.gregtechceu.gtceu.api.recipe.RecipeCondition;
 import com.gregtechceu.gtceu.api.recipe.condition.RecipeConditionType;
 
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
 
 import com.ctnhlang.CN;
 import com.ctnhlang.EN;
 import com.ctnhlang.Prefix;
 import com.magicbee.ctnhmana.common.multiblock.ManaReactor;
+import com.magicbee.ctnhmana.data.ManaData;
 import com.magicbee.ctnhmana.registry.CMRecipeConditions;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -36,6 +38,12 @@ public class ZenithCondition extends RecipeCondition<ZenithCondition> {
     private int tier = 0;
 
     public ZenithCondition() {}
+
+    private static final String ANY_PATH = "ANY";
+
+    public static ZenithCondition anyResonance(int tier) {
+        return new ZenithCondition(true, ANY_PATH, tier);
+    }
 
     public ZenithCondition(boolean isZenith) {
         super();
@@ -75,6 +83,9 @@ public class ZenithCondition extends RecipeCondition<ZenithCondition> {
     @CN("§5需踏足虚境的幽隐之阈§r")
     @EN("§5需踏足虚境的幽隐之阈§r")
     static Lang is_zenith_tooltip;
+    @CN("§d任意路线共鸣§r")
+    @EN("§dResonance on any path§r")
+    static Lang anyResonanceTooltip;
     @CN("§d需眷于工业与远见之眼§r")
     @EN("§d需眷于工业与远见之眼§r")
     static Lang is_gt_tooltip;
@@ -126,6 +137,7 @@ public class ZenithCondition extends RecipeCondition<ZenithCondition> {
     }
 
     Map<String, Lang> ZENITH_TYPES = Map.of(
+            ANY_PATH, anyResonanceTooltip,
             "GT", is_gt_tooltip,
             "BT", is_bt_tooltip,
             "BM", is_bm_tooltip,
@@ -147,10 +159,13 @@ public class ZenithCondition extends RecipeCondition<ZenithCondition> {
         if (machine instanceof ManaReactor mmachine) {
             if (isZenith) {
                 if (!mmachine.hasZenithEnvironment()) return false;
-                if (ZenithType.equals("Blank")) {
-                    return true;
+                if (ZenithType.equals("Blank") || tier <= 0) return true;
+                if (!(mmachine.getLevel() instanceof ServerLevel level)) return false;
+                var resonance = ManaData.getOrCreate(level).get();
+                if (ANY_PATH.equals(ZenithType)) {
+                    return ManaData.PATHS.stream().anyMatch(path -> resonance.getOrDefault(path, 0) >= tier);
                 }
-                // 由于世界逻辑还没写，就先放在这
+                return resonance.getOrDefault(ZenithType, 0) >= tier;
             }
             return true;
         }

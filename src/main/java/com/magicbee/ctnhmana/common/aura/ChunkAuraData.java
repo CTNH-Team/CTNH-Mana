@@ -98,13 +98,18 @@ public final class ChunkAuraData {
         levelCounts[state.type().ordinal()][state.level()] += delta;
     }
 
+    // 调谐和实际扣减共用此计算，跨级和最后一轮都只计入真正流失的强度。
+    static int decayAmount(int strength, AuraType.Influence state, CMConfig.PsionicAura config) {
+        return Math.min(strength, state.level() >= 1 ? config.levelOneDecay : config.levelZeroDecay);
+    }
+
     boolean decay(CMConfig.PsionicAura config) {
         boolean changed = false;
         for (int i = 0; i < SIZE; i++) {
             var state = influence(i);
             if (state == null) continue;
-            int loss = state.level() >= 1 ? config.levelOneDecay : config.levelZeroDecay;
-            changed |= write(i, state.type(), Math.max(0, strengths[i] - loss));
+            int loss = decayAmount(strengths[i], state, config);
+            changed |= write(i, state.type(), strengths[i] - loss);
         }
         return changed;
     }

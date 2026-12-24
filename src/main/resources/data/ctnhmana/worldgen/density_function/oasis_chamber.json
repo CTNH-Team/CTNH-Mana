@@ -1,0 +1,53 @@
+{
+  "type": "minecraft:max",
+  "argument1": {
+    "type": "minecraft:mul",
+    "argument1": -8,
+    "argument2": {
+      "type": "minecraft:add",
+      "argument1": -0.41,
+      "argument2": "ctnhmana:alfheim_mountains"
+    }
+  },
+  "argument2": {
+    "type": "minecraft:max",
+    "argument1": {
+      "type": "minecraft:add",
+      "argument1": {
+        "type": "minecraft:y_clamped_gradient",
+        "from_y": 60,
+        "to_y": 90,
+        "from_value": 0.65,
+        "to_value": -0.85
+      },
+      "argument2": {
+        "type": "minecraft:mul",
+        "argument1": 0.16,
+        "argument2": "ctnhmana:alfheim_crags"
+      }
+    },
+    "argument2": {
+      "type": "minecraft:add",
+      "argument1": {
+        "type": "minecraft:y_clamped_gradient",
+        "from_y": 76,
+        "to_y": 112,
+        "from_value": -0.95,
+        "to_value": 0.85
+      },
+      "argument2": {
+        "type": "minecraft:mul",
+        "argument1": -0.45,
+        "argument2": {
+          "type": "minecraft:cache_2d",
+          "argument": {
+            "type": "minecraft:noise",
+            "noise": "ctnhmana:alfheim_crags",
+            "xz_scale": 0.57,
+            "y_scale": 0
+          }
+        }
+      }
+    }
+  }
+}
