@@ -1,7 +1,7 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "all": "ctnhmana:block/arcane_kinetics",
+    "all": "ctnhmana:block/arcane_spinning_cogwheel",
     "particle": "#all"
   },
   "elements": [
