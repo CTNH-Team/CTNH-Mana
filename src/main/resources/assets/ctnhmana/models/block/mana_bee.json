@@ -1,0 +1,4115 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "ctnhmana:block/mana_bee",
+    "bee": "ctnhmana:block/mana_bee",
+    "wing": "ctnhmana:block/mana_bee_wing"
+  },
+  "elements": [
+    {
+      "name": "Velvet | thorax and abdomen",
+      "from": [
+        4,
+        2.75,
+        2.5
+      ],
+      "to": [
+        12,
+        10.75,
+        13.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bee",
+          "uv": [
+            0,
+            0,
+            8,
+            8
+          ]
+        },
+        "east": {
+          "texture": "#bee",
+          "uv": [
+            11,
+            8,
+            0,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#bee",
+          "uv": [
+            8,
+            0,
+            16,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#bee",
+          "uv": [
+            0,
+            8,
+            11,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#wing",
+          "uv": [
+            0,
+            0,
+            8,
+            11
+          ]
+        },
+        "down": {
+          "texture": "#wing",
+          "uv": [
+            0,
+            11,
+            8,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "name": "R | Feeler",
+      "from": [
+        5,
+        10.75,
+        3
+      ],
+      "to": [
+        6,
+        12.75,
+        4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bee",
+          "uv": [
+            13,
+            9,
+            14,
+            12
+          ]
+        },
+        "east": {
+          "texture": "#bee",
+          "uv": [
+            13,
+            9,
+            14,
+            12
+          ]
+        },
+        "south": {
+          "texture": "#bee",
+          "uv": [
+            13,
+            9,
+            14,
+            12
+          ]
+        },
+        "west": {
+          "texture": "#bee",
+          "uv": [
+            13,
+            9,
+            14,
+            12
+          ]
+        },
+        "up": {
+          "texture": "#bee",
+          "uv": [
+            13,
+            9,
+            14,
+            12
+          ]
+        },
+        "down": {
+          "texture": "#bee",
+          "uv": [
+            13,
+            9,
+            14,
+            12
+          ]
+        }
+      }
+    },
+    {
+      "name": "R | Feeler bend",
+      "from": [
+        4,
+        12.75,
+        2
+      ],
+      "to": [
+        6,
+        13.75,
+        4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bee",
+          "uv": [
+            12,
+            9,
+            14,
+            10
+          ]
+        },
+        "east": {
+          "texture": "#bee",
+          "uv": [
+            12,
+            9,
+            14,
+            10
+          ]
+        },
+        "south": {
+          "texture": "#bee",
+          "uv": [
+            12,
+            9,
+            14,
+            10
+          ]
+        },
+        "west": {
+          "texture": "#bee",
+          "uv": [
+            12,
+            9,
+            14,
+            10
+          ]
+        },
+        "up": {
+          "texture": "#bee",
+          "uv": [
+            11,
+            8,
+            13,
+            9
+          ]
+        },
+        "down": {
+          "texture": "#bee",
+          "uv": [
+            12,
+            9,
+            14,
+            10
+          ]
+        }
+      }
+    },
+    {
+      "name": "R | Spark",
+      "from": [
+        4,
+        12.75,
+        1
+      ],
+      "to": [
+        5,
+        13.75,
+        2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bee",
+          "uv": [
+            11,
+            12,
+            12,
+            13
+          ]
+        },
+        "east": {
+          "texture": "#bee",
+          "uv": [
+            12,
+            13,
+            13,
+            14
+          ]
+        },
+        "south": {
+          "texture": "#bee",
+          "uv": [
+            12,
+            13,
+            13,
+            14
+          ]
+        },
+        "west": {
+          "texture": "#bee",
+          "uv": [
+            12,
+            13,
+            13,
+            14
+          ]
+        },
+        "up": {
+          "texture": "#bee",
+          "uv": [
+            12,
+            12,
+            13,
+            13
+          ]
+        },
+        "down": {
+          "texture": "#bee",
+          "uv": [
+            12,
+            14,
+            13,
+            15
+          ]
+        }
+      }
+    },
+    {
+      "name": "R | Foot 1",
+      "from": [
+        4.75,
+        0.75,
+        4
+      ],
+      "to": [
+        6,
+        3,
+        5.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bee",
+          "uv": [
+            11,
+            9,
+            12,
+            12
+          ]
+        },
+        "east": {
+          "texture": "#bee",
+          "uv": [
+            11,
+            9,
+            12,
+            12
+          ]
+        },
+        "south": {
+          "texture": "#bee",
+          "uv": [
+            11,
+            9,
+            12,
+            12
+          ]
+        },
+        "west": {
+          "texture": "#bee",
+          "uv": [
+            11,
+            9,
+            12,
+            12
+          ]
+        },
+        "up": {
+          "texture": "#bee",
+          "uv": [
+            11,
+            9,
+            12,
+            12
+          ]
+        },
+        "down": {
+          "texture": "#bee",
+          "uv": [
+            12,
+            11,
+            13,
+            12
+          ]
+        }
+      },
+      "rotation": {
+        "axis": "x",
+        "angle": -22.5,
+        "origin": [
+          8,
+          2.75,
+          4.625
+        ],
+        "rescale": false
+      }
+    },
+    {
+      "name": "R | Foot 2",
+      "from": [
+        4.75,
+        0.75,
+        7
+      ],
+      "to": [
+        6,
+        3,
+        8.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bee",
+          "uv": [
+            12,
+            9,
+            13,
+            12
+          ]
+        },
+        "east": {
+          "texture": "#bee",
+          "uv": [
+            12,
+            9,
+            13,
+            12
+          ]
+        },
+        "south": {
+          "texture": "#bee",
+          "uv": [
+            12,
+            9,
+            13,
+            12
+          ]
+        },
+        "west": {
+          "texture": "#bee",
+          "uv": [
+            12,
+            9,
+            13,
+            12
+          ]
+        },
+        "up": {
+          "texture": "#bee",
+          "uv": [
+            12,
+            9,
+            13,
+            12
+          ]
+        },
+        "down": {
+          "texture": "#bee",
+          "uv": [
+            12,
+            11,
+            13,
+            12
+          ]
+        }
+      }
+    },
+    {
+      "name": "R | Foot 3",
+      "from": [
+        4.75,
+        0.75,
+        10
+      ],
+      "to": [
+        6,
+        3,
+        11.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bee",
+          "uv": [
+            13,
+            9,
+            14,
+            12
+          ]
+        },
+        "east": {
+          "texture": "#bee",
+          "uv": [
+            13,
+            9,
+            14,
+            12
+          ]
+        },
+        "south": {
+          "texture": "#bee",
+          "uv": [
+            13,
+            9,
+            14,
+            12
+          ]
+        },
+        "west": {
+          "texture": "#bee",
+          "uv": [
+            13,
+            9,
+            14,
+            12
+          ]
+        },
+        "up": {
+          "texture": "#bee",
+          "uv": [
+            13,
+            9,
+            14,
+            12
+          ]
+        },
+        "down": {
+          "texture": "#bee",
+          "uv": [
+            12,
+            11,
+            13,
+            12
+          ]
+        }
+      },
+      "rotation": {
+        "axis": "x",
+        "angle": 22.5,
+        "origin": [
+          8,
+          2.75,
+          10.625
+        ],
+        "rescale": false
+      }
+    },
+    {
+      "name": "L | Feeler",
+      "from": [
+        10,
+        10.75,
+        3
+      ],
+      "to": [
+        11,
+        12.75,
+        4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bee",
+          "uv": [
+            13,
+            9,
+            14,
+            12
+          ]
+        },
+        "east": {
+          "texture": "#bee",
+          "uv": [
+            13,
+            9,
+            14,
+            12
+          ]
+        },
+        "south": {
+          "texture": "#bee",
+          "uv": [
+            13,
+            9,
+            14,
+            12
+          ]
+        },
+        "west": {
+          "texture": "#bee",
+          "uv": [
+            13,
+            9,
+            14,
+            12
+          ]
+        },
+        "up": {
+          "texture": "#bee",
+          "uv": [
+            13,
+            9,
+            14,
+            12
+          ]
+        },
+        "down": {
+          "texture": "#bee",
+          "uv": [
+            13,
+            9,
+            14,
+            12
+          ]
+        }
+      }
+    },
+    {
+      "name": "L | Feeler bend",
+      "from": [
+        10,
+        12.75,
+        2
+      ],
+      "to": [
+        12,
+        13.75,
+        4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bee",
+          "uv": [
+            12,
+            9,
+            14,
+            10
+          ]
+        },
+        "east": {
+          "texture": "#bee",
+          "uv": [
+            12,
+            9,
+            14,
+            10
+          ]
+        },
+        "south": {
+          "texture": "#bee",
+          "uv": [
+            12,
+            9,
+            14,
+            10
+          ]
+        },
+        "west": {
+          "texture": "#bee",
+          "uv": [
+            12,
+            9,
+            14,
+            10
+          ]
+        },
+        "up": {
+          "texture": "#bee",
+          "uv": [
+            11,
+            8,
+            13,
+            9
+          ]
+        },
+        "down": {
+          "texture": "#bee",
+          "uv": [
+            12,
+            9,
+            14,
+            10
+          ]
+        }
+      }
+    },
+    {
+      "name": "L | Spark",
+      "from": [
+        11,
+        12.75,
+        1
+      ],
+      "to": [
+        12,
+        13.75,
+        2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bee",
+          "uv": [
+            11,
+            12,
+            12,
+            13
+          ]
+        },
+        "east": {
+          "texture": "#bee",
+          "uv": [
+            12,
+            13,
+            13,
+            14
+          ]
+        },
+        "south": {
+          "texture": "#bee",
+          "uv": [
+            12,
+            13,
+            13,
+            14
+          ]
+        },
+        "west": {
+          "texture": "#bee",
+          "uv": [
+            12,
+            13,
+            13,
+            14
+          ]
+        },
+        "up": {
+          "texture": "#bee",
+          "uv": [
+            12,
+            12,
+            13,
+            13
+          ]
+        },
+        "down": {
+          "texture": "#bee",
+          "uv": [
+            12,
+            14,
+            13,
+            15
+          ]
+        }
+      }
+    },
+    {
+      "name": "L | Foot 1",
+      "from": [
+        10,
+        0.75,
+        4
+      ],
+      "to": [
+        11.25,
+        3,
+        5.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bee",
+          "uv": [
+            11,
+            9,
+            12,
+            12
+          ]
+        },
+        "east": {
+          "texture": "#bee",
+          "uv": [
+            11,
+            9,
+            12,
+            12
+          ]
+        },
+        "south": {
+          "texture": "#bee",
+          "uv": [
+            11,
+            9,
+            12,
+            12
+          ]
+        },
+        "west": {
+          "texture": "#bee",
+          "uv": [
+            11,
+            9,
+            12,
+            12
+          ]
+        },
+        "up": {
+          "texture": "#bee",
+          "uv": [
+            11,
+            9,
+            12,
+            12
+          ]
+        },
+        "down": {
+          "texture": "#bee",
+          "uv": [
+            12,
+            11,
+            13,
+            12
+          ]
+        }
+      },
+      "rotation": {
+        "axis": "x",
+        "angle": -22.5,
+        "origin": [
+          8,
+          2.75,
+          4.625
+        ],
+        "rescale": false
+      }
+    },
+    {
+      "name": "L | Foot 2",
+      "from": [
+        10,
+        0.75,
+        7
+      ],
+      "to": [
+        11.25,
+        3,
+        8.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bee",
+          "uv": [
+            12,
+            9,
+            13,
+            12
+          ]
+        },
+        "east": {
+          "texture": "#bee",
+          "uv": [
+            12,
+            9,
+            13,
+            12
+          ]
+        },
+        "south": {
+          "texture": "#bee",
+          "uv": [
+            12,
+            9,
+            13,
+            12
+          ]
+        },
+        "west": {
+          "texture": "#bee",
+          "uv": [
+            12,
+            9,
+            13,
+            12
+          ]
+        },
+        "up": {
+          "texture": "#bee",
+          "uv": [
+            12,
+            9,
+            13,
+            12
+          ]
+        },
+        "down": {
+          "texture": "#bee",
+          "uv": [
+            12,
+            11,
+            13,
+            12
+          ]
+        }
+      }
+    },
+    {
+      "name": "L | Foot 3",
+      "from": [
+        10,
+        0.75,
+        10
+      ],
+      "to": [
+        11.25,
+        3,
+        11.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bee",
+          "uv": [
+            13,
+            9,
+            14,
+            12
+          ]
+        },
+        "east": {
+          "texture": "#bee",
+          "uv": [
+            13,
+            9,
+            14,
+            12
+          ]
+        },
+        "south": {
+          "texture": "#bee",
+          "uv": [
+            13,
+            9,
+            14,
+            12
+          ]
+        },
+        "west": {
+          "texture": "#bee",
+          "uv": [
+            13,
+            9,
+            14,
+            12
+          ]
+        },
+        "up": {
+          "texture": "#bee",
+          "uv": [
+            13,
+            9,
+            14,
+            12
+          ]
+        },
+        "down": {
+          "texture": "#bee",
+          "uv": [
+            12,
+            11,
+            13,
+            12
+          ]
+        }
+      },
+      "rotation": {
+        "axis": "x",
+        "angle": 22.5,
+        "origin": [
+          8,
+          2.75,
+          10.625
+        ],
+        "rescale": false
+      }
+    },
+    {
+      "name": "Sting root",
+      "from": [
+        7,
+        5.75,
+        13.5
+      ],
+      "to": [
+        9,
+        7.75,
+        14.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bee",
+          "uv": [
+            12,
+            9,
+            14,
+            11
+          ]
+        },
+        "east": {
+          "texture": "#bee",
+          "uv": [
+            12,
+            9,
+            14,
+            11
+          ]
+        },
+        "south": {
+          "texture": "#bee",
+          "uv": [
+            12,
+            9,
+            14,
+            11
+          ]
+        },
+        "west": {
+          "texture": "#bee",
+          "uv": [
+            12,
+            9,
+            14,
+            11
+          ]
+        },
+        "up": {
+          "texture": "#bee",
+          "uv": [
+            11,
+            8,
+            13,
+            9
+          ]
+        },
+        "down": {
+          "texture": "#bee",
+          "uv": [
+            12,
+            9,
+            14,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "name": "Sting tip",
+      "from": [
+        7.5,
+        6.25,
+        14.5
+      ],
+      "to": [
+        8.5,
+        7.25,
+        15.75
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bee",
+          "uv": [
+            11,
+            11,
+            12,
+            12
+          ]
+        },
+        "east": {
+          "texture": "#bee",
+          "uv": [
+            11,
+            11,
+            12,
+            12
+          ]
+        },
+        "south": {
+          "texture": "#bee",
+          "uv": [
+            12,
+            14,
+            13,
+            15
+          ]
+        },
+        "west": {
+          "texture": "#bee",
+          "uv": [
+            11,
+            11,
+            12,
+            12
+          ]
+        },
+        "up": {
+          "texture": "#bee",
+          "uv": [
+            11,
+            11,
+            12,
+            12
+          ]
+        },
+        "down": {
+          "texture": "#bee",
+          "uv": [
+            11,
+            11,
+            12,
+            12
+          ]
+        }
+      }
+    },
+    {
+      "name": "L Dawnwing0",
+      "from": [
+        9.0,
+        10.5,
+        6.35
+      ],
+      "to": [
+        9.875,
+        10.96,
+        9.35
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wing",
+          "uv": [
+            9,
+            2,
+            8,
+            3
+          ]
+        },
+        "east": {
+          "texture": "#wing",
+          "uv": [
+            15,
+            2,
+            16,
+            5
+          ],
+          "rotation": 90
+        },
+        "south": {
+          "texture": "#wing",
+          "uv": [
+            8,
+            4,
+            9,
+            5
+          ]
+        },
+        "west": {
+          "texture": "#wing",
+          "uv": [
+            15,
+            2,
+            16,
+            5
+          ],
+          "rotation": 90
+        },
+        "up": {
+          "texture": "#wing",
+          "uv": [
+            8,
+            2,
+            9,
+            5
+          ]
+        },
+        "down": {
+          "texture": "#wing",
+          "uv": [
+            8,
+            5,
+            9,
+            2
+          ]
+        }
+      },
+      "rotation": {
+        "axis": "z",
+        "angle": 45,
+        "origin": [
+          9,
+          10.75,
+          4.35
+        ],
+        "rescale": false
+      }
+    },
+    {
+      "name": "L Dawnwing1",
+      "from": [
+        9.875,
+        10.5,
+        5.35
+      ],
+      "to": [
+        10.75,
+        10.96,
+        10.35
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wing",
+          "uv": [
+            10,
+            1,
+            9,
+            2
+          ]
+        },
+        "east": {
+          "texture": "#wing",
+          "uv": [
+            15,
+            1,
+            16,
+            6
+          ],
+          "rotation": 90
+        },
+        "south": {
+          "texture": "#wing",
+          "uv": [
+            9,
+            5,
+            10,
+            6
+          ]
+        },
+        "west": {
+          "texture": "#wing",
+          "uv": [
+            15,
+            1,
+            16,
+            6
+          ],
+          "rotation": 90
+        },
+        "up": {
+          "texture": "#wing",
+          "uv": [
+            9,
+            1,
+            10,
+            6
+          ]
+        },
+        "down": {
+          "texture": "#wing",
+          "uv": [
+            9,
+            6,
+            10,
+            1
+          ]
+        }
+      },
+      "rotation": {
+        "axis": "z",
+        "angle": 45,
+        "origin": [
+          9,
+          10.75,
+          4.35
+        ],
+        "rescale": false
+      }
+    },
+    {
+      "name": "L Dawnwing2",
+      "from": [
+        10.75,
+        10.5,
+        4.35
+      ],
+      "to": [
+        12.5,
+        10.96,
+        11.35
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wing",
+          "uv": [
+            12,
+            0,
+            10,
+            1
+          ]
+        },
+        "east": {
+          "texture": "#wing",
+          "uv": [
+            15,
+            0,
+            16,
+            7
+          ],
+          "rotation": 90
+        },
+        "south": {
+          "texture": "#wing",
+          "uv": [
+            10,
+            6,
+            12,
+            7
+          ]
+        },
+        "west": {
+          "texture": "#wing",
+          "uv": [
+            15,
+            0,
+            16,
+            7
+          ],
+          "rotation": 90
+        },
+        "up": {
+          "texture": "#wing",
+          "uv": [
+            10,
+            0,
+            12,
+            7
+          ]
+        },
+        "down": {
+          "texture": "#wing",
+          "uv": [
+            10,
+            7,
+            12,
+            0
+          ]
+        }
+      },
+      "rotation": {
+        "axis": "z",
+        "angle": 45,
+        "origin": [
+          9,
+          10.75,
+          4.35
+        ],
+        "rescale": false
+      }
+    },
+    {
+      "name": "L Dawnwing3",
+      "from": [
+        12.5,
+        10.5,
+        4.35
+      ],
+      "to": [
+        13.375,
+        10.96,
+        12.35
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wing",
+          "uv": [
+            13,
+            0,
+            12,
+            1
+          ]
+        },
+        "east": {
+          "texture": "#wing",
+          "uv": [
+            15,
+            0,
+            16,
+            8
+          ],
+          "rotation": 90
+        },
+        "south": {
+          "texture": "#wing",
+          "uv": [
+            12,
+            7,
+            13,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#wing",
+          "uv": [
+            15,
+            0,
+            16,
+            8
+          ],
+          "rotation": 90
+        },
+        "up": {
+          "texture": "#wing",
+          "uv": [
+            12,
+            0,
+            13,
+            8
+          ]
+        },
+        "down": {
+          "texture": "#wing",
+          "uv": [
+            12,
+            8,
+            13,
+            0
+          ]
+        }
+      },
+      "rotation": {
+        "axis": "z",
+        "angle": 45,
+        "origin": [
+          9,
+          10.75,
+          4.35
+        ],
+        "rescale": false
+      }
+    },
+    {
+      "name": "L Dawnwing4",
+      "from": [
+        13.375,
+        10.5,
+        5.35
+      ],
+      "to": [
+        14.25,
+        10.96,
+        12.35
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wing",
+          "uv": [
+            14,
+            1,
+            13,
+            2
+          ]
+        },
+        "east": {
+          "texture": "#wing",
+          "uv": [
+            15,
+            1,
+            16,
+            8
+          ],
+          "rotation": 90
+        },
+        "south": {
+          "texture": "#wing",
+          "uv": [
+            13,
+            7,
+            14,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#wing",
+          "uv": [
+            15,
+            1,
+            16,
+            8
+          ],
+          "rotation": 90
+        },
+        "up": {
+          "texture": "#wing",
+          "uv": [
+            13,
+            1,
+            14,
+            8
+          ]
+        },
+        "down": {
+          "texture": "#wing",
+          "uv": [
+            13,
+            8,
+            14,
+            1
+          ]
+        }
+      },
+      "rotation": {
+        "axis": "z",
+        "angle": 45,
+        "origin": [
+          9,
+          10.75,
+          4.35
+        ],
+        "rescale": false
+      }
+    },
+    {
+      "name": "L Dawnwing5",
+      "from": [
+        14.25,
+        10.5,
+        6.35
+      ],
+      "to": [
+        15.125,
+        10.96,
+        12.35
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wing",
+          "uv": [
+            15,
+            2,
+            14,
+            3
+          ]
+        },
+        "east": {
+          "texture": "#wing",
+          "uv": [
+            15,
+            2,
+            16,
+            8
+          ],
+          "rotation": 90
+        },
+        "south": {
+          "texture": "#wing",
+          "uv": [
+            14,
+            7,
+            15,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#wing",
+          "uv": [
+            15,
+            2,
+            16,
+            8
+          ],
+          "rotation": 90
+        },
+        "up": {
+          "texture": "#wing",
+          "uv": [
+            14,
+            2,
+            15,
+            8
+          ]
+        },
+        "down": {
+          "texture": "#wing",
+          "uv": [
+            14,
+            8,
+            15,
+            2
+          ]
+        }
+      },
+      "rotation": {
+        "axis": "z",
+        "angle": 45,
+        "origin": [
+          9,
+          10.75,
+          4.35
+        ],
+        "rescale": false
+      }
+    },
+    {
+      "name": "L Dawnwing6",
+      "from": [
+        15.125,
+        10.5,
+        8.35
+      ],
+      "to": [
+        16.0,
+        10.96,
+        12.35
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wing",
+          "uv": [
+            16,
+            4,
+            15,
+            5
+          ]
+        },
+        "east": {
+          "texture": "#wing",
+          "uv": [
+            15,
+            4,
+            16,
+            8
+          ],
+          "rotation": 90
+        },
+        "south": {
+          "texture": "#wing",
+          "uv": [
+            15,
+            7,
+            16,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#wing",
+          "uv": [
+            15,
+            4,
+            16,
+            8
+          ],
+          "rotation": 90
+        },
+        "up": {
+          "texture": "#wing",
+          "uv": [
+            15,
+            4,
+            16,
+            8
+          ]
+        },
+        "down": {
+          "texture": "#wing",
+          "uv": [
+            15,
+            8,
+            16,
+            4
+          ]
+        }
+      },
+      "rotation": {
+        "axis": "z",
+        "angle": 45,
+        "origin": [
+          9,
+          10.75,
+          4.35
+        ],
+        "rescale": false
+      }
+    },
+    {
+      "name": "L Petalwing0",
+      "from": [
+        9.0,
+        10.5,
+        10.4
+      ],
+      "to": [
+        9.875,
+        10.96,
+        12.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wing",
+          "uv": [
+            9,
+            4,
+            8,
+            5
+          ]
+        },
+        "east": {
+          "texture": "#wing",
+          "uv": [
+            15,
+            4,
+            16,
+            6
+          ],
+          "rotation": 90
+        },
+        "south": {
+          "texture": "#wing",
+          "uv": [
+            8,
+            5,
+            9,
+            6
+          ]
+        },
+        "west": {
+          "texture": "#wing",
+          "uv": [
+            15,
+            4,
+            16,
+            6
+          ],
+          "rotation": 90
+        },
+        "up": {
+          "texture": "#wing",
+          "uv": [
+            8,
+            4,
+            9,
+            6
+          ]
+        },
+        "down": {
+          "texture": "#wing",
+          "uv": [
+            8,
+            6,
+            9,
+            4
+          ]
+        }
+      },
+      "rotation": {
+        "axis": "z",
+        "angle": 22.5,
+        "origin": [
+          9,
+          10.75,
+          10.4
+        ],
+        "rescale": false
+      }
+    },
+    {
+      "name": "L Petalwing1",
+      "from": [
+        9.875,
+        10.5,
+        10.4
+      ],
+      "to": [
+        11.625,
+        10.96,
+        13.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wing",
+          "uv": [
+            11,
+            4,
+            9,
+            5
+          ]
+        },
+        "east": {
+          "texture": "#wing",
+          "uv": [
+            15,
+            4,
+            16,
+            7
+          ],
+          "rotation": 90
+        },
+        "south": {
+          "texture": "#wing",
+          "uv": [
+            9,
+            6,
+            11,
+            7
+          ]
+        },
+        "west": {
+          "texture": "#wing",
+          "uv": [
+            15,
+            4,
+            16,
+            7
+          ],
+          "rotation": 90
+        },
+        "up": {
+          "texture": "#wing",
+          "uv": [
+            9,
+            4,
+            11,
+            7
+          ]
+        },
+        "down": {
+          "texture": "#wing",
+          "uv": [
+            9,
+            7,
+            11,
+            4
+          ]
+        }
+      },
+      "rotation": {
+        "axis": "z",
+        "angle": 22.5,
+        "origin": [
+          9,
+          10.75,
+          10.4
+        ],
+        "rescale": false
+      }
+    },
+    {
+      "name": "L Petalwing2",
+      "from": [
+        11.625,
+        10.5,
+        10.4
+      ],
+      "to": [
+        12.5,
+        10.96,
+        14.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wing",
+          "uv": [
+            12,
+            4,
+            11,
+            5
+          ]
+        },
+        "east": {
+          "texture": "#wing",
+          "uv": [
+            15,
+            4,
+            16,
+            8
+          ],
+          "rotation": 90
+        },
+        "south": {
+          "texture": "#wing",
+          "uv": [
+            11,
+            7,
+            12,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#wing",
+          "uv": [
+            15,
+            4,
+            16,
+            8
+          ],
+          "rotation": 90
+        },
+        "up": {
+          "texture": "#wing",
+          "uv": [
+            11,
+            4,
+            12,
+            8
+          ]
+        },
+        "down": {
+          "texture": "#wing",
+          "uv": [
+            11,
+            8,
+            12,
+            4
+          ]
+        }
+      },
+      "rotation": {
+        "axis": "z",
+        "angle": 22.5,
+        "origin": [
+          9,
+          10.75,
+          10.4
+        ],
+        "rescale": false
+      }
+    },
+    {
+      "name": "L Petalwing3",
+      "from": [
+        12.5,
+        10.5,
+        11.4
+      ],
+      "to": [
+        13.375,
+        10.96,
+        14.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wing",
+          "uv": [
+            13,
+            5,
+            12,
+            6
+          ]
+        },
+        "east": {
+          "texture": "#wing",
+          "uv": [
+            15,
+            5,
+            16,
+            8
+          ],
+          "rotation": 90
+        },
+        "south": {
+          "texture": "#wing",
+          "uv": [
+            12,
+            7,
+            13,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#wing",
+          "uv": [
+            15,
+            5,
+            16,
+            8
+          ],
+          "rotation": 90
+        },
+        "up": {
+          "texture": "#wing",
+          "uv": [
+            12,
+            5,
+            13,
+            8
+          ]
+        },
+        "down": {
+          "texture": "#wing",
+          "uv": [
+            12,
+            8,
+            13,
+            5
+          ]
+        }
+      },
+      "rotation": {
+        "axis": "z",
+        "angle": 22.5,
+        "origin": [
+          9,
+          10.75,
+          10.4
+        ],
+        "rescale": false
+      }
+    },
+    {
+      "name": "L Petalwing4",
+      "from": [
+        13.375,
+        10.5,
+        12.4
+      ],
+      "to": [
+        14.25,
+        10.96,
+        14.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wing",
+          "uv": [
+            14,
+            6,
+            13,
+            7
+          ]
+        },
+        "east": {
+          "texture": "#wing",
+          "uv": [
+            15,
+            6,
+            16,
+            8
+          ],
+          "rotation": 90
+        },
+        "south": {
+          "texture": "#wing",
+          "uv": [
+            13,
+            7,
+            14,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#wing",
+          "uv": [
+            15,
+            6,
+            16,
+            8
+          ],
+          "rotation": 90
+        },
+        "up": {
+          "texture": "#wing",
+          "uv": [
+            13,
+            6,
+            14,
+            8
+          ]
+        },
+        "down": {
+          "texture": "#wing",
+          "uv": [
+            13,
+            8,
+            14,
+            6
+          ]
+        }
+      },
+      "rotation": {
+        "axis": "z",
+        "angle": 22.5,
+        "origin": [
+          9,
+          10.75,
+          10.4
+        ],
+        "rescale": false
+      }
+    },
+    {
+      "name": "L Sylvan ear 0",
+      "from": [
+        11.8,
+        7.45,
+        2.8
+      ],
+      "to": [
+        12.8,
+        9.45,
+        3.7
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wing",
+          "uv": [
+            9,
+            9,
+            8,
+            11
+          ]
+        },
+        "east": {
+          "texture": "#wing",
+          "uv": [
+            9,
+            10,
+            10,
+            11
+          ]
+        },
+        "south": {
+          "texture": "#wing",
+          "uv": [
+            8,
+            9,
+            9,
+            11
+          ]
+        },
+        "west": {
+          "texture": "#wing",
+          "uv": [
+            9,
+            10,
+            10,
+            11
+          ]
+        },
+        "up": {
+          "texture": "#wing",
+          "uv": [
+            9,
+            9,
+            8,
+            10
+          ]
+        },
+        "down": {
+          "texture": "#wing",
+          "uv": [
+            9,
+            10,
+            10,
+            11
+          ]
+        }
+      },
+      "rotation": {
+        "axis": "z",
+        "angle": 22.5,
+        "origin": [
+          11.8,
+          8.45,
+          3.2
+        ],
+        "rescale": false
+      }
+    },
+    {
+      "name": "L Sylvan ear 1",
+      "from": [
+        12.8,
+        7.45,
+        2.8
+      ],
+      "to": [
+        13.8,
+        10.45,
+        3.7
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wing",
+          "uv": [
+            10,
+            8,
+            9,
+            11
+          ]
+        },
+        "east": {
+          "texture": "#wing",
+          "uv": [
+            9,
+            10,
+            10,
+            11
+          ]
+        },
+        "south": {
+          "texture": "#wing",
+          "uv": [
+            9,
+            8,
+            10,
+            11
+          ]
+        },
+        "west": {
+          "texture": "#wing",
+          "uv": [
+            9,
+            10,
+            10,
+            11
+          ]
+        },
+        "up": {
+          "texture": "#wing",
+          "uv": [
+            10,
+            8,
+            9,
+            9
+          ]
+        },
+        "down": {
+          "texture": "#wing",
+          "uv": [
+            9,
+            10,
+            10,
+            11
+          ]
+        }
+      },
+      "rotation": {
+        "axis": "z",
+        "angle": 22.5,
+        "origin": [
+          11.8,
+          8.45,
+          3.2
+        ],
+        "rescale": false
+      }
+    },
+    {
+      "name": "L Sylvan ear 2",
+      "from": [
+        13.8,
+        8.45,
+        2.8
+      ],
+      "to": [
+        14.8,
+        10.45,
+        3.7
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wing",
+          "uv": [
+            11,
+            8,
+            10,
+            10
+          ]
+        },
+        "east": {
+          "texture": "#wing",
+          "uv": [
+            9,
+            10,
+            10,
+            11
+          ]
+        },
+        "south": {
+          "texture": "#wing",
+          "uv": [
+            10,
+            8,
+            11,
+            10
+          ]
+        },
+        "west": {
+          "texture": "#wing",
+          "uv": [
+            9,
+            10,
+            10,
+            11
+          ]
+        },
+        "up": {
+          "texture": "#wing",
+          "uv": [
+            11,
+            8,
+            10,
+            9
+          ]
+        },
+        "down": {
+          "texture": "#wing",
+          "uv": [
+            9,
+            10,
+            10,
+            11
+          ]
+        }
+      },
+      "rotation": {
+        "axis": "z",
+        "angle": 22.5,
+        "origin": [
+          11.8,
+          8.45,
+          3.2
+        ],
+        "rescale": false
+      }
+    },
+    {
+      "name": "L Sylvan ear 3",
+      "from": [
+        14.8,
+        9.45,
+        2.8
+      ],
+      "to": [
+        15.8,
+        10.45,
+        3.7
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wing",
+          "uv": [
+            12,
+            8,
+            11,
+            9
+          ]
+        },
+        "east": {
+          "texture": "#wing",
+          "uv": [
+            9,
+            10,
+            10,
+            11
+          ]
+        },
+        "south": {
+          "texture": "#wing",
+          "uv": [
+            11,
+            8,
+            12,
+            9
+          ]
+        },
+        "west": {
+          "texture": "#wing",
+          "uv": [
+            9,
+            10,
+            10,
+            11
+          ]
+        },
+        "up": {
+          "texture": "#wing",
+          "uv": [
+            12,
+            8,
+            11,
+            9
+          ]
+        },
+        "down": {
+          "texture": "#wing",
+          "uv": [
+            9,
+            10,
+            10,
+            11
+          ]
+        }
+      },
+      "rotation": {
+        "axis": "z",
+        "angle": 22.5,
+        "origin": [
+          11.8,
+          8.45,
+          3.2
+        ],
+        "rescale": false
+      }
+    },
+    {
+      "name": "L Flower bract",
+      "from": [
+        8.65,
+        9.8,
+        2
+      ],
+      "to": [
+        10.3,
+        10.8,
+        2.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wing",
+          "uv": [
+            13,
+            9,
+            14,
+            10
+          ]
+        },
+        "east": {
+          "texture": "#wing",
+          "uv": [
+            13,
+            9,
+            14,
+            10
+          ]
+        },
+        "south": {
+          "texture": "#wing",
+          "uv": [
+            13,
+            9,
+            14,
+            10
+          ]
+        },
+        "west": {
+          "texture": "#wing",
+          "uv": [
+            13,
+            9,
+            14,
+            10
+          ]
+        },
+        "up": {
+          "texture": "#wing",
+          "uv": [
+            13,
+            8,
+            14,
+            9
+          ]
+        },
+        "down": {
+          "texture": "#wing",
+          "uv": [
+            13,
+            9,
+            14,
+            10
+          ]
+        }
+      },
+      "rotation": {
+        "axis": "z",
+        "angle": 22.5,
+        "origin": [
+          8.65,
+          10.3,
+          2.4
+        ],
+        "rescale": false
+      }
+    },
+    {
+      "name": "R Dawnwing0",
+      "from": [
+        6.125,
+        10.5,
+        6.35
+      ],
+      "to": [
+        7.0,
+        10.96,
+        9.35
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wing",
+          "uv": [
+            8,
+            2,
+            9,
+            3
+          ]
+        },
+        "east": {
+          "texture": "#wing",
+          "uv": [
+            15,
+            2,
+            16,
+            5
+          ],
+          "rotation": 90
+        },
+        "south": {
+          "texture": "#wing",
+          "uv": [
+            9,
+            4,
+            8,
+            5
+          ]
+        },
+        "west": {
+          "texture": "#wing",
+          "uv": [
+            15,
+            2,
+            16,
+            5
+          ],
+          "rotation": 90
+        },
+        "up": {
+          "texture": "#wing",
+          "uv": [
+            9,
+            2,
+            8,
+            5
+          ]
+        },
+        "down": {
+          "texture": "#wing",
+          "uv": [
+            9,
+            5,
+            8,
+            2
+          ]
+        }
+      },
+      "rotation": {
+        "axis": "z",
+        "angle": -45,
+        "origin": [
+          7,
+          10.75,
+          4.35
+        ],
+        "rescale": false
+      }
+    },
+    {
+      "name": "R Dawnwing1",
+      "from": [
+        5.25,
+        10.5,
+        5.35
+      ],
+      "to": [
+        6.125,
+        10.96,
+        10.35
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wing",
+          "uv": [
+            9,
+            1,
+            10,
+            2
+          ]
+        },
+        "east": {
+          "texture": "#wing",
+          "uv": [
+            15,
+            1,
+            16,
+            6
+          ],
+          "rotation": 90
+        },
+        "south": {
+          "texture": "#wing",
+          "uv": [
+            10,
+            5,
+            9,
+            6
+          ]
+        },
+        "west": {
+          "texture": "#wing",
+          "uv": [
+            15,
+            1,
+            16,
+            6
+          ],
+          "rotation": 90
+        },
+        "up": {
+          "texture": "#wing",
+          "uv": [
+            10,
+            1,
+            9,
+            6
+          ]
+        },
+        "down": {
+          "texture": "#wing",
+          "uv": [
+            10,
+            6,
+            9,
+            1
+          ]
+        }
+      },
+      "rotation": {
+        "axis": "z",
+        "angle": -45,
+        "origin": [
+          7,
+          10.75,
+          4.35
+        ],
+        "rescale": false
+      }
+    },
+    {
+      "name": "R Dawnwing2",
+      "from": [
+        3.5,
+        10.5,
+        4.35
+      ],
+      "to": [
+        5.25,
+        10.96,
+        11.35
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wing",
+          "uv": [
+            10,
+            0,
+            12,
+            1
+          ]
+        },
+        "east": {
+          "texture": "#wing",
+          "uv": [
+            15,
+            0,
+            16,
+            7
+          ],
+          "rotation": 90
+        },
+        "south": {
+          "texture": "#wing",
+          "uv": [
+            12,
+            6,
+            10,
+            7
+          ]
+        },
+        "west": {
+          "texture": "#wing",
+          "uv": [
+            15,
+            0,
+            16,
+            7
+          ],
+          "rotation": 90
+        },
+        "up": {
+          "texture": "#wing",
+          "uv": [
+            12,
+            0,
+            10,
+            7
+          ]
+        },
+        "down": {
+          "texture": "#wing",
+          "uv": [
+            12,
+            7,
+            10,
+            0
+          ]
+        }
+      },
+      "rotation": {
+        "axis": "z",
+        "angle": -45,
+        "origin": [
+          7,
+          10.75,
+          4.35
+        ],
+        "rescale": false
+      }
+    },
+    {
+      "name": "R Dawnwing3",
+      "from": [
+        2.625,
+        10.5,
+        4.35
+      ],
+      "to": [
+        3.5,
+        10.96,
+        12.35
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wing",
+          "uv": [
+            12,
+            0,
+            13,
+            1
+          ]
+        },
+        "east": {
+          "texture": "#wing",
+          "uv": [
+            15,
+            0,
+            16,
+            8
+          ],
+          "rotation": 90
+        },
+        "south": {
+          "texture": "#wing",
+          "uv": [
+            13,
+            7,
+            12,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#wing",
+          "uv": [
+            15,
+            0,
+            16,
+            8
+          ],
+          "rotation": 90
+        },
+        "up": {
+          "texture": "#wing",
+          "uv": [
+            13,
+            0,
+            12,
+            8
+          ]
+        },
+        "down": {
+          "texture": "#wing",
+          "uv": [
+            13,
+            8,
+            12,
+            0
+          ]
+        }
+      },
+      "rotation": {
+        "axis": "z",
+        "angle": -45,
+        "origin": [
+          7,
+          10.75,
+          4.35
+        ],
+        "rescale": false
+      }
+    },
+    {
+      "name": "R Dawnwing4",
+      "from": [
+        1.75,
+        10.5,
+        5.35
+      ],
+      "to": [
+        2.625,
+        10.96,
+        12.35
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wing",
+          "uv": [
+            13,
+            1,
+            14,
+            2
+          ]
+        },
+        "east": {
+          "texture": "#wing",
+          "uv": [
+            15,
+            1,
+            16,
+            8
+          ],
+          "rotation": 90
+        },
+        "south": {
+          "texture": "#wing",
+          "uv": [
+            14,
+            7,
+            13,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#wing",
+          "uv": [
+            15,
+            1,
+            16,
+            8
+          ],
+          "rotation": 90
+        },
+        "up": {
+          "texture": "#wing",
+          "uv": [
+            14,
+            1,
+            13,
+            8
+          ]
+        },
+        "down": {
+          "texture": "#wing",
+          "uv": [
+            14,
+            8,
+            13,
+            1
+          ]
+        }
+      },
+      "rotation": {
+        "axis": "z",
+        "angle": -45,
+        "origin": [
+          7,
+          10.75,
+          4.35
+        ],
+        "rescale": false
+      }
+    },
+    {
+      "name": "R Dawnwing5",
+      "from": [
+        0.875,
+        10.5,
+        6.35
+      ],
+      "to": [
+        1.75,
+        10.96,
+        12.35
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wing",
+          "uv": [
+            14,
+            2,
+            15,
+            3
+          ]
+        },
+        "east": {
+          "texture": "#wing",
+          "uv": [
+            15,
+            2,
+            16,
+            8
+          ],
+          "rotation": 90
+        },
+        "south": {
+          "texture": "#wing",
+          "uv": [
+            15,
+            7,
+            14,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#wing",
+          "uv": [
+            15,
+            2,
+            16,
+            8
+          ],
+          "rotation": 90
+        },
+        "up": {
+          "texture": "#wing",
+          "uv": [
+            15,
+            2,
+            14,
+            8
+          ]
+        },
+        "down": {
+          "texture": "#wing",
+          "uv": [
+            15,
+            8,
+            14,
+            2
+          ]
+        }
+      },
+      "rotation": {
+        "axis": "z",
+        "angle": -45,
+        "origin": [
+          7,
+          10.75,
+          4.35
+        ],
+        "rescale": false
+      }
+    },
+    {
+      "name": "R Dawnwing6",
+      "from": [
+        0.0,
+        10.5,
+        8.35
+      ],
+      "to": [
+        0.875,
+        10.96,
+        12.35
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wing",
+          "uv": [
+            15,
+            4,
+            16,
+            5
+          ]
+        },
+        "east": {
+          "texture": "#wing",
+          "uv": [
+            15,
+            4,
+            16,
+            8
+          ],
+          "rotation": 90
+        },
+        "south": {
+          "texture": "#wing",
+          "uv": [
+            16,
+            7,
+            15,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#wing",
+          "uv": [
+            15,
+            4,
+            16,
+            8
+          ],
+          "rotation": 90
+        },
+        "up": {
+          "texture": "#wing",
+          "uv": [
+            16,
+            4,
+            15,
+            8
+          ]
+        },
+        "down": {
+          "texture": "#wing",
+          "uv": [
+            16,
+            8,
+            15,
+            4
+          ]
+        }
+      },
+      "rotation": {
+        "axis": "z",
+        "angle": -45,
+        "origin": [
+          7,
+          10.75,
+          4.35
+        ],
+        "rescale": false
+      }
+    },
+    {
+      "name": "R Petalwing0",
+      "from": [
+        6.125,
+        10.5,
+        10.4
+      ],
+      "to": [
+        7.0,
+        10.96,
+        12.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wing",
+          "uv": [
+            8,
+            4,
+            9,
+            5
+          ]
+        },
+        "east": {
+          "texture": "#wing",
+          "uv": [
+            15,
+            4,
+            16,
+            6
+          ],
+          "rotation": 90
+        },
+        "south": {
+          "texture": "#wing",
+          "uv": [
+            9,
+            5,
+            8,
+            6
+          ]
+        },
+        "west": {
+          "texture": "#wing",
+          "uv": [
+            15,
+            4,
+            16,
+            6
+          ],
+          "rotation": 90
+        },
+        "up": {
+          "texture": "#wing",
+          "uv": [
+            9,
+            4,
+            8,
+            6
+          ]
+        },
+        "down": {
+          "texture": "#wing",
+          "uv": [
+            9,
+            6,
+            8,
+            4
+          ]
+        }
+      },
+      "rotation": {
+        "axis": "z",
+        "angle": -22.5,
+        "origin": [
+          7,
+          10.75,
+          10.4
+        ],
+        "rescale": false
+      }
+    },
+    {
+      "name": "R Petalwing1",
+      "from": [
+        4.375,
+        10.5,
+        10.4
+      ],
+      "to": [
+        6.125,
+        10.96,
+        13.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wing",
+          "uv": [
+            9,
+            4,
+            11,
+            5
+          ]
+        },
+        "east": {
+          "texture": "#wing",
+          "uv": [
+            15,
+            4,
+            16,
+            7
+          ],
+          "rotation": 90
+        },
+        "south": {
+          "texture": "#wing",
+          "uv": [
+            11,
+            6,
+            9,
+            7
+          ]
+        },
+        "west": {
+          "texture": "#wing",
+          "uv": [
+            15,
+            4,
+            16,
+            7
+          ],
+          "rotation": 90
+        },
+        "up": {
+          "texture": "#wing",
+          "uv": [
+            11,
+            4,
+            9,
+            7
+          ]
+        },
+        "down": {
+          "texture": "#wing",
+          "uv": [
+            11,
+            7,
+            9,
+            4
+          ]
+        }
+      },
+      "rotation": {
+        "axis": "z",
+        "angle": -22.5,
+        "origin": [
+          7,
+          10.75,
+          10.4
+        ],
+        "rescale": false
+      }
+    },
+    {
+      "name": "R Petalwing2",
+      "from": [
+        3.5,
+        10.5,
+        10.4
+      ],
+      "to": [
+        4.375,
+        10.96,
+        14.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wing",
+          "uv": [
+            11,
+            4,
+            12,
+            5
+          ]
+        },
+        "east": {
+          "texture": "#wing",
+          "uv": [
+            15,
+            4,
+            16,
+            8
+          ],
+          "rotation": 90
+        },
+        "south": {
+          "texture": "#wing",
+          "uv": [
+            12,
+            7,
+            11,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#wing",
+          "uv": [
+            15,
+            4,
+            16,
+            8
+          ],
+          "rotation": 90
+        },
+        "up": {
+          "texture": "#wing",
+          "uv": [
+            12,
+            4,
+            11,
+            8
+          ]
+        },
+        "down": {
+          "texture": "#wing",
+          "uv": [
+            12,
+            8,
+            11,
+            4
+          ]
+        }
+      },
+      "rotation": {
+        "axis": "z",
+        "angle": -22.5,
+        "origin": [
+          7,
+          10.75,
+          10.4
+        ],
+        "rescale": false
+      }
+    },
+    {
+      "name": "R Petalwing3",
+      "from": [
+        2.625,
+        10.5,
+        11.4
+      ],
+      "to": [
+        3.5,
+        10.96,
+        14.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wing",
+          "uv": [
+            12,
+            5,
+            13,
+            6
+          ]
+        },
+        "east": {
+          "texture": "#wing",
+          "uv": [
+            15,
+            5,
+            16,
+            8
+          ],
+          "rotation": 90
+        },
+        "south": {
+          "texture": "#wing",
+          "uv": [
+            13,
+            7,
+            12,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#wing",
+          "uv": [
+            15,
+            5,
+            16,
+            8
+          ],
+          "rotation": 90
+        },
+        "up": {
+          "texture": "#wing",
+          "uv": [
+            13,
+            5,
+            12,
+            8
+          ]
+        },
+        "down": {
+          "texture": "#wing",
+          "uv": [
+            13,
+            8,
+            12,
+            5
+          ]
+        }
+      },
+      "rotation": {
+        "axis": "z",
+        "angle": -22.5,
+        "origin": [
+          7,
+          10.75,
+          10.4
+        ],
+        "rescale": false
+      }
+    },
+    {
+      "name": "R Petalwing4",
+      "from": [
+        1.75,
+        10.5,
+        12.4
+      ],
+      "to": [
+        2.625,
+        10.96,
+        14.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wing",
+          "uv": [
+            13,
+            6,
+            14,
+            7
+          ]
+        },
+        "east": {
+          "texture": "#wing",
+          "uv": [
+            15,
+            6,
+            16,
+            8
+          ],
+          "rotation": 90
+        },
+        "south": {
+          "texture": "#wing",
+          "uv": [
+            14,
+            7,
+            13,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#wing",
+          "uv": [
+            15,
+            6,
+            16,
+            8
+          ],
+          "rotation": 90
+        },
+        "up": {
+          "texture": "#wing",
+          "uv": [
+            14,
+            6,
+            13,
+            8
+          ]
+        },
+        "down": {
+          "texture": "#wing",
+          "uv": [
+            14,
+            8,
+            13,
+            6
+          ]
+        }
+      },
+      "rotation": {
+        "axis": "z",
+        "angle": -22.5,
+        "origin": [
+          7,
+          10.75,
+          10.4
+        ],
+        "rescale": false
+      }
+    },
+    {
+      "name": "R Sylvan ear 0",
+      "from": [
+        3.2,
+        7.45,
+        2.8
+      ],
+      "to": [
+        4.2,
+        9.45,
+        3.7
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wing",
+          "uv": [
+            8,
+            9,
+            9,
+            11
+          ]
+        },
+        "east": {
+          "texture": "#wing",
+          "uv": [
+            9,
+            10,
+            10,
+            11
+          ]
+        },
+        "south": {
+          "texture": "#wing",
+          "uv": [
+            9,
+            9,
+            8,
+            11
+          ]
+        },
+        "west": {
+          "texture": "#wing",
+          "uv": [
+            9,
+            10,
+            10,
+            11
+          ]
+        },
+        "up": {
+          "texture": "#wing",
+          "uv": [
+            8,
+            9,
+            9,
+            10
+          ]
+        },
+        "down": {
+          "texture": "#wing",
+          "uv": [
+            9,
+            10,
+            10,
+            11
+          ]
+        }
+      },
+      "rotation": {
+        "axis": "z",
+        "angle": -22.5,
+        "origin": [
+          4.2,
+          8.45,
+          3.2
+        ],
+        "rescale": false
+      }
+    },
+    {
+      "name": "R Sylvan ear 1",
+      "from": [
+        2.2,
+        7.45,
+        2.8
+      ],
+      "to": [
+        3.2,
+        10.45,
+        3.7
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wing",
+          "uv": [
+            9,
+            8,
+            10,
+            11
+          ]
+        },
+        "east": {
+          "texture": "#wing",
+          "uv": [
+            9,
+            10,
+            10,
+            11
+          ]
+        },
+        "south": {
+          "texture": "#wing",
+          "uv": [
+            10,
+            8,
+            9,
+            11
+          ]
+        },
+        "west": {
+          "texture": "#wing",
+          "uv": [
+            9,
+            10,
+            10,
+            11
+          ]
+        },
+        "up": {
+          "texture": "#wing",
+          "uv": [
+            9,
+            8,
+            10,
+            9
+          ]
+        },
+        "down": {
+          "texture": "#wing",
+          "uv": [
+            9,
+            10,
+            10,
+            11
+          ]
+        }
+      },
+      "rotation": {
+        "axis": "z",
+        "angle": -22.5,
+        "origin": [
+          4.2,
+          8.45,
+          3.2
+        ],
+        "rescale": false
+      }
+    },
+    {
+      "name": "R Sylvan ear 2",
+      "from": [
+        1.2000000000000002,
+        8.45,
+        2.8
+      ],
+      "to": [
+        2.2,
+        10.45,
+        3.7
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wing",
+          "uv": [
+            10,
+            8,
+            11,
+            10
+          ]
+        },
+        "east": {
+          "texture": "#wing",
+          "uv": [
+            9,
+            10,
+            10,
+            11
+          ]
+        },
+        "south": {
+          "texture": "#wing",
+          "uv": [
+            11,
+            8,
+            10,
+            10
+          ]
+        },
+        "west": {
+          "texture": "#wing",
+          "uv": [
+            9,
+            10,
+            10,
+            11
+          ]
+        },
+        "up": {
+          "texture": "#wing",
+          "uv": [
+            10,
+            8,
+            11,
+            9
+          ]
+        },
+        "down": {
+          "texture": "#wing",
+          "uv": [
+            9,
+            10,
+            10,
+            11
+          ]
+        }
+      },
+      "rotation": {
+        "axis": "z",
+        "angle": -22.5,
+        "origin": [
+          4.2,
+          8.45,
+          3.2
+        ],
+        "rescale": false
+      }
+    },
+    {
+      "name": "R Sylvan ear 3",
+      "from": [
+        0.20000000000000018,
+        9.45,
+        2.8
+      ],
+      "to": [
+        1.2000000000000002,
+        10.45,
+        3.7
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wing",
+          "uv": [
+            11,
+            8,
+            12,
+            9
+          ]
+        },
+        "east": {
+          "texture": "#wing",
+          "uv": [
+            9,
+            10,
+            10,
+            11
+          ]
+        },
+        "south": {
+          "texture": "#wing",
+          "uv": [
+            12,
+            8,
+            11,
+            9
+          ]
+        },
+        "west": {
+          "texture": "#wing",
+          "uv": [
+            9,
+            10,
+            10,
+            11
+          ]
+        },
+        "up": {
+          "texture": "#wing",
+          "uv": [
+            11,
+            8,
+            12,
+            9
+          ]
+        },
+        "down": {
+          "texture": "#wing",
+          "uv": [
+            9,
+            10,
+            10,
+            11
+          ]
+        }
+      },
+      "rotation": {
+        "axis": "z",
+        "angle": -22.5,
+        "origin": [
+          4.2,
+          8.45,
+          3.2
+        ],
+        "rescale": false
+      }
+    },
+    {
+      "name": "R Flower bract",
+      "from": [
+        5.7,
+        9.8,
+        2
+      ],
+      "to": [
+        7.35,
+        10.8,
+        2.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wing",
+          "uv": [
+            13,
+            9,
+            14,
+            10
+          ]
+        },
+        "east": {
+          "texture": "#wing",
+          "uv": [
+            13,
+            9,
+            14,
+            10
+          ]
+        },
+        "south": {
+          "texture": "#wing",
+          "uv": [
+            13,
+            9,
+            14,
+            10
+          ]
+        },
+        "west": {
+          "texture": "#wing",
+          "uv": [
+            13,
+            9,
+            14,
+            10
+          ]
+        },
+        "up": {
+          "texture": "#wing",
+          "uv": [
+            13,
+            8,
+            14,
+            9
+          ]
+        },
+        "down": {
+          "texture": "#wing",
+          "uv": [
+            13,
+            9,
+            14,
+            10
+          ]
+        }
+      },
+      "rotation": {
+        "axis": "z",
+        "angle": -22.5,
+        "origin": [
+          7.35,
+          10.3,
+          2.4
+        ],
+        "rescale": false
+      }
+    },
+    {
+      "name": "Blossom | upright petals",
+      "from": [
+        7.35,
+        9.1,
+        1.6
+      ],
+      "to": [
+        8.65,
+        12.4,
+        2.55
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wing",
+          "uv": [
+            13,
+            11,
+            14,
+            14
+          ]
+        },
+        "east": {
+          "texture": "#wing",
+          "uv": [
+            13,
+            12,
+            14,
+            13
+          ]
+        },
+        "south": {
+          "texture": "#wing",
+          "uv": [
+            13,
+            12,
+            14,
+            13
+          ]
+        },
+        "west": {
+          "texture": "#wing",
+          "uv": [
+            13,
+            12,
+            14,
+            13
+          ]
+        },
+        "up": {
+          "texture": "#wing",
+          "uv": [
+            14,
+            11,
+            15,
+            12
+          ]
+        },
+        "down": {
+          "texture": "#wing",
+          "uv": [
+            13,
+            12,
+            14,
+            13
+          ]
+        }
+      }
+    },
+    {
+      "name": "Blossom | floret",
+      "from": [
+        6.25,
+        10.1,
+        1.6
+      ],
+      "to": [
+        7.35,
+        11.4,
+        2.3
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wing",
+          "uv": [
+            13,
+            12,
+            14,
+            13
+          ]
+        },
+        "east": {
+          "texture": "#wing",
+          "uv": [
+            14,
+            12,
+            15,
+            13
+          ]
+        },
+        "south": {
+          "texture": "#wing",
+          "uv": [
+            14,
+            12,
+            15,
+            13
+          ]
+        },
+        "west": {
+          "texture": "#wing",
+          "uv": [
+            14,
+            12,
+            15,
+            13
+          ]
+        },
+        "up": {
+          "texture": "#wing",
+          "uv": [
+            14,
+            11,
+            15,
+            12
+          ]
+        },
+        "down": {
+          "texture": "#wing",
+          "uv": [
+            14,
+            12,
+            15,
+            13
+          ]
+        }
+      }
+    },
+    {
+      "name": "Blossom | floret",
+      "from": [
+        8.65,
+        10.1,
+        1.6
+      ],
+      "to": [
+        9.75,
+        11.4,
+        2.3
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wing",
+          "uv": [
+            13,
+            12,
+            14,
+            13
+          ]
+        },
+        "east": {
+          "texture": "#wing",
+          "uv": [
+            14,
+            12,
+            15,
+            13
+          ]
+        },
+        "south": {
+          "texture": "#wing",
+          "uv": [
+            14,
+            12,
+            15,
+            13
+          ]
+        },
+        "west": {
+          "texture": "#wing",
+          "uv": [
+            14,
+            12,
+            15,
+            13
+          ]
+        },
+        "up": {
+          "texture": "#wing",
+          "uv": [
+            14,
+            11,
+            15,
+            12
+          ]
+        },
+        "down": {
+          "texture": "#wing",
+          "uv": [
+            14,
+            12,
+            15,
+            13
+          ]
+        }
+      }
+    },
+    {
+      "name": "Blossom | heart",
+      "from": [
+        7.5,
+        10.25,
+        1.3
+      ],
+      "to": [
+        8.5,
+        11.25,
+        1.6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wing",
+          "uv": [
+            14,
+            14,
+            15,
+            15
+          ]
+        },
+        "east": {
+          "texture": "#wing",
+          "uv": [
+            13,
+            14,
+            14,
+            15
+          ]
+        },
+        "south": {
+          "texture": "#wing",
+          "uv": [
+            13,
+            14,
+            14,
+            15
+          ]
+        },
+        "west": {
+          "texture": "#wing",
+          "uv": [
+            13,
+            14,
+            14,
+            15
+          ]
+        },
+        "up": {
+          "texture": "#wing",
+          "uv": [
+            13,
+            14,
+            14,
+            15
+          ]
+        },
+        "down": {
+          "texture": "#wing",
+          "uv": [
+            13,
+            14,
+            14,
+            15
+          ]
+        }
+      }
+    }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [
+        24,
+        145,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.72,
+        0.72,
+        0.72
+      ]
+    }
+  }
+}
