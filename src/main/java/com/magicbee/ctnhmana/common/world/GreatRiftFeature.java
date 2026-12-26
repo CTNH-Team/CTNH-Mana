@@ -33,6 +33,7 @@ final class GreatRiftFeature extends Feature<NoneFeatureConfiguration> {
     public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
         var level = context.level();
         var origin = context.origin();
+        int sea = context.chunkGenerator().getSeaLevel();
         var router = level.getLevel().getChunkSource().randomState().router();
         var cursor = new BlockPos.MutableBlockPos();
         boolean changed = false;
@@ -49,7 +50,7 @@ final class GreatRiftFeature extends Feature<NoneFeatureConfiguration> {
                     }
                     continue;
                 }
-                if (top < level.getSeaLevel()) continue;
+                if (top < sea) continue;
                 double roughness = router.ridges().compute(point);
                 // 外侧保留侵蚀草岸，随后约三格内陡降，再向谷心收成狭窄的深槽。
                 double wall = Mth.smoothstep(Mth.clamp((strength - 0.2) / 0.35, 0, 1));

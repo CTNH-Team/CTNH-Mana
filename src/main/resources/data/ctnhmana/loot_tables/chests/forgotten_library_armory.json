@@ -1,0 +1,72 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": { "type": "minecraft:uniform", "min": 3, "max": 5 },
+      "entries": [
+        {
+          "type": "apotheosis:random_gem"
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "apotheosis:mythic_material",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": { "type": "minecraft:uniform", "min": 1, "max": 2 }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "apotheosis:gem_dust",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": { "type": "minecraft:uniform", "min": 4, "max": 12 }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": { "type": "minecraft:uniform", "min": 2, "max": 4 },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "apotheosis:rare_material"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "apotheosis:epic_material"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "apotheosis:uncommon_material"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "apotheosis:sigil_of_socketing"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "apotheosis:vial_of_extraction"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "apotheosis:sigil_of_enhancement"
+        }
+      ]
+    }
+  ]
+}

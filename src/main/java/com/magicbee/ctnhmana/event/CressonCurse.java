@@ -3,7 +3,7 @@ package com.magicbee.ctnhmana.event;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.event.TickEvent;
@@ -29,14 +29,17 @@ public final class CressonCurse {
 
     /** 用实际损血量决定强度。换槽时诅咒跟随物品，强化时保留第一次命中的截止时间。 */
     public static void apply(ServerPlayer player, float damage) {
-        ItemStack weapon = player.getMainHandItem();
-        if (weapon.isEmpty() || damage <= 0) return;
-        long now = player.level().getGameTime();
+        apply(player, Math.min(100F, damage * 2F), 300);
+    }
+
+    public static void apply(LivingEntity holder, float next, int duration) {
+        ItemStack weapon = holder.getMainHandItem();
+        if (weapon.isEmpty() || next <= 0) return;
+        long now = holder.level().getGameTime();
         float previous = penalty(weapon, now);
-        float next = Math.min(100F, damage * 2F);
         if (next <= previous) return;
         CompoundTag curse = weapon.getOrCreateTagElement(KEY);
-        if (previous == 0) curse.putLong("Until", now + 300);
+        if (previous == 0) curse.putLong("Until", now + duration);
         curse.putFloat("Percent", next);
     }
 
@@ -57,13 +60,13 @@ public final class CressonCurse {
     public static void onLaunch(EntityJoinLevelEvent event) {
         if (event.getLevel().isClientSide || event.loadedFromDisk() ||
                 !(event.getEntity() instanceof Projectile projectile) ||
-                !(projectile.getOwner() instanceof ServerPlayer player)) return;
+                !(projectile.getOwner() instanceof LivingEntity player)) return;
         float amount = penalty(player.getMainHandItem(), player.level().getGameTime());
         if (amount > 0) projectile.getPersistentData().putFloat(SHOT, amount);
     }
 
     public static float adjust(DamageSource source, float damage) {
-        if (!(source.getEntity() instanceof Player player)) return damage;
+        if (!(source.getEntity() instanceof LivingEntity player)) return damage;
         // 发射后切换主手不改变已经离手的箭矢。
         float percent;
         if (source.getDirectEntity() instanceof Projectile projectile) {

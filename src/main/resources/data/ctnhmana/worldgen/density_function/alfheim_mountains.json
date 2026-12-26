@@ -3,10 +3,14 @@
   "argument": {
     "type": "minecraft:min",
     "argument1": {
-      "type": "minecraft:noise",
-      "noise": "ctnhmana:alfheim_mountains",
-      "xz_scale": 0.92,
-      "y_scale": 0
+      "type": "minecraft:add",
+      "argument1": -0.03,
+      "argument2": {
+        "type": "minecraft:noise",
+        "noise": "ctnhmana:alfheim_mountains",
+        "xz_scale": 0.92,
+        "y_scale": 0
+      }
     },
     "argument2": {
       "type": "minecraft:add",

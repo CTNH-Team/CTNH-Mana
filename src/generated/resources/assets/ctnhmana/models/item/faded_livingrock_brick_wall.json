@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/wall_inventory",
+  "textures": {
+    "wall": "ctnhmana:block/faded_livingrock_bricks"
+  }
+}

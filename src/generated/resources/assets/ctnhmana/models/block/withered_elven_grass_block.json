@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "minecraft:block/dirt",
+    "side": "ctnhmana:block/withered_elven_grass_block_side",
+    "top": "ctnhmana:block/withered_elven_grass_block_top"
+  }
+}

@@ -12,6 +12,7 @@ import com.magicbee.ctnhmana.client.render.CollapserRenderer;
 import com.magicbee.ctnhmana.client.render.CressonRenderer;
 import com.magicbee.ctnhmana.client.render.DeltaSparkRenderer;
 import com.magicbee.ctnhmana.client.render.GiantBeeRenderer;
+import com.magicbee.ctnhmana.client.render.ManaBeeRenderer;
 import com.magicbee.ctnhmana.client.render.MaliciousThermalilyProjectileRenderer;
 import com.magicbee.ctnhmana.client.render.NullBodyRenderer;
 import com.magicbee.ctnhmana.client.render.OmegaSparkRenderer;
@@ -21,17 +22,20 @@ import com.magicbee.ctnhmana.client.render.RoyalServantBeeRenderer;
 import com.magicbee.ctnhmana.client.render.TerraWaveRenderer;
 import com.magicbee.ctnhmana.client.render.VoidBulletRenderer;
 import com.magicbee.ctnhmana.client.render.WitherAconiteProjectileRenderer;
+import com.magicbee.ctnhmana.client.render.WorldTreeHeartRenderer;
 import com.magicbee.ctnhmana.common.entity.Collapse;
 import com.magicbee.ctnhmana.common.entity.Collapser;
 import com.magicbee.ctnhmana.common.entity.Cresson;
 import com.magicbee.ctnhmana.common.entity.DeltaSpark;
 import com.magicbee.ctnhmana.common.entity.Kingdom;
 import com.magicbee.ctnhmana.common.entity.GiantBee;
+import com.magicbee.ctnhmana.common.entity.ManaBee;
 import com.magicbee.ctnhmana.common.entity.NullBody;
 import com.magicbee.ctnhmana.common.entity.OmegaSpark;
 import com.magicbee.ctnhmana.common.entity.Pixie;
 import com.magicbee.ctnhmana.common.entity.RainbowFish;
 import com.magicbee.ctnhmana.common.entity.RoyalServantBee;
+import com.magicbee.ctnhmana.common.entity.WorldTreeHeart;
 import com.magicbee.ctnhmana.common.entity.projectile.BeeNukeProjectile;
 import com.magicbee.ctnhmana.common.entity.projectile.CressonMissile;
 import com.magicbee.ctnhmana.common.entity.projectile.MaliciousThermalilyProjectile;
@@ -43,6 +47,24 @@ import com.tterrag.registrate.util.entry.EntityEntry;
 import static com.magicbee.ctnhmana.CTNHMana.REGISTRATE;
 
 public class CMEntities {
+
+    public static final EntityEntry<WorldTreeHeart> WORLD_TREE_HEART = REGISTRATE
+            .entity("world_tree_heart", WorldTreeHeart::new, MobCategory.MISC)
+            .cnlang("世界树之心")
+            .lang("Heart of the World Tree")
+            .properties(props -> props.sized(1.6F, 1.6F).fireImmune().setTrackingRange(8).setUpdateInterval(20))
+            .renderer(() -> WorldTreeHeartRenderer::new)
+            .register();
+
+    public static final EntityEntry<ManaBee> MANA_BEE = REGISTRATE
+            .entity("mana_bee", ManaBee::new, MobCategory.CREATURE)
+            .cnlang("魔力蜜蜂")
+            .lang("Mana Bee")
+            .properties(props -> props.sized(0.7F, 0.6F).setTrackingRange(8).setUpdateInterval(1))
+            .attributes(ManaBee::createAttributes)
+            .loot((tables, type) -> tables.add(type, LootTable.lootTable()))
+            .renderer(() -> ManaBeeRenderer::new)
+            .register();
 
     public static final EntityEntry<RainbowFish> RAINBOW_FISH = REGISTRATE
             .entity("rainbow_fish", RainbowFish::new, MobCategory.WATER_AMBIENT)

@@ -4,6 +4,8 @@ import net.minecraft.commands.Commands;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraftforge.event.RegisterCommandsEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
@@ -14,6 +16,8 @@ import com.magicbee.ctnhmana.CTNHMana;
 import com.magicbee.ctnhmana.common.world.Alfheim;
 import com.magicbee.ctnhmana.networking.packets.DreamSeasonPacket;
 import com.mojang.brigadier.arguments.BoolArgumentType;
+
+import java.util.List;
 
 import static com.lowdragmc.lowdraglib.networking.LDLNetworking.NETWORK;
 
@@ -39,6 +43,14 @@ public final class DestructionSeason extends SavedData {
 
     public static boolean isActive(ServerLevel level) {
         return get(level).active;
+    }
+
+    // 仅替换战利品表实际给出的植物，保留成熟条件、掉落数量和其他附加掉落。
+    public static List<ItemStack> harvest(ServerLevel level, List<ItemStack> drops, Item plant, Item food) {
+        if (!drops.isEmpty() && isActive(level)) {
+            drops.replaceAll(stack -> stack.is(plant) ? new ItemStack(food, stack.getCount()) : stack);
+        }
+        return drops;
     }
 
     public static void set(ServerLevel level, boolean active) {

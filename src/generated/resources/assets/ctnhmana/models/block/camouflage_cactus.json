@@ -1,0 +1,10 @@
+{
+  "parent": "minecraft:block/cactus",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "bottom": "ctnhmana:block/camouflage_cactus_bottom",
+    "particle": "ctnhmana:block/camouflage_cactus",
+    "side": "ctnhmana:block/camouflage_cactus",
+    "top": "ctnhmana:block/camouflage_cactus_top"
+  }
+}

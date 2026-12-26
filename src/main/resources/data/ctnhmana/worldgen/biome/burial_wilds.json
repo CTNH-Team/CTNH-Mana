@@ -1,0 +1,35 @@
+{
+  "has_precipitation": false,
+  "temperature": 0.85,
+  "downfall": 0.0,
+  "effects": {
+    "fog_color": 11921402,
+    "sky_color": 6731001,
+    "water_color": 3784654,
+    "water_fog_color": 1270403,
+    "grass_color": 13871690,
+    "foliage_color": 12423998
+  },
+  "carvers": { "air": ["ctnhmana:alfheim_caves"] },
+  "features": [
+    ["ctnhmana:burning_burial_pit"],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "ctnhmana:world_tree",
+      "ctnhmana:damaged_device",
+      "ctnhmana:damaged_watchtower",
+      "ctnhmana:battlefield_ruins",
+      "ctnhmana:burial_debris"
+    ]
+  ],
+  "spawners": {},
+  "spawn_costs": {}
+}

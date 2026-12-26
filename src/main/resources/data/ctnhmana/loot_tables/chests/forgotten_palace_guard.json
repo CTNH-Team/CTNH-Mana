@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": { "type": "minecraft:uniform", "min": 2, "max": 4 },
+      "entries": [
+        { "type": "minecraft:item", "name": "minecraft:shield" },
+        { "type": "minecraft:item", "name": "minecraft:iron_sword" },
+        { "type": "minecraft:item", "name": "minecraft:iron_helmet" },
+        { "type": "minecraft:item", "name": "minecraft:crossbow" },
+        { "type": "minecraft:item", "name": "minecraft:arrow", "weight": 3,
+          "functions": [{ "function": "minecraft:set_count", "count": { "type": "minecraft:uniform", "min": 8, "max": 24 } }]
+        },
+        { "type": "minecraft:item", "name": "botania:mana_cookie", "weight": 2 }
+      ]
+    }
+  ]
+}

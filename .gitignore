@@ -36,3 +36,4 @@ forge*changelog.txt
 # Mimosa 安全扫描缓存（任意层级）
 .mimosa/
 /src/main/java/com/magicbee/ctnhmana/common/multiblock/.mimosa/hook-state/
+/art/

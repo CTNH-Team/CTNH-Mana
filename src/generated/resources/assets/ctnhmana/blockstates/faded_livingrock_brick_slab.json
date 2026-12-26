@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "ctnhmana:block/faded_livingrock_brick_slab"
+    },
+    "type=double": {
+      "model": "ctnhmana:block/faded_livingrock_bricks"
+    },
+    "type=top": {
+      "model": "ctnhmana:block/faded_livingrock_brick_slab_top"
+    }
+  }
+}

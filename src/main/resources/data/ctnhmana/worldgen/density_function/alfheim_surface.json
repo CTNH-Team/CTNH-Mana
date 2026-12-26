@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:add",
+  "argument1": {
+    "type": "minecraft:mul",
+    "argument1": "ctnhmana:dry_land_weight",
+    "argument2": {
+      "type": "minecraft:range_choice",
+      "input": "ctnhmana:forgotten_land",
+      "min_inclusive": 0,
+      "max_exclusive": 0.000001,
+      "when_in_range": "ctnhmana:desert_terrain",
+      "when_out_of_range": "ctnhmana:forgotten_terrain"
+    }
+  },
+  "argument2": {
+    "type": "minecraft:mul",
+    "argument1": {
+      "type": "minecraft:add",
+      "argument1": 1,
+      "argument2": { "type": "minecraft:mul", "argument1": -1, "argument2": "ctnhmana:dry_land_weight" }
+    },
+    "argument2": "ctnhmana:alfheim_terrain"
+  }
+}

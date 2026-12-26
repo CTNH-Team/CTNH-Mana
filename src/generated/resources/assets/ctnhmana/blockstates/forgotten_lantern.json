@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hanging=false": {
+      "model": "ctnhmana:block/forgotten_lantern"
+    },
+    "hanging=true": {
+      "model": "ctnhmana:block/forgotten_lantern_hanging"
+    }
+  }
+}

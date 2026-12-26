@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": { "type": "minecraft:uniform", "min": 2, "max": 4 },
+      "entries": [
+        {
+          "type": "minecraft:item", "name": "minecraft:book",
+          "functions": [{ "function": "minecraft:enchant_randomly" }]
+        }
+      ]
+    },
+    {
+      "rolls": { "type": "minecraft:uniform", "min": 2, "max": 4 },
+      "entries": [
+        { "type": "minecraft:item", "name": "apotheosis:extraction_tome" },
+        { "type": "minecraft:item", "name": "apotheosis:gem_dust", "weight": 3 },
+        { "type": "minecraft:item", "name": "botania:black_lotus", "weight": 2 },
+        { "type": "apotheosis:random_gem" }
+      ]
+    }
+  ]
+}

@@ -16,6 +16,10 @@
     "minecraft.SkyDestroyerExhaustionMixin",
     "minecraft.NullAttackMixin",
     "minecraft.NullBeeAccessor",
+    "minecraft.ManaBeeHomeMixin",
+    "minecraft.ManaHiveTypeMixin",
+    "minecraft.ManaHoneyMixin",
+    "minecraft.ManaHoneyDispenserMixin",
     "minecraft.NullDeviceData",
     "minecraft.NullShulkerMixin",
     "minecraft.PixieDuplicationMixin",
@@ -41,6 +45,7 @@
     "minecraft.EntityAccessor"
   ],
   "client": [
+    "minecraft.FieldBlackstoneMixin",
     "botania.MushroomSparkleMixin",
     "minecraft.GlimmeringWaterMixin",
     "minecraft.RuinSpriteMixin",

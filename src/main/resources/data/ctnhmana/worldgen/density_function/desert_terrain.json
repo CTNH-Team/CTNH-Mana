@@ -1,0 +1,36 @@
+{
+  "type": "minecraft:add",
+  "argument1": {
+    "type": "minecraft:y_clamped_gradient",
+    "from_y": 4, "to_y": 224,
+    "from_value": 3.525, "to_value": -7.475
+  },
+  "argument2": {
+    "type": "minecraft:mul",
+    "argument1": {
+      "type": "minecraft:min",
+      "argument1": 1,
+      "argument2": {
+        "type": "minecraft:add",
+        "argument1": 2,
+        "argument2": { "type": "minecraft:mul", "argument1": -1, "argument2": "ctnhmana:desert_basin" }
+      }
+    },
+    "argument2": {
+      "type": "minecraft:cache_2d",
+      "argument": {
+        "type": "minecraft:add",
+        "argument1": 0.35,
+        "argument2": {
+          "type": "minecraft:clamp",
+          "min": -0.55, "max": 0.8,
+          "input": {
+            "type": "minecraft:noise",
+            "noise": "ctnhmana:alfheim_crags",
+            "xz_scale": 0.65, "y_scale": 0
+          }
+        }
+      }
+    }
+  }
+}

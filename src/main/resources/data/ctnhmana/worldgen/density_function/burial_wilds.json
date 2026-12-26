@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:cache_2d",
+  "argument": {
+    "type": "ctnhmana:burial_wilds",
+    "noise": "ctnhmana:forest_humidity"
+  }
+}

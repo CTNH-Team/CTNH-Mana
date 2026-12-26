@@ -1,0 +1,17 @@
+{
+  "has_precipitation": false,
+  "temperature": 0.45,
+  "downfall": 0.1,
+  "effects": {
+    "fog_color": 9735067,
+    "sky_color": 6903944,
+    "water_color": 5330551,
+    "water_fog_color": 2302281,
+    "grass_color": 8156539,
+    "foliage_color": 7499384
+  },
+  "carvers": { "air": ["ctnhmana:alfheim_caves"] },
+  "features": [[], [], [], [], [], [], [], [], [], [], ["ctnhmana:forgotten_traces"]],
+  "spawners": {},
+  "spawn_costs": {}
+}

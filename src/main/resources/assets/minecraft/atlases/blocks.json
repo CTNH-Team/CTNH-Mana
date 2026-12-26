@@ -84,6 +84,21 @@
       "type": "minecraft:single",
       "resource": "botania:block/glimmering_dreamwood_log_5",
       "sprite": "ctnhmana:ruin/wood/glimmering_dreamwood_log_5"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "botania:block/enchanted_soil_top",
+      "sprite": "ctnhmana:ruin/enchanted_soil_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "botania:block/enchanted_soil_side",
+      "sprite": "ctnhmana:ruin/enchanted_soil_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "minecraft:block/dirt",
+      "sprite": "ctnhmana:ruin/enchanted_soil_bottom"
     }
   ]
 }

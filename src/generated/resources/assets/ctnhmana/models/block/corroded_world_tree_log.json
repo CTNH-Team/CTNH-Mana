@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "ctnhmana:block/corroded_world_tree_log_top",
+    "side": "ctnhmana:block/corroded_world_tree_log"
+  }
+}

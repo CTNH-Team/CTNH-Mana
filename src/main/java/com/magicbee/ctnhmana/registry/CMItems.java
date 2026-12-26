@@ -13,7 +13,10 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.food.Foods;
+import net.minecraft.world.item.HoneyBottleItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.MobBucketItem;
 import net.minecraft.world.level.material.Fluids;
@@ -79,6 +82,33 @@ public class CMItems {
                 .lang("Bucket of Rainbow Fish")
                 .register();
 
+        COLLAPSE_BERRIES = REGISTRATE.item("collapse_berries", Item::new)
+                .cnlang("坍缩浆果").lang("Collapse Berries")
+                .properties(p -> p.food(Foods.GLOW_BERRIES))
+                .register();
+
+        SHROUD_CACTUS_FRUIT = REGISTRATE.item("shroud_cactus_fruit", Item::new)
+                .cnlang("虚境仙人果").lang("Shroud Cactus Fruit")
+                .properties(p -> p.food(Foods.GLOW_BERRIES))
+                .register();
+        FADED_ALOE = REGISTRATE.item("faded_aloe", Item::new)
+                .cnlang("褪色芦荟").lang("Faded Aloe")
+                .properties(p -> p.food(Foods.GLOW_BERRIES))
+                .model((ctx, provider) -> provider.generated(ctx, CTNHMana.id("block/ruin_elven_aloe")))
+                .register();
+        ABYSSAL_MANA_HONEY = REGISTRATE.item("abyssal_mana_honey", HoneyBottleItem::new)
+                .cnlang("深渊魔蜜").lang("Abyssal Mana Honey")
+                .properties(p -> p.stacksTo(16).craftRemainder(Items.GLASS_BOTTLE).food(Foods.HONEY_BOTTLE))
+                .register();
+        MANA_HONEY_BOTTLE = REGISTRATE.item("mana_honey_bottle", HoneyBottleItem::new)
+                .cnlang("瓶装魔蜜").lang("Mana Honey Bottle")
+                .properties(p -> p.stacksTo(16).craftRemainder(Items.GLASS_BOTTLE).food(Foods.HONEY_BOTTLE))
+                .register();
+        MANA_BEE_SPAWN_EGG = REGISTRATE.item("mana_bee_spawn_egg",
+                props -> new ForgeSpawnEggItem(() -> CMEntities.MANA_BEE.get(), 0x5088D0, 0xAEFAFF, props))
+                .cnlang("魔力蜜蜂刷怪蛋").lang("Mana Bee Spawn Egg")
+                .model((ctx, prov) -> prov.withExistingParent(ctx.getName(), prov.mcLoc("item/template_spawn_egg")))
+                .register();
         PIXIE_SPAWN_EGG = REGISTRATE.item("pixie_spawn_egg",
                 props -> new ForgeSpawnEggItem(() -> CMEntities.PIXIE.get(), 0xF682B8, 0xFFE4F3, props))
                 .cnlang("小精灵刷怪蛋")
@@ -585,6 +615,12 @@ public class CMItems {
     public static ItemEntry<ComponentItem> MANA_CIRCUIT_BOARD;
     public static ItemEntry<ComponentItem> ZENITH_STAR;
     public static ItemEntry<ForgeSpawnEggItem> PIXIE_SPAWN_EGG;
+    public static ItemEntry<ForgeSpawnEggItem> MANA_BEE_SPAWN_EGG;
+    public static ItemEntry<Item> COLLAPSE_BERRIES;
+    public static ItemEntry<Item> SHROUD_CACTUS_FRUIT;
+    public static ItemEntry<Item> FADED_ALOE;
+    public static ItemEntry<HoneyBottleItem> ABYSSAL_MANA_HONEY;
+    public static ItemEntry<HoneyBottleItem> MANA_HONEY_BOTTLE;
     public static ItemEntry<MobBucketItem> RAINBOW_FISH_BUCKET;
     public static ItemEntry<IRuneItem> ASGARD_RUNE;
     public static ItemEntry<IRuneItem> VANAHEIM_RUNE;

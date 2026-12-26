@@ -26,7 +26,7 @@ public class CMBlockEntities {
 
     public static final BlockEntityEntry<PixieHomeBlockEntity> PIXIE_HOME = REGISTRATE
             .blockEntity("pixie_home", PixieHomeBlockEntity::new)
-            .validBlock(CMBlocks.PIXIE_HOME)
+            .validBlocks(CMBlocks.PIXIE_HOME, CMBlocks.SAND_PIXIE_HOME)
             .register();
 
     public static final BlockEntityEntry<ElementRelayBlockEntity> ELEMENT_RELAY = REGISTRATE

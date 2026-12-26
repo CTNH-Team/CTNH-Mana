@@ -30,8 +30,19 @@ public final class Alfheim {
     static {
         DENSITIES.register("lake_basin", () -> LakeBasin.CODEC.codec());
         DENSITIES.register("rift_border", () -> RiftBorder.CODEC.codec());
+        DENSITIES.register("burial_wilds", () -> BurialWilds.CODEC.codec());
+        DENSITIES.register("desert_basin", () -> DesertBasin.CODEC.codec());
+        DENSITIES.register("forgotten_land", () -> ForgottenLand.CODEC.codec());
+        FEATURES.register("forgotten_traces", ForgottenTracesFeature::new);
+        FEATURES.register("desert_details", DesertFeature::new);
         FEATURES.register("great_rift", () -> new GreatRiftFeature(false));
         FEATURES.register("rift_scars", () -> new GreatRiftFeature(true));
+        FEATURES.register("world_tree", WorldTreeFeature::new);
+        FEATURES.register("burning_burial_pit", BurningBurialPitFeature::new);
+        FEATURES.register("damaged_device", DamagedDeviceFeature::new);
+        FEATURES.register("damaged_watchtower", DamagedWatchtowerFeature::new);
+        FEATURES.register("battlefield_ruins", BattlefieldRuinsFeature::new);
+        FEATURES.register("burial_debris", BurialDebrisFeature::new);
         CARVERS.register("alfheim_caves", AlfheimCaveCarver::new);
         FEATURES.register("lake_details", LakeFeature::new);
         FEATURES.register("rainbow_meadow", RainbowMeadowFeature::new);
@@ -40,6 +51,37 @@ public final class Alfheim {
     }
 
     public static final ResourceKey<Level> LEVEL = ResourceKey.create(Registries.DIMENSION, CTNHMana.id("alfheim"));
+    public static final ResourceKey<Biome> FORGOTTEN_LAND =
+            ResourceKey.create(Registries.BIOME, CTNHMana.id("forgotten_land"));
+
+    @Key("biome.ctnhmana.forgotten_land")
+    @CN("遗忘之地")
+    @EN("Forgotten Land")
+    public static Lang forgottenLandName;
+
+    public static final ResourceKey<Biome> IRIDESCENT_DESERT =
+            ResourceKey.create(Registries.BIOME, CTNHMana.id("iridescent_desert"));
+    public static final ResourceKey<Biome> DESERT_OASIS =
+            ResourceKey.create(Registries.BIOME, CTNHMana.id("desert_oasis"));
+
+    @Key("biome.ctnhmana.iridescent_desert")
+    @CN("虹境荒漠")
+    @EN("Iridescent Desert")
+    public static Lang desertName;
+
+    @Key("biome.ctnhmana.desert_oasis")
+    @CN("沙漠绿洲")
+    @EN("Desert Oasis")
+    public static Lang desertOasisName;
+
+    public static final ResourceKey<Biome> BURIAL_WILDS =
+            ResourceKey.create(Registries.BIOME, CTNHMana.id("burial_wilds"));
+
+    @Key("biome.ctnhmana.burial_wilds")
+    @CN("众神死亡的荒野")
+    @EN("Wastes of the Fallen Gods")
+    public static Lang burialWildsName;
+
     public static final ResourceKey<Biome> GREAT_RIFT =
             ResourceKey.create(Registries.BIOME, CTNHMana.id("great_rift"));
 

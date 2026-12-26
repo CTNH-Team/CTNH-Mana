@@ -1,0 +1,12 @@
+{
+  "vertex": "ctnhmana:field_blackstone",
+  "fragment": "ctnhmana:field_blackstone",
+  "attributes": ["Position", "Color"],
+  "samplers": [{ "name": "Sampler0" }],
+  "uniforms": [
+    {
+      "name": "ProjMat", "type": "matrix4x4", "count": 16,
+      "values": [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]
+    }
+  ]
+}

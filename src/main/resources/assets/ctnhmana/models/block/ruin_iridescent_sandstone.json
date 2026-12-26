@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "ctnhmana:block/ruin_iridescent_sandstone",
+    "top": "ctnhmana:block/ruin_iridescent_sandstone_top",
+    "bottom": "ctnhmana:block/ruin_iridescent_sandstone_bottom"
+  }
+}

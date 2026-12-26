@@ -1,0 +1,4 @@
+{
+  "type": "minecraft:cache_2d",
+  "argument": { "type": "ctnhmana:forgotten_land", "noise": "ctnhmana:alfheim_crags" }
+}

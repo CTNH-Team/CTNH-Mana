@@ -1,0 +1,34 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": { "type": "minecraft:uniform", "min": 3, "max": 5 },
+      "entries": [
+        { "type": "minecraft:item", "name": "ctnhmana:faded_mystical_flower",
+          "functions": [
+            { "function": "minecraft:set_count", "count": { "type": "minecraft:uniform", "min": 2, "max": 6 } }
+          ] },
+        { "type": "minecraft:item", "name": "minecraft:flower_pot",
+          "functions": [
+            { "function": "minecraft:set_count", "count": { "type": "minecraft:uniform", "min": 1, "max": 4 } }
+          ] },
+        { "type": "minecraft:item", "name": "minecraft:bone_meal",
+          "functions": [
+            { "function": "minecraft:set_count", "count": { "type": "minecraft:uniform", "min": 3, "max": 9 } }
+          ] },
+        { "type": "minecraft:item", "name": "minecraft:wheat_seeds",
+          "functions": [
+            { "function": "minecraft:set_count", "count": { "type": "minecraft:uniform", "min": 4, "max": 10 } }
+          ] },
+        { "type": "minecraft:item", "name": "ctnhmana:elven_berries",
+          "functions": [
+            { "function": "minecraft:set_count", "count": { "type": "minecraft:uniform", "min": 2, "max": 7 } }
+          ] },
+        { "type": "minecraft:item", "name": "ctnhmana:faded_dream_leaves",
+          "functions": [
+            { "function": "minecraft:set_count", "count": { "type": "minecraft:uniform", "min": 2, "max": 5 } }
+          ] }
+      ]
+    }
+  ]
+}

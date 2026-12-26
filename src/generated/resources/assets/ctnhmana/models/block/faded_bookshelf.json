@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "ctnhmana:block/faded_dreamwood_planks",
+    "side": "ctnhmana:block/faded_bookshelf"
+  }
+}

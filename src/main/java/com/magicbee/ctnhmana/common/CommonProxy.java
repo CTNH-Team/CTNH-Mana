@@ -15,6 +15,8 @@ import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.SpawnPlacements;
 import net.minecraft.world.entity.animal.WaterAnimal;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.FlowerPotBlock;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraftforge.event.entity.SpawnPlacementRegisterEvent;
 import net.minecraftforge.common.data.ExistingFileHelper;
@@ -30,6 +32,7 @@ import com.magicbee.ctnhmana.CTNHMana;
 import com.magicbee.ctnhmana.client.ponder.CTNHManaPonderPlugin;
 import com.magicbee.ctnhmana.common.machine.miner.DisplacementMiner;
 import com.magicbee.ctnhmana.common.world.Alfheim;
+import com.magicbee.ctnhmana.common.blocks.ManaHiveBlock;
 import com.magicbee.ctnhmana.data.CMDatagen;
 import com.magicbee.ctnhmana.networking.packets.CMNetworking;
 import com.magicbee.ctnhmana.registry.*;
@@ -55,6 +58,7 @@ public class CommonProxy {
         Alfheim.FEATURES.register(modEventBus);
         Alfheim.CARVERS.register(modEventBus);
         Alfheim.DENSITIES.register(modEventBus);
+        ManaHiveBlock.POIS.register(modEventBus);
         modEventBus.addGenericListener(GTRecipeType.class, CommonProxy::registerRecipeTypes);
         modEventBus.addGenericListener(RecipeConditionType.class, CommonProxy::registerRecipeConditions);
 
@@ -114,6 +118,8 @@ public class CommonProxy {
     @SubscribeEvent
     public void onCommonSetup(FMLCommonSetupEvent event) {
         event.enqueueWork(DisplacementMiner::registerChunkValidation);
+        event.enqueueWork(() -> ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(
+                CMBlocks.FADED_MYSTICAL_FLOWER.getId(), CMBlocks.POTTED_FADED_MYSTICAL_FLOWER));
         CMNetworking.init();
     }
 

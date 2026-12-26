@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "ctnhmana:block/faded_livingrock_bricks",
+    "side": "ctnhmana:block/faded_livingrock_bricks",
+    "top": "ctnhmana:block/faded_livingrock_bricks"
+  }
+}

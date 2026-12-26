@@ -1,6 +1,10 @@
 {
   "values": [
     "ctnhmana:glimmering_moss",
+    "ctnhmana:faded_dream_leaves",
+    "ctnhmana:world_tree_leaves",
+    "ctnhmana:scorched_world_tree_leaves",
+    "ctnhmana:corroded_world_tree_leaves",
     "ctnhmana:dream_leaves"
   ]
 }

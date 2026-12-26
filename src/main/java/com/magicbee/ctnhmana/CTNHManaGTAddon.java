@@ -68,6 +68,7 @@ public class CTNHManaGTAddon implements IGTAddon {
 
     @Override
     public void addRecipes(Consumer<FinishedRecipe> provider) {
+        FadedDreamwoodRecipes.init(provider);
         ManaReactorRecipes.init(provider);
         HellForgeRecipes.init(provider);
         WishingWillRecipes.init(provider);

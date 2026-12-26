@@ -1,0 +1,20 @@
+{
+  "has_precipitation": false,
+  "temperature": 1.7,
+  "downfall": 0,
+  "effects": {
+    "fog_color": 11921402,
+    "sky_color": 6731001,
+    "water_color": 3658412,
+    "water_fog_color": 1270403,
+    "grass_color": 6936909,
+    "foliage_color": 7920786
+  },
+  "carvers": { "air": ["ctnhmana:alfheim_caves"] },
+  "features": [
+    [], [], [], [], [], [], [], [], [],
+    ["ctnhmana:desert_details"]
+  ],
+  "spawners": {},
+  "spawn_costs": {}
+}

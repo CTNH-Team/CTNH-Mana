@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:cache_2d",
+  "argument": {
+    "type": "ctnhmana:desert_basin",
+    "noise": "ctnhmana:alfheim_crags"
+  }
+}

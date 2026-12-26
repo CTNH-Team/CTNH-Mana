@@ -9,6 +9,7 @@ import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.magicbee.ctnhmana.common.entity.Collapser;
 import com.magicbee.ctnhmana.common.entity.Cresson;
 import com.magicbee.ctnhmana.common.entity.Kingdom;
+import com.magicbee.ctnhmana.common.entity.ManaBee;
 import com.magicbee.ctnhmana.event.CressonCurse;
 import com.magicbee.ctnhmana.event.NullDisguise;
 import com.magicbee.ctnhmana.event.RealityDissociationEventHandler;
@@ -48,6 +49,9 @@ public abstract class ShroudDamageMixin {
         if (damage > 0 && ShroudEntityEvents.isShroudAttack(source)) {
             int bonus = source.getEntity() instanceof Cresson boss && boss.enraged() ? 1 : 0;
             RealityDissociationEventHandler.applyDissociation(target, bonus);
+            if (source.getEntity() instanceof ManaBee bee && bee.ruined()) {
+                CressonCurse.apply(target, 50F, 200);
+            }
         }
         return damage;
     }

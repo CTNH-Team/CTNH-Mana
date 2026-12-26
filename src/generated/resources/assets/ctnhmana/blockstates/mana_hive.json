@@ -1,0 +1,184 @@
+{
+  "variants": {
+    "facing=east,honey_level=0,ruined=false": {
+      "model": "ctnhmana:block/mana_hive",
+      "y": 90
+    },
+    "facing=east,honey_level=0,ruined=true": {
+      "model": "ctnhmana:block/ruin_mana_hive",
+      "y": 90
+    },
+    "facing=east,honey_level=1,ruined=false": {
+      "model": "ctnhmana:block/mana_hive",
+      "y": 90
+    },
+    "facing=east,honey_level=1,ruined=true": {
+      "model": "ctnhmana:block/ruin_mana_hive",
+      "y": 90
+    },
+    "facing=east,honey_level=2,ruined=false": {
+      "model": "ctnhmana:block/mana_hive",
+      "y": 90
+    },
+    "facing=east,honey_level=2,ruined=true": {
+      "model": "ctnhmana:block/ruin_mana_hive",
+      "y": 90
+    },
+    "facing=east,honey_level=3,ruined=false": {
+      "model": "ctnhmana:block/mana_hive",
+      "y": 90
+    },
+    "facing=east,honey_level=3,ruined=true": {
+      "model": "ctnhmana:block/ruin_mana_hive",
+      "y": 90
+    },
+    "facing=east,honey_level=4,ruined=false": {
+      "model": "ctnhmana:block/mana_hive",
+      "y": 90
+    },
+    "facing=east,honey_level=4,ruined=true": {
+      "model": "ctnhmana:block/ruin_mana_hive",
+      "y": 90
+    },
+    "facing=east,honey_level=5,ruined=false": {
+      "model": "ctnhmana:block/mana_hive_honey",
+      "y": 90
+    },
+    "facing=east,honey_level=5,ruined=true": {
+      "model": "ctnhmana:block/ruin_mana_hive_honey",
+      "y": 90
+    },
+    "facing=north,honey_level=0,ruined=false": {
+      "model": "ctnhmana:block/mana_hive"
+    },
+    "facing=north,honey_level=0,ruined=true": {
+      "model": "ctnhmana:block/ruin_mana_hive"
+    },
+    "facing=north,honey_level=1,ruined=false": {
+      "model": "ctnhmana:block/mana_hive"
+    },
+    "facing=north,honey_level=1,ruined=true": {
+      "model": "ctnhmana:block/ruin_mana_hive"
+    },
+    "facing=north,honey_level=2,ruined=false": {
+      "model": "ctnhmana:block/mana_hive"
+    },
+    "facing=north,honey_level=2,ruined=true": {
+      "model": "ctnhmana:block/ruin_mana_hive"
+    },
+    "facing=north,honey_level=3,ruined=false": {
+      "model": "ctnhmana:block/mana_hive"
+    },
+    "facing=north,honey_level=3,ruined=true": {
+      "model": "ctnhmana:block/ruin_mana_hive"
+    },
+    "facing=north,honey_level=4,ruined=false": {
+      "model": "ctnhmana:block/mana_hive"
+    },
+    "facing=north,honey_level=4,ruined=true": {
+      "model": "ctnhmana:block/ruin_mana_hive"
+    },
+    "facing=north,honey_level=5,ruined=false": {
+      "model": "ctnhmana:block/mana_hive_honey"
+    },
+    "facing=north,honey_level=5,ruined=true": {
+      "model": "ctnhmana:block/ruin_mana_hive_honey"
+    },
+    "facing=south,honey_level=0,ruined=false": {
+      "model": "ctnhmana:block/mana_hive",
+      "y": 180
+    },
+    "facing=south,honey_level=0,ruined=true": {
+      "model": "ctnhmana:block/ruin_mana_hive",
+      "y": 180
+    },
+    "facing=south,honey_level=1,ruined=false": {
+      "model": "ctnhmana:block/mana_hive",
+      "y": 180
+    },
+    "facing=south,honey_level=1,ruined=true": {
+      "model": "ctnhmana:block/ruin_mana_hive",
+      "y": 180
+    },
+    "facing=south,honey_level=2,ruined=false": {
+      "model": "ctnhmana:block/mana_hive",
+      "y": 180
+    },
+    "facing=south,honey_level=2,ruined=true": {
+      "model": "ctnhmana:block/ruin_mana_hive",
+      "y": 180
+    },
+    "facing=south,honey_level=3,ruined=false": {
+      "model": "ctnhmana:block/mana_hive",
+      "y": 180
+    },
+    "facing=south,honey_level=3,ruined=true": {
+      "model": "ctnhmana:block/ruin_mana_hive",
+      "y": 180
+    },
+    "facing=south,honey_level=4,ruined=false": {
+      "model": "ctnhmana:block/mana_hive",
+      "y": 180
+    },
+    "facing=south,honey_level=4,ruined=true": {
+      "model": "ctnhmana:block/ruin_mana_hive",
+      "y": 180
+    },
+    "facing=south,honey_level=5,ruined=false": {
+      "model": "ctnhmana:block/mana_hive_honey",
+      "y": 180
+    },
+    "facing=south,honey_level=5,ruined=true": {
+      "model": "ctnhmana:block/ruin_mana_hive_honey",
+      "y": 180
+    },
+    "facing=west,honey_level=0,ruined=false": {
+      "model": "ctnhmana:block/mana_hive",
+      "y": 270
+    },
+    "facing=west,honey_level=0,ruined=true": {
+      "model": "ctnhmana:block/ruin_mana_hive",
+      "y": 270
+    },
+    "facing=west,honey_level=1,ruined=false": {
+      "model": "ctnhmana:block/mana_hive",
+      "y": 270
+    },
+    "facing=west,honey_level=1,ruined=true": {
+      "model": "ctnhmana:block/ruin_mana_hive",
+      "y": 270
+    },
+    "facing=west,honey_level=2,ruined=false": {
+      "model": "ctnhmana:block/mana_hive",
+      "y": 270
+    },
+    "facing=west,honey_level=2,ruined=true": {
+      "model": "ctnhmana:block/ruin_mana_hive",
+      "y": 270
+    },
+    "facing=west,honey_level=3,ruined=false": {
+      "model": "ctnhmana:block/mana_hive",
+      "y": 270
+    },
+    "facing=west,honey_level=3,ruined=true": {
+      "model": "ctnhmana:block/ruin_mana_hive",
+      "y": 270
+    },
+    "facing=west,honey_level=4,ruined=false": {
+      "model": "ctnhmana:block/mana_hive",
+      "y": 270
+    },
+    "facing=west,honey_level=4,ruined=true": {
+      "model": "ctnhmana:block/ruin_mana_hive",
+      "y": 270
+    },
+    "facing=west,honey_level=5,ruined=false": {
+      "model": "ctnhmana:block/mana_hive_honey",
+      "y": 270
+    },
+    "facing=west,honey_level=5,ruined=true": {
+      "model": "ctnhmana:block/ruin_mana_hive_honey",
+      "y": 270
+    }
+  }
+}

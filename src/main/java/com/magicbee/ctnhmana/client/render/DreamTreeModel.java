@@ -57,7 +57,15 @@ public final class DreamTreeModel extends BakedModelWrapper<BakedModel> {
     private static final ResourceLocation MUSHROOM = CTNHMana.id("block/ruin_mushroom");
     private static final ResourceLocation POTTED_MUSHROOM = CTNHMana.id("block/ruin_potted_mushroom");
     private static final ResourceLocation LIVINGROCK = CTNHMana.id("block/eroded_livingrock");
+    private static final ResourceLocation SOIL = CTNHMana.id("block/ruin_enchanted_soil");
     private static final ResourceLocation MOUNTAIN = CTNHMana.id("block/ruin_mountain_stone");
+    private static final ResourceLocation SAND = CTNHMana.id("block/ruin_iridescent_sand");
+    private static final ResourceLocation SANDSTONE = CTNHMana.id("block/ruin_iridescent_sandstone");
+    private static final ResourceLocation CACTUS = CTNHMana.id("block/ruin_camouflage_cactus");
+    private static final ResourceLocation FADED_WOOD = CTNHMana.id("block/ruin_faded_dreamwood");
+    private static final ResourceLocation FADED_STONE = CTNHMana.id("block/ruin_faded_stone");
+    private static final ResourceLocation FADED_GLASS = CTNHMana.id("block/ruin_faded_glass");
+    private static final ResourceLocation FADED_FLOWER = CTNHMana.id("block/ruin_faded_mystical_flower");
     private static final ResourceLocation SPARKLING_GRASS = CTNHMana.id("block/sparkling_grass_ruin");
     private static final ResourceLocation REED = CTNHMana.id("block/elven_reed_ruin");
     private static final ResourceLocation ALOE = CTNHMana.id("block/ruin_elven_aloe");
@@ -72,11 +80,14 @@ public final class DreamTreeModel extends BakedModelWrapper<BakedModel> {
     private final boolean log;
     private final Map<BakedQuad, List<BakedQuad>> purpleFaces;
 
-    private DreamTreeModel(BakedModel original, BakedModel alternate, boolean log) {
+    private final boolean retexture;
+
+    private DreamTreeModel(BakedModel original, BakedModel alternate, boolean log, boolean retexture) {
         super(original);
         this.alternate = alternate;
         this.log = log;
-        this.purpleFaces = log ? new ConcurrentHashMap<>() : Map.of();
+        this.retexture = retexture;
+        this.purpleFaces = log || retexture ? new ConcurrentHashMap<>() : Map.of();
     }
 
     private static ResourceLocation eye(Direction.Axis axis) {
@@ -89,6 +100,14 @@ public final class DreamTreeModel extends BakedModelWrapper<BakedModel> {
         event.register(SNOWY_GRASS);
         event.register(SHORT_GRASS);
         event.register(MOUNTAIN);
+        event.register(SAND);
+        event.register(SANDSTONE);
+        event.register(CACTUS);
+        event.register(FADED_WOOD);
+        event.register(FADED_STONE);
+        event.register(FADED_GLASS);
+        event.register(FADED_FLOWER);
+        event.register(SOIL);
         event.register(LIVINGROCK);
         event.register(ALOE);
         event.register(PETALS);
@@ -121,7 +140,37 @@ public final class DreamTreeModel extends BakedModelWrapper<BakedModel> {
             wrapSeasonal(event, BotaniaBlocks.getPottedMushroom(color), POTTED_MUSHROOM);
         }
         wrapSeasonal(event, BotaniaBlocks.biomeStoneMountain, MOUNTAIN);
+        wrapSeasonal(event, CMBlocks.IRIDESCENT_SAND.get(), SAND);
+        wrapSeasonal(event, CMBlocks.IRIDESCENT_SANDSTONE.get(), SANDSTONE);
+        // 每个生长阶段共用顶面眼睛，叠生时由仙人掌模型剔除被遮挡的顶面。
+        wrapSeasonal(event, CMBlocks.CAMOUFLAGE_CACTUS.get(), CACTUS);
+        wrapSeasonal(event, CMBlocks.FADED_DREAMWOOD.get(), FADED_WOOD);
+        wrapSeasonal(event, CMBlocks.FADED_STONE.get(), FADED_STONE);
+        wrapSeasonal(event, CMBlocks.FADED_GLASS.get(), FADED_GLASS);
+        wrapSeasonal(event, CMBlocks.FADED_MYSTICAL_FLOWER.get(), FADED_FLOWER);
+        // 玻璃板、墙和栅栏按连接状态拼装，保留原始模型及其所有部件，仅替换图集中的方块面。
+        for (var block : List.of(CMBlocks.FADED_LIVINGROCK_BRICKS.get(), CMBlocks.CRACKED_FADED_LIVINGROCK_BRICKS.get(),
+                CMBlocks.CHISELED_FADED_LIVINGROCK_BRICKS.get(), CMBlocks.FADED_LIVINGROCK_PILLAR.get(),
+                CMBlocks.FADED_PAVING_STONE.get(), CMBlocks.FADED_STAR_CHART_BRICK.get(), CMBlocks.FADED_TILES.get(),
+                CMBlocks.FORGOTTEN_PATH.get(), CMBlocks.FORGOTTEN_LANTERN.get(), CMBlocks.FADED_DREAMWOOD_PLANKS.get(),
+                CMBlocks.STRIPPED_FADED_DREAMWOOD.get(), CMBlocks.FADED_DREAMWOOD_WOOD.get(),
+                CMBlocks.STRIPPED_FADED_DREAMWOOD_WOOD.get(), CMBlocks.FADED_DREAMWOOD_FENCE_GATE.get(),
+                CMBlocks.FADED_DREAMWOOD_TRAPDOOR.get(), CMBlocks.FADED_DREAMWOOD_BUTTON.get(),
+                CMBlocks.FADED_DREAMWOOD_PRESSURE_PLATE.get(),
+                CMBlocks.FADED_LIVINGROCK_BRICK_STAIRS.get(), CMBlocks.FADED_LIVINGROCK_BRICK_SLAB.get(),
+                CMBlocks.FADED_LIVINGROCK_BRICK_WALL.get(), CMBlocks.FADED_DREAMWOOD_STAIRS.get(),
+                CMBlocks.FADED_DREAMWOOD_SLAB.get(), CMBlocks.FADED_DREAMWOOD_FENCE.get(),
+                CMBlocks.FADED_TILE_STAIRS.get(), CMBlocks.FADED_TILE_SLAB.get(), CMBlocks.FADED_GLASS_PANE.get(),
+                CMBlocks.FADED_DOOR.get(), CMBlocks.FADED_BOOKSHELF.get(),
+                CMBlocks.FADED_DREAM_LEAVES.get(), CMBlocks.POTTED_FADED_MYSTICAL_FLOWER.get())) {
+            for (var state : block.getStateDefinition().getPossibleStates()) {
+                event.getModels().computeIfPresent(BlockModelShaper.stateToModelLocation(state),
+                        (key, original) -> new DreamTreeModel(original, original, false, true));
+            }
+        }
+        wrapSeasonal(event, BotaniaBlocks.enchantedSoil, SOIL);
         wrapSeasonal(event, BotaniaBlocks.livingrock, LIVINGROCK);
+        wrapSeasonal(event, CMBlocks.WITHERED_ELVEN_GRASS_BLOCK.get(), GRASS);
         wrapSeasonal(event, CMBlocks.ELVEN_ALOE.get(), ALOE);
         wrapSeasonal(event, CMBlocks.RAINBOW_PETALS.get(), PETALS);
         wrapSeasonal(event, CMBlocks.GLIMMERING_MOSS.get(), MOSS);
@@ -154,7 +203,7 @@ public final class DreamTreeModel extends BakedModelWrapper<BakedModel> {
                 var alternate = event.getModels().get(id);
                 if (alternate != null) {
                     event.getModels().computeIfPresent(BlockModelShaper.stateToModelLocation(state),
-                            (key, original) -> new DreamTreeModel(original, alternate, log));
+                            (key, original) -> new DreamTreeModel(original, alternate, log, false));
                 }
             }
         }
@@ -169,7 +218,7 @@ public final class DreamTreeModel extends BakedModelWrapper<BakedModel> {
             var alternate = event.getModels().get(id.withSuffix(bare ? "_bare" : upper ? "_top" : ""));
             if (alternate == null) continue;
             event.getModels().computeIfPresent(BlockModelShaper.stateToModelLocation(state),
-                    (key, original) -> new DreamTreeModel(original, alternate, false));
+                    (key, original) -> new DreamTreeModel(original, alternate, false, FADED_WOOD.equals(id)));
         }
     }
 
@@ -205,7 +254,9 @@ public final class DreamTreeModel extends BakedModelWrapper<BakedModel> {
     @Override
     public List<BakedQuad> getQuads(@Nullable BlockState state, @Nullable Direction side, RandomSource random,
                                     ModelData data, @Nullable RenderType layer) {
-        if (!log && inSeason()) return alternate.getQuads(state, side, random, data, layer);
+        if (!log && !retexture && inSeason()) {
+            return alternate.getQuads(state, side, random, data, layer);
+        }
         // 先按原模型抽取树纹和朝向，再单独叠加光棱眼。
         if (log && data.has(HAS_EYE)) {
             if (layer == RenderType.cutoutMipped()) return alternate.getQuads(state, side, random, data, layer);
@@ -221,8 +272,8 @@ public final class DreamTreeModel extends BakedModelWrapper<BakedModel> {
     private List<BakedQuad> baseFaces(@Nullable BlockState state, @Nullable Direction side, RandomSource random,
                                       ModelData data, @Nullable RenderType layer) {
         var faces = originalModel.getQuads(state, side, random, data, layer);
-        if (!log || state == null || !state.is(BotaniaBlocks.dreamwoodLogGlimmering) || !inSeason() ||
-                faces.isEmpty()) return faces;
+        if (faces.isEmpty() || !inSeason() ||
+                !(retexture || (log && state != null && state.is(BotaniaBlocks.dreamwoodLogGlimmering)))) return faces;
         if (faces.size() == 1) return purpleFaces.computeIfAbsent(faces.get(0), DreamTreeModel::purpleFace);
         var result = new ArrayList<BakedQuad>(faces.size());
         for (var face : faces) result.addAll(purpleFaces.computeIfAbsent(face, DreamTreeModel::purpleFace));
@@ -233,9 +284,14 @@ public final class DreamTreeModel extends BakedModelWrapper<BakedModel> {
     private static List<BakedQuad> purpleFace(BakedQuad face) {
         var from = face.getSprite();
         var name = from.contents().name();
-        if (!name.getNamespace().equals("botania") || !name.getPath().startsWith("block/")) return List.of(face);
-        var to = Minecraft.getInstance().getTextureAtlas(TextureAtlas.LOCATION_BLOCKS)
-                .apply(CTNHMana.id("ruin/wood/" + name.getPath().substring(6)));
+        ResourceLocation texture;
+        if (name.getNamespace().equals(CTNHMana.MODID) &&
+                (name.getPath().startsWith("block/faded_") || name.getPath().startsWith("block/forgotten_"))) {
+            texture = CTNHMana.id("block/ruin_" + name.getPath().substring(6));
+        } else if (name.getNamespace().equals("botania") && name.getPath().startsWith("block/")) {
+            texture = CTNHMana.id("ruin/wood/" + name.getPath().substring(6));
+        } else return List.of(face);
+        var to = Minecraft.getInstance().getTextureAtlas(TextureAtlas.LOCATION_BLOCKS).apply(texture);
         if (to.contents().name().equals(net.minecraft.client.renderer.texture.MissingTextureAtlasSprite.getLocation())) {
             return List.of(face);
         }

@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "ctnhmana:block/faded_dreamwood_slab"
+    },
+    "type=double": {
+      "model": "ctnhmana:block/faded_dreamwood_planks"
+    },
+    "type=top": {
+      "model": "ctnhmana:block/faded_dreamwood_slab_top"
+    }
+  }
+}

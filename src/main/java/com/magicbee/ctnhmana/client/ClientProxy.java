@@ -65,6 +65,10 @@ public class ClientProxy extends CommonProxy {
 
     @SubscribeEvent
     public void registerShaders(RegisterShadersEvent event) throws IOException {
+        event.registerShader(new ShaderInstance(event.getResourceProvider(), CTNHMana.id("forgotten_land"),
+                DefaultVertexFormat.POSITION), ForgottenLandEffect::setShader);
+        event.registerShader(new ShaderInstance(event.getResourceProvider(), CTNHMana.id("field_blackstone"),
+                DefaultVertexFormat.POSITION_COLOR), FieldBlackstoneEffect::setShader);
         event.registerShader(new ShaderInstance(event.getResourceProvider(), CTNHMana.id("alfheim_sky"),
                 DefaultVertexFormat.POSITION), AlfheimSky::setShader);
         event.registerShader(new ShaderInstance(event.getResourceProvider(), CTNHMana.id("destruction_transition"),

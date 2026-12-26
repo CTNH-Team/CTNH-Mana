@@ -7,6 +7,39 @@
       "type": "minecraft:multi_noise",
       "biomes": [
         {
+          "biome": "ctnhmana:forgotten_land",
+          "parameters": {
+            "continentalness": [-2, 2], "temperature": 2, "humidity": [-2, 2],
+            "erosion": [-2, 2], "weirdness": [-2, 2], "depth": [-2, 2], "offset": 0
+          }
+        },
+        {
+          "biome": "ctnhmana:iridescent_desert",
+          "parameters": {
+            "continentalness": [-2, 2], "temperature": -1, "humidity": [-2, 2],
+            "erosion": [-2, 2], "weirdness": [-2, 2], "depth": [-2, 2], "offset": 0
+          }
+        },
+        {
+          "biome": "ctnhmana:desert_oasis",
+          "parameters": {
+            "continentalness": [-2, 2], "temperature": -2, "humidity": [-2, 2],
+            "erosion": [-2, 2], "weirdness": [-2, 2], "depth": [-2, 2], "offset": 0
+          }
+        },
+        {
+          "biome": "ctnhmana:burial_wilds",
+          "parameters": {
+            "continentalness": [-2, 2],
+            "temperature": 1,
+            "humidity": [-2, 2],
+            "erosion": [-2, 2],
+            "weirdness": [-2, 2],
+            "depth": [-2, 2],
+            "offset": 0
+          }
+        },
+        {
           "biome": "ctnhmana:glimmering_lake",
           "parameters": {
             "continentalness": [

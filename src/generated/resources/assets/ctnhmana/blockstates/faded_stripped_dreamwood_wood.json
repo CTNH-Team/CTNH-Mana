@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "ctnhmana:block/faded_stripped_dreamwood_wood_horizontal",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "ctnhmana:block/faded_stripped_dreamwood_wood"
+    },
+    "axis=z": {
+      "model": "ctnhmana:block/faded_stripped_dreamwood_wood_horizontal",
+      "x": 90
+    }
+  }
+}

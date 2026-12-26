@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "half=lower": {
+      "model": "ctnhmana:block/sparkling_grass_lower"
+    },
+    "half=upper": {
+      "model": "ctnhmana:block/sparkling_grass_upper"
+    }
+  }
+}

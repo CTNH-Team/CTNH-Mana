@@ -27,7 +27,8 @@ public final class LakeFeature extends Feature<NoneFeatureConfiguration> {
         var level = context.level();
         var random = context.random();
         var origin = context.origin();
-        int sea = level.getSeaLevel();
+        // 1.20.1 的 Level 默认水位为 63。按维度生成器取水位，最上层水源在 sea - 1。
+        int sea = context.chunkGenerator().getSeaLevel();
         boolean changed = placeShorePlants(level, origin, sea, random);
         boolean altar = false;
         // 同时在相邻平原调用此地物，保证跨群系的水岸也有装饰。仅检查水面附近的两层。

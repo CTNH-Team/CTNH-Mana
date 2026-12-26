@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "ctnhmana:block/iridescent_sand"
+      },
+      {
+        "model": "ctnhmana:block/iridescent_sand",
+        "y": 90
+      },
+      {
+        "model": "ctnhmana:block/iridescent_sand",
+        "y": 180
+      },
+      {
+        "model": "ctnhmana:block/iridescent_sand",
+        "y": 270
+      }
+    ]
+  }
+}

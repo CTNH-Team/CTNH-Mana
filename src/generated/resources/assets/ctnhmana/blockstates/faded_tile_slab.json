@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "ctnhmana:block/faded_tile_slab"
+    },
+    "type=double": {
+      "model": "ctnhmana:block/faded_tiles"
+    },
+    "type=top": {
+      "model": "ctnhmana:block/faded_tile_slab_top"
+    }
+  }
+}

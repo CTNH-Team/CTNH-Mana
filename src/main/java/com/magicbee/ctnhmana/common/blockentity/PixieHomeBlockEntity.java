@@ -4,6 +4,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -11,6 +12,7 @@ import net.minecraft.world.level.block.state.BlockState;
 
 import com.magicbee.ctnhmana.common.entity.Pixie;
 import com.magicbee.ctnhmana.common.event.DestructionSeason;
+import com.magicbee.ctnhmana.registry.CMBlocks;
 import com.magicbee.ctnhmana.registry.CMEntities;
 
 import java.util.UUID;
@@ -21,6 +23,30 @@ public final class PixieHomeBlockEntity extends BlockEntity {
     private UUID resident;
     private CompoundTag inside;
     private long leaveAfter;
+    private int crystals;
+
+    public boolean isDesertHome() {
+        return getBlockState().is(CMBlocks.SAND_PIXIE_HOME.get());
+    }
+
+    public boolean hasSpace() {
+        return isDesertHome() && crystals < 64;
+    }
+
+    public boolean storeCrystal() {
+        if (!hasSpace()) return false;
+        crystals++;
+        setChanged();
+        return true;
+    }
+
+    public ItemStack takeCrystals() {
+        if (crystals == 0) return ItemStack.EMPTY;
+        var stack = CMBlocks.IRIDESCENT_CLUSTER.asStack(crystals);
+        crystals = 0;
+        setChanged();
+        return stack;
+    }
 
     public PixieHomeBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
@@ -39,6 +65,7 @@ public final class PixieHomeBlockEntity extends BlockEntity {
     public void enter(Pixie pixie) {
         if (!owns(pixie) || inside != null || !pixie.isAlive() || pixie.isPassenger() ||
                 pixie.isVehicle() || pixie.isLeashed()) return;
+        if (isDesertHome()) pixie.deliverCrystal(this);
         // 保留 UUID、手持物、背包和悦灵记忆。屋内没有继续运行的实体。
         inside = pixie.saveWithoutId(new CompoundTag());
         leaveAfter = pixie.level().getGameTime() + 160;
@@ -85,6 +112,7 @@ public final class PixieHomeBlockEntity extends BlockEntity {
     protected void saveAdditional(CompoundTag tag) {
         super.saveAdditional(tag);
         tag.putBoolean("NewNest", newNest);
+        tag.putInt("Crystals", crystals);
         if (resident != null) tag.putUUID("Resident", resident);
         if (inside != null) tag.put("Inside", inside.copy());
         tag.putLong("LeaveAfter", leaveAfter);
@@ -94,6 +122,7 @@ public final class PixieHomeBlockEntity extends BlockEntity {
     public void load(CompoundTag tag) {
         super.load(tag);
         newNest = tag.getBoolean("NewNest");
+        crystals = Math.max(0, Math.min(64, tag.getInt("Crystals")));
         resident = tag.hasUUID("Resident") ? tag.getUUID("Resident") : null;
         inside = tag.contains("Inside") ? tag.getCompound("Inside") : null;
         leaveAfter = tag.getLong("LeaveAfter");

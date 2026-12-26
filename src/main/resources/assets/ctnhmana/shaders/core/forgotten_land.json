@@ -1,0 +1,10 @@
+{
+  "vertex": "ctnhmana:destruction_transition",
+  "fragment": "ctnhmana:forgotten_land",
+  "attributes": ["Position"],
+  "samplers": [{ "name": "Sampler0" }],
+  "uniforms": [
+    { "name": "Strength", "type": "float", "count": 1, "values": [0] },
+    { "name": "Ruin", "type": "float", "count": 1, "values": [0] }
+  ]
+}

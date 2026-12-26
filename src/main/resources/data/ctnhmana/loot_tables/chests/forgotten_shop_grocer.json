@@ -1,0 +1,34 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": { "type": "minecraft:uniform", "min": 3, "max": 5 },
+      "entries": [
+        { "type": "minecraft:item", "name": "minecraft:bread",
+          "functions": [
+            { "function": "minecraft:set_count", "count": { "type": "minecraft:uniform", "min": 4, "max": 10 } }
+          ] },
+        { "type": "minecraft:item", "name": "minecraft:baked_potato",
+          "functions": [
+            { "function": "minecraft:set_count", "count": { "type": "minecraft:uniform", "min": 4, "max": 10 } }
+          ] },
+        { "type": "minecraft:item", "name": "minecraft:cooked_chicken",
+          "functions": [
+            { "function": "minecraft:set_count", "count": { "type": "minecraft:uniform", "min": 2, "max": 6 } }
+          ] },
+        { "type": "minecraft:item", "name": "minecraft:cooked_beef",
+          "functions": [
+            { "function": "minecraft:set_count", "count": { "type": "minecraft:uniform", "min": 2, "max": 5 } }
+          ] },
+        { "type": "minecraft:item", "name": "minecraft:carrot",
+          "functions": [
+            { "function": "minecraft:set_count", "count": { "type": "minecraft:uniform", "min": 5, "max": 12 } }
+          ] },
+        { "type": "minecraft:item", "name": "minecraft:wheat",
+          "functions": [
+            { "function": "minecraft:set_count", "count": { "type": "minecraft:uniform", "min": 5, "max": 14 } }
+          ] }
+      ]
+    }
+  ]
+}

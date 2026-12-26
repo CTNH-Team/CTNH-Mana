@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "ctnhmana:block/ruin_faded_dreamwood",
+    "end": "ctnhmana:block/ruin_faded_dreamwood_top"
+  }
+}

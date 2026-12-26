@@ -15,6 +15,7 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
 import com.magicbee.ctnhmana.CTNHMana;
+import com.magicbee.ctnhmana.common.entity.ManaBee;
 import com.magicbee.ctnhmana.registry.CMDamageTypes;
 
 @Mod.EventBusSubscriber(modid = CTNHMana.MODID)
@@ -26,6 +27,7 @@ public final class ShroudEntityEvents {
     private ShroudEntityEvents() {}
 
     public static boolean isShroud(Entity entity) {
+        if (entity instanceof ManaBee bee && bee.ruined()) return true;
         return entity != null && (entity.getType().is(SHROUD_ENTITY) || NullDisguise.masked(entity));
     }
 

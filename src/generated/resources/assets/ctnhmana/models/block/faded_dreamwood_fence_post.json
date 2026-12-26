@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/fence_post",
+  "textures": {
+    "texture": "ctnhmana:block/faded_dreamwood_planks"
+  }
+}

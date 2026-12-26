@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/button",
+  "textures": {
+    "texture": "ctnhmana:block/faded_dreamwood_planks"
+  }
+}
