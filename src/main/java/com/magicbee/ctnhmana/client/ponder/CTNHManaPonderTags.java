@@ -6,8 +6,8 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Items;
 
 import com.magicbee.ctnhmana.CTNHMana;
-import com.magicbee.ctnhmana.registry.CMMultiblockMachines;
 import com.magicbee.ctnhmana.registry.CMBlocks;
+import com.magicbee.ctnhmana.registry.CMMultiblockMachines;
 import com.magicbee.ctnhmana.registry.multiblock.Botania;
 import tech.vixhentx.mcmod.ctnhlib.client.ponder.CTNHPonderTagHelper;
 import vazkii.botania.common.block.BotaniaBlocks;
@@ -39,6 +39,7 @@ public final class CTNHManaPonderTags {
                 .add(BuiltInRegistries.BLOCK.getKey(BotaniaBlocks.felPumpkin))
                 // .add(BuiltInRegistries.BLOCK.getKey(ModBlocks.centralRuneHolder))
                 .add(BloodMagicItems.DUSK_RITUAL_DIVINER.getId())
+                .add(BloodMagicItems.DOUBT_BUCKET.getId())
                 .add(BuiltInRegistries.BLOCK.getKey(BotaniaBlocks.terraPlate));
 
         CTNHMana.LOGGER.info("Mana Ponder tags initialized");

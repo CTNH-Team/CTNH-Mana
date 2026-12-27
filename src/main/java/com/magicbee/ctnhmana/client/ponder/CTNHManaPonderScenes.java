@@ -5,13 +5,14 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 
 import com.magicbee.ctnhmana.CTNHMana;
+import com.magicbee.ctnhmana.client.ponder.mana.DoubtFluid;
 import com.magicbee.ctnhmana.client.ponder.mana.ElementRitualScenes;
 import com.magicbee.ctnhmana.client.ponder.mana.IndustrialAltar;
 import com.magicbee.ctnhmana.client.ponder.mana.MagicRituals;
 import com.magicbee.ctnhmana.client.ponder.mana.MysticSpire;
 import com.magicbee.ctnhmana.client.ponder.mana.TerraPlate;
-import com.magicbee.ctnhmana.registry.CMMultiblockMachines;
 import com.magicbee.ctnhmana.registry.CMBlocks;
+import com.magicbee.ctnhmana.registry.CMMultiblockMachines;
 import com.magicbee.ctnhmana.registry.multiblock.Botania;
 import vazkii.botania.common.block.BotaniaBlocks;
 import wayoftime.bloodmagic.common.item.BloodMagicItems;
@@ -50,11 +51,15 @@ public final class CTNHManaPonderScenes {
         helper.forComponents(BuiltInRegistries.BLOCK.getKey(BotaniaBlocks.felPumpkin))
                 .addStoryBoard("blaze/common", MagicRituals::Blaze, CTNHManaPonderTags.Mana);
 
-    //     helper.forComponents(BuiltInRegistries.BLOCK.getKey(ModBlocks.centralRuneHolder))
-    //             .addStoryBoard("rune_rituals/common", MagicRituals::RuneRitual, CTNHManaPonderTags.Mana);
+        // helper.forComponents(BuiltInRegistries.BLOCK.getKey(ModBlocks.centralRuneHolder))
+        // .addStoryBoard("rune_rituals/common", MagicRituals::RuneRitual, CTNHManaPonderTags.Mana);
 
         helper.forComponents(BloodMagicItems.DUSK_RITUAL_DIVINER.getId())
                 .addStoryBoard("ritual_diviner/common", MagicRituals::RitualDiviner, CTNHManaPonderTags.Mana);
+
+        helper.forComponents(BloodMagicItems.DOUBT_BUCKET.getId())
+                .addStoryBoard("doubt_fluid", DoubtFluid::obtain, CTNHManaPonderTags.Mana)
+                .addStoryBoard("doubt_fluid_automation", DoubtFluid::automate, CTNHManaPonderTags.Mana);
 
         helper.forComponents(BuiltInRegistries.BLOCK.getKey(BotaniaBlocks.terraPlate))
                 .addStoryBoard("terra_plate/common", TerraPlate::common, CTNHManaPonderTags.Mana);
