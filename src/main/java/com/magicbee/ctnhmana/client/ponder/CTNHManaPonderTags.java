@@ -39,6 +39,7 @@ public final class CTNHManaPonderTags {
                 .add(BuiltInRegistries.BLOCK.getKey(BotaniaBlocks.felPumpkin))
                 // .add(BuiltInRegistries.BLOCK.getKey(ModBlocks.centralRuneHolder))
                 .add(BloodMagicItems.DUSK_RITUAL_DIVINER.getId())
+                .add(BloodMagicItems.DOUBT_BUCKET.getId())
                 .add(BuiltInRegistries.BLOCK.getKey(BotaniaBlocks.terraPlate));
 
         CTNHMana.LOGGER.info("Mana Ponder tags initialized");
