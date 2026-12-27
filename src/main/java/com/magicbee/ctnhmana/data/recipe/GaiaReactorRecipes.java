@@ -15,7 +15,11 @@ import static vazkii.botania.common.item.BotaniaItems.*;
 
 public class GaiaReactorRecipes {
 
+    // 临时停用，主控组装、专属加工和 AHCC 的原料选择共用此开关。
+    public static final boolean ENABLED = false;
+
     public static void init(Consumer<FinishedRecipe> provider) {
+        if (!ENABLED) return;
         GAIA_REACTOR_RECIPES.recipeBuilder("gaia_1")
                 .inputItems(terrasteel)
                 .outputFluids(Mana.getFluid(100))

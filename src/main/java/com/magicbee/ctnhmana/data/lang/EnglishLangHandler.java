@@ -173,6 +173,13 @@ public class EnglishLangHandler {
         provider.add("ctnhmana.entry.pararosia", "ParaRosia");
         provider.add("ctnhmana.pararosia.lexicon.1", "");
         provider.add("ctnhmana.pararosia.lexicon.2", "");
+        provider.add("ctnhmana.entry.concerto_rose", "Concerto Rose");
+        provider.add("ctnhmana.concerto_rose.lexicon.3",
+                "Place a Poppy in the altar. Offer 32 Spring Runes, 16 Muspelheim Runes, 16 Fire Runes, a Mana Diamond and a Note Block. $(p)Supply 100,000 Fire and 30,000 each of Wind, Earth and Sin. Start with a Wand of the Forest.");
+        provider.add("ctnhmana.concerto_rose.lexicon.1",
+                "Plant a $(item)Concerto Rose$(0) by an $(thing)Elemental Resonance Altar$(0). Every 5 seconds it starts all ready rituals in an 11×11×11 cube centered on the flower.");
+        provider.add("ctnhmana.concerto_rose.lexicon.2",
+                "Supply the core, offerings and elemental energy, and leave space for the result. The rose needs no Mana Pool.$(p)Rituals that sacrifice wandering traders also start automatically. $(c)Keep the structure intact during a ritual!$(0)");
         provider.add("ctnhmana.entry.demon_flytrap", "Demon Flytrap");
         provider.add("ctnhmana.demon_flytrap.lexicon.1", "");
         provider.add("ctnhmana.demon_flytrap.lexicon.2", "");

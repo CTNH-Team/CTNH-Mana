@@ -1,0 +1,25 @@
+{
+  "display": {
+    "icon": {
+      "item": "ctnhmana:bee_vision"
+    },
+    "title": {
+      "translate": "advancements.ctnhmana.bee.root.title",
+      "fallback": "蜜蜂的视野"
+    },
+    "description": {
+      "translate": "advancements.ctnhmana.bee.root.description",
+      "fallback": "从蜜蜂的眼中，看见这个世界。"
+    },
+    "frame": "task",
+    "hidden": true,
+    "show_toast": false,
+    "announce_to_chat": false,
+    "background": "minecraft:textures/block/honeycomb_block.png"
+  },
+  "criteria": {
+    "discover": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

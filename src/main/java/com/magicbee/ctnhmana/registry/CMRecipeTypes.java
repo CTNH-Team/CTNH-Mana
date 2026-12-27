@@ -34,6 +34,12 @@ public class CMRecipeTypes {
             .setMaxIOSize(0, 27, 1, 0).setEUIO(IO.IN)
             .setSound(GTSoundEntries.MINER);
 
+    // TODO 定向镌刻作为独立 RecipeType 注册，要求专属媒介并禁用虚元素抵扣。
+    public static final GTRecipeType RUNE_WEAVING = REGISTRATE
+            .recipeType(CTNHMana.id("rune_weaving"), GTRecipeTypes.ELECTRIC)
+            .cnlang("符文锻刻").setMaxIOSize(1, 25, 0, 0).setEUIO(IO.IN)
+            .setSound(GTSoundEntries.CHEMICAL);
+
     public static final GTRecipeType MANA_REACTOR_RECIPES = REGISTRATE
             .recipeType(CTNHMana.id("mana_reactor"), GTRecipeTypes.ELECTRIC)
             .cnlang("魔力反应").setMaxIOSize(9, 9, 6, 6)

@@ -147,7 +147,8 @@ public class ElvenPlateBlockEntity extends BotaniaBlockEntity implements ManaRec
             crafter.triggerRecipeCrafted(recipe, List.of(result));
             result.onCraftedBy(level, crafter, result.getCount());
         }
-        level.sendParticles(ParticleTypes.WITCH, output.getX(), output.getY(), output.getZ(), 32, 0.35, 0.1, 0.35, 0.08);
+        level.sendParticles(ParticleTypes.WITCH, output.getX(), output.getY(), output.getZ(), 32, 0.35, 0.1, 0.35,
+                0.08);
         level.playSound(null, pos, BotaniaSounds.terrasteelCraft, SoundSource.BLOCKS, 1, 1);
     }
 

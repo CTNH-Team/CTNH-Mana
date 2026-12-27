@@ -132,7 +132,8 @@ public class ClientProxy extends CommonProxy {
                 CMBlocks.DREAM_SAPLING, CMBlocks.ORNAMENTAL_HYDROANGEAS, CMBlocks.ELVEN_ALOE, CMBlocks.OASIS_LILY)) {
             ItemBlockRenderTypes.setRenderLayer(entry.get(), RenderType.cutout());
         }
-        for (var entry : java.util.List.of(CMBlocks.DREAM_LEAVES, CMBlocks.DEMON_FLYTRAP, CMBlocks.BLOOD_ANTIARIS,
+        for (var entry : java.util.List.of(CMBlocks.DREAM_LEAVES, CMBlocks.CONCERTO_ROSE, CMBlocks.DEMON_FLYTRAP,
+                CMBlocks.BLOOD_ANTIARIS,
                 CMBlocks.BLACKVEIN_MARIGOLD, CMBlocks.SEMPER_AUGUSTUS, CMBlocks.PARAROSIA, CMBlocks.ANATTA_LOTUS,
                 CMBlocks.GENETHISTLE, CMBlocks.Tulpenmanie, CMBlocks.WITHER_ACONITE_TRAP,
                 CMBlocks.ARCANE_SHIELDING_COATED_GLASS)) {
@@ -149,6 +150,8 @@ public class ClientProxy extends CommonProxy {
     public void onClientSetup(FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
             registerLegacyRenderLayers();
+            com.simibubi.create.content.equipment.goggles.GogglesItem.addIsWearingPredicate(
+                    com.magicbee.ctnhmana.common.item.equipment.PrescientEyeItem::worn);
             ItemProperties.register(
                     CMItems.SABER_WAND.get(), // 目标物品
                     new ResourceLocation(CTNHMana.MODID, "wand_status"),

@@ -1,0 +1,24 @@
+{
+  "name": "ctnhmana.entry.concerto_rose",
+  "category": "botania:functional_flowers",
+  "icon": "ctnhmana:concerto_rose",
+  "advancement": "botania:main/mana_pool_pickup_lexicon",
+  "pages": [
+    {
+      "type": "spotlight",
+      "item": "ctnhmana:concerto_rose",
+      "text": "ctnhmana.concerto_rose.lexicon.1"
+    },
+    {
+      "type": "text",
+      "text": "ctnhmana.concerto_rose.lexicon.2"
+    },
+    {
+      "type": "text",
+      "text": "ctnhmana.concerto_rose.lexicon.3"
+    }
+  ],
+  "extra_recipe_mappings": {
+    "ctnhmana:concerto_rose": 0
+  }
+}

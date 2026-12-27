@@ -93,7 +93,8 @@ public class CressonRenderer extends EntityRenderer<Cresson> {
         }
 
         @Override
-        public void render(Kingdom field, float yaw, float partial, PoseStack pose, MultiBufferSource buffers, int light) {
+        public void render(Kingdom field, float yaw, float partial, PoseStack pose, MultiBufferSource buffers,
+                           int light) {
             mist(pose, buffers, field.tickCount + partial, field.radius() + 0.5F);
         }
 

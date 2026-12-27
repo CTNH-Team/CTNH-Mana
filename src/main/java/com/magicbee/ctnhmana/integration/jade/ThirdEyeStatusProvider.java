@@ -22,7 +22,6 @@ import vazkii.botania.api.mana.ManaReceiver;
 import vazkii.botania.common.block.block_entity.TerrestrialAgglomerationPlateBlockEntity;
 import vazkii.botania.common.block.block_entity.mana.ManaPoolBlockEntity;
 import vazkii.botania.common.handler.EquipmentHandler;
-import vazkii.botania.common.item.BotaniaItems;
 import vazkii.botania.common.item.equipment.bauble.ThirdEyeItem;
 
 public class ThirdEyeStatusProvider implements IBlockComponentProvider, IServerDataProvider<BlockAccessor> {
@@ -31,7 +30,7 @@ public class ThirdEyeStatusProvider implements IBlockComponentProvider, IServerD
     public void appendTooltip(ITooltip tooltip, BlockAccessor blockAccessor, IPluginConfig iPluginConfig) {
         var player = blockAccessor.getPlayer();
 
-        ItemStack item = EquipmentHandler.findOrEmpty(BotaniaItems.thirdEye, player);
+        ItemStack item = EquipmentHandler.findOrEmpty(stack -> stack.getItem() instanceof ThirdEyeItem, player);
         if (item.getItem() instanceof ThirdEyeItem) {
             BlockEntity be = blockAccessor.getBlockEntity();
             var capData = blockAccessor.getServerData().getCompound(getUid().toString());

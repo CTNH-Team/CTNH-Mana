@@ -83,7 +83,8 @@ public final class NullInterference {
                 for (var device : chunk.getBlockEntities().values()) {
                     if (device.isRemoved()) continue;
                     if (kingdom ? !Kingdom.covers(center, radius, device.getBlockPos()) :
-                            device.getBlockPos().distSqr(center) > radius * radius) continue;
+                            device.getBlockPos().distSqr(center) > radius * radius)
+                        continue;
                     var machine = working(device);
                     int reward = device instanceof ControllerBlockEntity ? 100 :
                             machine instanceof IMultiController ? 80 :

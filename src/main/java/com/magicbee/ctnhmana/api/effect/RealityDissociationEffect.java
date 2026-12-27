@@ -54,7 +54,8 @@ public class RealityDissociationEffect extends MobEffect {
             return; // 只在服务端执行
         }
         MobEffectInstance instance = entity.getEffect(this);
-        if (instance == null || instance.getDuration() > RESET_AT_TICKS) {
+        // 蜜饯施加的环境效果按完整时长到期，战斗施加的非环境效果仍逐级回落。
+        if (instance == null || instance.isAmbient() || instance.getDuration() > RESET_AT_TICKS) {
             return;
         }
         // 降低 1 级并重置为 3 秒；1 级时直接移除

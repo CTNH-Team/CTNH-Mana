@@ -31,7 +31,8 @@ final class AlfheimCaveCarver extends CaveWorldCarver {
         // 陆地下仍允许高洞顶。深水区按本列湖床限高，给湖床泥土和金矿留出空间。
         if (pos.getY() < 6 || pos.getY() > 44 || !canReplaceBlock(config, chunk.getBlockState(pos))) return false;
         if (pos.getY() >= 30 && pos.getY() + 12 > chunk.getHeight(Heightmap.Types.OCEAN_FLOOR_WG,
-                pos.getX() & 15, pos.getZ() & 15)) return false;
+                pos.getX() & 15, pos.getZ() & 15))
+            return false;
         chunk.setBlockState(pos, Blocks.CAVE_AIR.defaultBlockState(), false);
         return true;
     }

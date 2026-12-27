@@ -13,8 +13,8 @@ final class RiftBorder implements DensityFunction.SimpleFunction {
     static final KeyDispatchDataCodec<RiftBorder> CODEC = KeyDispatchDataCodec.of(
             RecordCodecBuilder.<RiftBorder>mapCodec(instance -> instance.group(
                     NoiseHolder.CODEC.fieldOf("humidity").forGetter((RiftBorder r) -> r.humidity),
-                    NoiseHolder.CODEC.fieldOf("fracture").forGetter((RiftBorder r) -> r.fracture)
-            ).apply(instance, RiftBorder::new)));
+                    NoiseHolder.CODEC.fieldOf("fracture").forGetter((RiftBorder r) -> r.fracture))
+                    .apply(instance, RiftBorder::new)));
 
     private static final int CELL = 2048;
     private final NoiseHolder humidity;
@@ -47,7 +47,8 @@ final class RiftBorder implements DensityFunction.SimpleFunction {
                     int dx = 1 - axis;
                     int dz = axis;
                     if (x + dx * 128 > cx + 384 || z + dz * 128 > cz + 384 ||
-                            (moisture(x + dx * 128, z + dz * 128) > 0) == forest) continue;
+                            (moisture(x + dx * 128, z + dz * 128) > 0) == forest)
+                        continue;
                     int offset = 0;
                     for (int step = 64; step > 0; step /= 2) {
                         if ((moisture(x + dx * (offset + step), z + dz * (offset + step)) > 0) == forest) {

@@ -10,8 +10,8 @@ import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 import net.minecraft.world.level.levelgen.synth.SimplexNoise;
 
-import com.magicbee.ctnhmana.registry.CMBlocks;
 import com.magicbee.ctnhmana.common.blocks.ManaHiveBlock;
+import com.magicbee.ctnhmana.registry.CMBlocks;
 import vazkii.botania.common.block.BotaniaBlocks;
 
 /** 在坡面逐列选取空地。色带使用世界种子，花朵疏密和高矮使用地物的区块随机源。 */
@@ -44,7 +44,8 @@ final class RainbowMeadowFeature extends Feature<NoneFeatureConfiguration> {
                 int z = origin.getZ() + dz;
                 var pos = new BlockPos(x, level.getHeight(Heightmap.Types.WORLD_SURFACE, x, z), z);
                 if (!level.getBiome(pos).is(Alfheim.RAINBOW_MEADOW) || !level.isEmptyBlock(pos) ||
-                        !level.getBlockState(pos.below()).is(CMBlocks.ELVEN_GRASS_BLOCK.get())) continue;
+                        !level.getBlockState(pos.below()).is(CMBlocks.ELVEN_GRASS_BLOCK.get()))
+                    continue;
                 if (roll < 14) {
                     changed |= level.setBlock(pos, CMBlocks.RAINBOW_PETALS.get().defaultBlockState(), 2);
                     continue;
@@ -68,7 +69,8 @@ final class RainbowMeadowFeature extends Feature<NoneFeatureConfiguration> {
                         origin.offset(2 + random.nextInt(12), 0, 2 + random.nextInt(12)));
                 if (level.getBiome(nest).is(Alfheim.RAINBOW_MEADOW) &&
                         level.getBlockState(nest.below()).is(CMBlocks.ELVEN_GRASS_BLOCK.get()) &&
-                        level.isEmptyBlock(nest.south()) && ManaHiveBlock.generate(level, nest, random)) return true;
+                        level.isEmptyBlock(nest.south()) && ManaHiveBlock.generate(level, nest, random))
+                    return true;
             }
         }
         return changed;

@@ -24,6 +24,11 @@ record ForgottenLand(NoiseHolder noise) implements DensityFunction.SimpleFunctio
         return Math.floorDiv(coordinate, DesertBasin.CELL) * DesertBasin.CELL + DesertBasin.CELL / 2;
     }
 
+    static boolean insidePlateau(int dx, int dz, boolean capital, int margin) {
+        int radius = capital ? CAPITAL_RADIUS : BASE_RADIUS - EDGE_VARIATION;
+        return Math.hypot(dx, dz) <= radius - margin;
+    }
+
     static boolean nearCapital(int x, int z, int margin) {
         int limit = CAPITAL_EXTENT + margin;
         return Math.abs(x - CAPITAL) <= limit && Math.abs(z - CAPITAL) <= limit &&
@@ -54,10 +59,14 @@ record ForgottenLand(NoiseHolder noise) implements DensityFunction.SimpleFunctio
     }
 
     @Override
-    public double minValue() { return 0; }
+    public double minValue() {
+        return 0;
+    }
 
     @Override
-    public double maxValue() { return 1; }
+    public double maxValue() {
+        return 1;
+    }
 
     @Override
     public DensityFunction mapAll(Visitor visitor) {
@@ -65,5 +74,7 @@ record ForgottenLand(NoiseHolder noise) implements DensityFunction.SimpleFunctio
     }
 
     @Override
-    public KeyDispatchDataCodec<ForgottenLand> codec() { return CODEC; }
+    public KeyDispatchDataCodec<ForgottenLand> codec() {
+        return CODEC;
+    }
 }

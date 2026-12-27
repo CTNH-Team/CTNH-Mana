@@ -19,10 +19,11 @@ import org.spongepowered.asm.mixin.injection.At;
 public abstract class ManaHoneyDispenserMixin {
 
     // 只接管玻璃瓶面对满魔力蜂巢的情况，其余分支交还当前注册的发射器行为。
-    @WrapOperation(method = "dispenseFrom", at = @At(value = "INVOKE",
-            target = "Lnet/minecraft/core/dispenser/DispenseItemBehavior;dispense(Lnet/minecraft/core/BlockSource;Lnet/minecraft/world/item/ItemStack;)Lnet/minecraft/world/item/ItemStack;"))
+    @WrapOperation(method = "dispenseFrom",
+                   at = @At(value = "INVOKE",
+                            target = "Lnet/minecraft/core/dispenser/DispenseItemBehavior;dispense(Lnet/minecraft/core/BlockSource;Lnet/minecraft/world/item/ItemStack;)Lnet/minecraft/world/item/ItemStack;"))
     private ItemStack ctnhmana$collect(DispenseItemBehavior behavior, BlockSource source, ItemStack stack,
-                                      Operation<ItemStack> original) {
+                                       Operation<ItemStack> original) {
         if (stack.is(Items.GLASS_BOTTLE)) {
             var pos = source.getPos().relative(source.getBlockState().getValue(DispenserBlock.FACING));
             var level = source.getLevel();

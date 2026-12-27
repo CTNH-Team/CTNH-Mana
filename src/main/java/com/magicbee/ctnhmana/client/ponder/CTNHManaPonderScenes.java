@@ -9,9 +9,12 @@ import com.magicbee.ctnhmana.client.ponder.mana.ElementRitualScenes;
 import com.magicbee.ctnhmana.client.ponder.mana.IndustrialAltar;
 import com.magicbee.ctnhmana.client.ponder.mana.MagicRituals;
 import com.magicbee.ctnhmana.client.ponder.mana.MysticSpire;
+import com.magicbee.ctnhmana.client.ponder.mana.RunicLoomScene;
 import com.magicbee.ctnhmana.client.ponder.mana.TerraPlate;
-import com.magicbee.ctnhmana.registry.CMMultiblockMachines;
 import com.magicbee.ctnhmana.registry.CMBlocks;
+import com.magicbee.ctnhmana.registry.CMItems;
+import com.magicbee.ctnhmana.registry.CMMachines;
+import com.magicbee.ctnhmana.registry.CMMultiblockMachines;
 import com.magicbee.ctnhmana.registry.multiblock.Botania;
 import vazkii.botania.common.block.BotaniaBlocks;
 import wayoftime.bloodmagic.common.item.BloodMagicItems;
@@ -21,6 +24,10 @@ public final class CTNHManaPonderScenes {
     private CTNHManaPonderScenes() {}
 
     public static void register(PonderSceneRegistrationHelper<ResourceLocation> helper) {
+        helper.forComponents(CMMultiblockMachines.RUNIC_LOOM.getId(), CMMachines.ELEMENT_ENERGY_HATCH.getId(),
+                CMMachines.SPIRIT_CATALYST_HATCH.getId(), CMItems.EMPTY_RUNE.getId())
+                .addStoryBoard("runic_loom/common", RunicLoomScene::engrave, CTNHManaPonderTags.Mana);
+
         // 同一组教程从各自的操作开始，左右翻页即可查看上游和下游。
         var box = CMBlocks.FLOWER_BOX.getId();
         var relay = CMBlocks.ELEMENT_RELAY.getId();
@@ -50,8 +57,8 @@ public final class CTNHManaPonderScenes {
         helper.forComponents(BuiltInRegistries.BLOCK.getKey(BotaniaBlocks.felPumpkin))
                 .addStoryBoard("blaze/common", MagicRituals::Blaze, CTNHManaPonderTags.Mana);
 
-    //     helper.forComponents(BuiltInRegistries.BLOCK.getKey(ModBlocks.centralRuneHolder))
-    //             .addStoryBoard("rune_rituals/common", MagicRituals::RuneRitual, CTNHManaPonderTags.Mana);
+        // helper.forComponents(BuiltInRegistries.BLOCK.getKey(ModBlocks.centralRuneHolder))
+        // .addStoryBoard("rune_rituals/common", MagicRituals::RuneRitual, CTNHManaPonderTags.Mana);
 
         helper.forComponents(BloodMagicItems.DUSK_RITUAL_DIVINER.getId())
                 .addStoryBoard("ritual_diviner/common", MagicRituals::RitualDiviner, CTNHManaPonderTags.Mana);

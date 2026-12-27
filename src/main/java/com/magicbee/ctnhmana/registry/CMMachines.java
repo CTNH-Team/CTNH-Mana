@@ -10,6 +10,7 @@ import com.gregtechceu.gtceu.api.machine.MetaMachine;
 import com.gregtechceu.gtceu.api.machine.SimpleTieredMachine;
 import com.gregtechceu.gtceu.api.recipe.modifier.RecipeModifier;
 import com.gregtechceu.gtceu.common.data.GTRecipeTypes;
+import com.gregtechceu.gtceu.common.data.models.GTMachineModels;
 import com.gregtechceu.gtceu.utils.FormattingUtil;
 import com.gregtechceu.gtceu.utils.GTUtil;
 
@@ -38,6 +39,8 @@ import com.magicbee.ctnhmana.common.machine.FlowerCakeMachine;
 import com.magicbee.ctnhmana.common.machine.GemSublimatorMachine;
 import com.magicbee.ctnhmana.common.machine.SubspaceTunnelMachine;
 import com.magicbee.ctnhmana.common.machine.miner.DisplacementMiner;
+import com.magicbee.ctnhmana.common.multiblock.loom.ElementEnergyHatch;
+import com.magicbee.ctnhmana.common.multiblock.loom.SpiritCatalystHatch;
 import com.magicbee.ctnhmana.common.parts.CMPartsAbility;
 import com.magicbee.ctnhmana.common.parts.CentralControlBus;
 import com.magicbee.ctnhmana.common.parts.ExtendedCentralControlBus;
@@ -499,6 +502,28 @@ public class CMMachines {
             .tooltips(CTNHManaUtils.addMachineTooltips(centralControlBusLang))
             .overlayTieredHullModel(CTNHMana.id("block/machine/part/bloodmanahatch"))
             .register();
+    public static final MachineDefinition ELEMENT_ENERGY_HATCH = REGISTRATE
+            .machine("element_energy_hatch", ElementEnergyHatch::new)
+            .cnLangValue("元素能量中介仓")
+            .tier(LV)
+            .modelProperty(IS_FORMED, false)
+            .rotationState(RotationState.ALL)
+            .abilities(CMPartsAbility.ELEMENT_ENERGY)
+            .model(GTMachineModels.createOverlayCasingMachineModel(CTNHMana.id("block/casings/living_rock_casing"),
+                    CTNHMana.id("block/machine/part/element_energy_hatch")))
+            .register();
+
+    public static final MachineDefinition SPIRIT_CATALYST_HATCH = REGISTRATE
+            .machine("spirit_catalyst_hatch", SpiritCatalystHatch::new)
+            .cnLangValue("精魄催化仓")
+            .tier(LV)
+            .modelProperty(IS_FORMED, false)
+            .rotationState(RotationState.ALL)
+            .abilities(CMPartsAbility.SPIRIT_CATALYST)
+            .model(GTMachineModels.createOverlayCasingMachineModel(CTNHMana.id("block/casings/living_rock_casing"),
+                    CTNHMana.id("block/machine/part/spirit_catalyst_hatch")))
+            .register();
+
     public static final MachineDefinition EXTENDED_CENTRALCONTROL_BUS = REGISTRATE
             .machine("extended_centralcontrol_bus", holder -> new ExtendedCentralControlBus(holder, IV))
             .cnLangValue("拓展中央存储控制总线")

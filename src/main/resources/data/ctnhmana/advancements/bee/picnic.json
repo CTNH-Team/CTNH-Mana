@@ -1,0 +1,52 @@
+{
+  "parent": "ctnhmana:bee/root",
+  "display": {
+    "icon": {
+      "item": "ctnhmana:koishi_eye"
+    },
+    "title": {
+      "translate": "advancements.ctnhmana.bee.picnic.title",
+      "fallback": "贴贴~"
+    },
+    "description": {
+      "translate": "advancements.ctnhmana.bee.picnic.description",
+      "fallback": "到达觉恋野餐。"
+    },
+    "frame": "task",
+    "hidden": true,
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "picnic": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "location": {
+            "dimension": "minecraft:overworld",
+            "structure": "ctnhmana:picnic",
+            "position": {
+              "x": {
+                "min": 51311,
+                "max": 51591.999
+              },
+              "y": {
+                "min": 80,
+                "max": 281
+              },
+              "z": {
+                "min": 82335,
+                "max": 82628.999
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "rewards": {
+    "loot": [
+      "ctnhmana:advancements/wish_bee"
+    ]
+  }
+}

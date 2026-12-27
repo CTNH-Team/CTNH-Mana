@@ -1,0 +1,10 @@
+{
+  "parent": "gtceu:block/overlay/2_layer/front_emissive",
+  "textures": {
+    "bottom": "#all",
+    "top": "#all",
+    "side": "#all",
+    "overlay": "ctnhmana:block/overlay/element_energy_hatch/overlay_front",
+    "overlay_emissive": "ctnhmana:block/overlay/element_energy_hatch/overlay_front_emissive"
+  }
+}

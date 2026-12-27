@@ -84,7 +84,8 @@ final class GlimmeringForestFeature extends Feature<NoneFeatureConfiguration> {
         var branch = trunk.relative(direction);
         var pos = branch.below();
         if (!level.getBlockState(trunk).is(BotaniaBlocks.dreamwoodLogGlimmering) ||
-                !level.isEmptyBlock(branch) || !level.isEmptyBlock(pos) || !level.isEmptyBlock(pos.below())) return false;
+                !level.isEmptyBlock(branch) || !level.isEmptyBlock(pos) || !level.isEmptyBlock(pos.below()))
+            return false;
         level.setBlock(branch, BotaniaBlocks.dreamwoodLogGlimmering.defaultBlockState()
                 .setValue(RotatedPillarBlock.AXIS, direction.getAxis()), 2);
         level.setBlock(pos, CMBlocks.PIXIE_HOME.get().defaultBlockState(), 2);
@@ -98,7 +99,8 @@ final class GlimmeringForestFeature extends Feature<NoneFeatureConfiguration> {
         for (int i = 0; i < length; i++) {
             var pos = start.relative(side, i);
             if (!level.isEmptyBlock(pos) || !level.isEmptyBlock(pos.above()) ||
-                    !level.getBlockState(pos.below()).is(CMBlocks.ELVEN_GRASS_BLOCK.get())) return false;
+                    !level.getBlockState(pos.below()).is(CMBlocks.ELVEN_GRASS_BLOCK.get()))
+                return false;
         }
         var log = BotaniaBlocks.dreamwoodLogGlimmering.defaultBlockState()
                 .setValue(RotatedPillarBlock.AXIS, side.getAxis());

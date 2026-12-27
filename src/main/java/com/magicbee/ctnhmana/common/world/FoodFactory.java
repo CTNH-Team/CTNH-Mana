@@ -127,7 +127,8 @@ final class FoodFactory {
                 put(x, y, z, window ? CMBlocks.FADED_GLASS.get() : row == 9 ? tile : brick);
             } else if (row == 0) {
                 if (x >= -4 && x <= 5 && (y == 10 && (z == 18 || z == 19) ||
-                        y == 20 && (z == 20 || z == 21))) continue;
+                        y == 20 && (z == 20 || z == 21)))
+                    continue;
                 put(x, y, z, y == 30 ? tile : paving);
             }
         }
@@ -153,7 +154,8 @@ final class FoodFactory {
     void furnish(int minX, int minZ) {
         int offset = minX - origin.getX();
         if (Math.abs(offset) > 16 || minZ != origin.getZ() ||
-                !level.getBiome(origin.offset(offset + 8, 0, 8)).is(Alfheim.FORGOTTEN_LAND)) return;
+                !level.getBiome(origin.offset(offset + 8, 0, 8)).is(Alfheim.FORGOTTEN_LAND))
+            return;
         bayX = offset;
         bakery();
         if (bayX == 0) tradingFloor();
@@ -227,7 +229,8 @@ final class FoodFactory {
     }
 
     private void ingredientBarrel(int x, int y, int z, ItemStack ingredient, int stacks) {
-        var pos = put(x, y, z, Blocks.BARREL.defaultBlockState().setValue(BlockStateProperties.FACING, Direction.SOUTH));
+        var pos = put(x, y, z,
+                Blocks.BARREL.defaultBlockState().setValue(BlockStateProperties.FACING, Direction.SOUTH));
         if (level.getBlockEntity(pos) instanceof BarrelBlockEntity barrel) {
             for (int i = 0; i < Math.min(stacks, barrel.getContainerSize()); i++) {
                 barrel.setItem(i, ingredient.copy());

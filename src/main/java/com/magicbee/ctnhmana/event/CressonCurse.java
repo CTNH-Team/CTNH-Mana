@@ -46,7 +46,8 @@ public final class CressonCurse {
     @SubscribeEvent
     public static void clean(TickEvent.PlayerTickEvent event) {
         if (event.phase != TickEvent.Phase.END || !(event.player instanceof ServerPlayer player) ||
-                player.tickCount % 20 != 0) return;
+                player.tickCount % 20 != 0)
+            return;
         var inventory = player.getInventory();
         for (int i = 0; i < inventory.getContainerSize(); i++) {
             var stack = inventory.getItem(i);
@@ -60,7 +61,8 @@ public final class CressonCurse {
     public static void onLaunch(EntityJoinLevelEvent event) {
         if (event.getLevel().isClientSide || event.loadedFromDisk() ||
                 !(event.getEntity() instanceof Projectile projectile) ||
-                !(projectile.getOwner() instanceof LivingEntity player)) return;
+                !(projectile.getOwner() instanceof LivingEntity player))
+            return;
         float amount = penalty(player.getMainHandItem(), player.level().getGameTime());
         if (amount > 0) projectile.getPersistentData().putFloat(SHOT, amount);
     }

@@ -38,7 +38,8 @@ public final class LakeFeature extends Feature<NoneFeatureConfiguration> {
             int y = level.getHeight(Heightmap.Types.OCEAN_FLOOR, x, z);
             if (y < sea || y > sea + 1) continue;
             var pos = new BlockPos(x, y, z);
-            if (!level.isEmptyBlock(pos) || !level.getBlockState(pos.below()).is(CMBlocks.ELVEN_GRASS_BLOCK.get())) continue;
+            if (!level.isEmptyBlock(pos) || !level.getBlockState(pos.below()).is(CMBlocks.ELVEN_GRASS_BLOCK.get()))
+                continue;
             if (!nearWater(level, pos.atY(sea - 1), false)) continue;
             boolean placeAltar = !altar && random.nextInt(28) == 0;
             if (!placeAltar && !nearWater(level, pos.atY(sea - 1), true)) continue;
@@ -68,7 +69,8 @@ public final class LakeFeature extends Feature<NoneFeatureConfiguration> {
                 if (y > sea - 2) continue;
                 var pos = new BlockPos(x, y, z);
                 if (!level.getBlockState(pos).is(Blocks.WATER) || !level.getBlockState(pos.above()).is(Blocks.WATER) ||
-                        !grass.canSurvive(level, pos)) continue;
+                        !grass.canSurvive(level, pos))
+                    continue;
                 DoublePlantBlock.placeAt(level, grass, pos, 2);
                 changed = true;
             }
@@ -89,7 +91,8 @@ public final class LakeFeature extends Feature<NoneFeatureConfiguration> {
             pos.set(origin.getX() + (index & 15), sea - 1, origin.getZ() + (index >> 4));
             if (level.getBlockState(pos).is(Blocks.WATER)) {
                 if (clusters < 3 && !level.getFluidState(pos.below()).isSource() &&
-                        reedCluster(level, pos, random)) clusters++;
+                        reedCluster(level, pos, random))
+                    clusters++;
                 continue;
             }
 
@@ -100,7 +103,8 @@ public final class LakeFeature extends Feature<NoneFeatureConfiguration> {
             var shore = pos.atY(y);
             if (level.isEmptyBlock(shore) && level.getBlockState(shore.below()).is(CMBlocks.ELVEN_GRASS_BLOCK.get()) &&
                     nearWater(level, pos, false) && flower.canSurvive(level, shore) &&
-                    level.setBlock(shore, flower, 2)) flowers++;
+                    level.setBlock(shore, flower, 2))
+                flowers++;
         }
         return clusters > 0 || flowers > 0;
     }

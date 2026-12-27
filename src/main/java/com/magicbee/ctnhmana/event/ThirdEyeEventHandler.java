@@ -16,7 +16,6 @@ import net.minecraftforge.fml.common.Mod;
 import com.magicbee.ctnhmana.CTNHMana;
 import com.magicbee.ctnhmana.common.entity.GiantBee;
 import vazkii.botania.common.handler.EquipmentHandler;
-import vazkii.botania.common.item.BotaniaItems;
 import vazkii.botania.common.item.equipment.bauble.ThirdEyeItem;
 
 import java.util.List;
@@ -34,7 +33,7 @@ public class ThirdEyeEventHandler {
         float originalDamage = event.getAmount();
         double yuriko_chance = 1.0;
         if (damageSource.getEntity() instanceof Player player) {
-            ItemStack item = EquipmentHandler.findOrEmpty(BotaniaItems.thirdEye, player);
+            ItemStack item = EquipmentHandler.findOrEmpty(stack -> stack.getItem() instanceof ThirdEyeItem, player);
             if (item.getItem() instanceof ThirdEyeItem) {
                 event.setAmount((float) (originalDamage * 1.5));
                 target.level().levelEvent(null, 2008, target.blockPosition(), 0);
@@ -49,7 +48,7 @@ public class ThirdEyeEventHandler {
             Level level = player.level();
             var time = Objects.requireNonNull(level).getDayTime() % 40;
             if (time == 0) return;
-            ItemStack item = EquipmentHandler.findOrEmpty(BotaniaItems.thirdEye, player);
+            ItemStack item = EquipmentHandler.findOrEmpty(stack -> stack.getItem() instanceof ThirdEyeItem, player);
             if (item.getItem() instanceof ThirdEyeItem) {
                 List<LivingEntity> entityList = player.level().getNearbyEntities(
                         LivingEntity.class,

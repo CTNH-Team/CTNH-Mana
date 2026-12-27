@@ -56,8 +56,9 @@ public final class ZenithInvaders {
                 level.getDifficulty() == Difficulty.PEACEFUL ||
                 (!bossWave && !level.getGameRules().getBoolean(GameRules.RULE_DOMOBSPAWNING)))
             return false;
-        int available = bossWave ? 8 : LOCAL_LIMIT - level.getEntitiesOfClass(Mob.class, player.getBoundingBox().inflate(32),
-                mob -> mob.isAlive() && ShroudEntityEvents.isShroud(mob)).size();
+        int available = bossWave ? 8 :
+                LOCAL_LIMIT - level.getEntitiesOfClass(Mob.class, player.getBoundingBox().inflate(32),
+                        mob -> mob.isAlive() && ShroudEntityEvents.isShroud(mob)).size();
         if (available <= 0) return false;
 
         var eye = CMEntities.COLLAPSE.get();

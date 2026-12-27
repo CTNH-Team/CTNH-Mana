@@ -30,7 +30,15 @@ final class ForgottenShelter {
     private final Block shell = CMBlocks.SHELTER_BLACKSTONE.get();
 
     private enum Use {
-        HOME, PANTRY, LIBRARY, DINING, CLINIC, WATER, WORKSHOP, KITCHEN, DISPATCH
+        HOME,
+        PANTRY,
+        LIBRARY,
+        DINING,
+        CLINIC,
+        WATER,
+        WORKSHOP,
+        KITCHEN,
+        DISPATCH
     }
 
     private record House(int x, int z, int width, Use use) {}

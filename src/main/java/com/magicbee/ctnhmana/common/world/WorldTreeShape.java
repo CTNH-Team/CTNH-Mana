@@ -11,7 +11,9 @@ import java.util.Random;
 final class WorldTreeShape {
 
     enum Condition {
-        LIVING, SCORCHED, CORRODED
+        LIVING,
+        SCORCHED,
+        CORRODED
     }
 
     record Limb(Vec3 from, Vec3 to, double base, double tip, boolean root, Condition condition) {

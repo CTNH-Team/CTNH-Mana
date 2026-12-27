@@ -49,7 +49,8 @@ public class ElvenPlateBlock extends TerrestrialAgglomerationPlateBlock {
     }
 
     @Override
-    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
+    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state,
+                                                                  BlockEntityType<T> type) {
         return level.isClientSide ? null :
                 createTickerHelper(type, CMBlockEntities.ELVEN_PLATE.get(), ElvenPlateBlockEntity::serverTick);
     }

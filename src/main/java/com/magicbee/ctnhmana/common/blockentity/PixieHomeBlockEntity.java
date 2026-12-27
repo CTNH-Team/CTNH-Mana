@@ -64,7 +64,8 @@ public final class PixieHomeBlockEntity extends BlockEntity {
 
     public void enter(Pixie pixie) {
         if (!owns(pixie) || inside != null || !pixie.isAlive() || pixie.isPassenger() ||
-                pixie.isVehicle() || pixie.isLeashed()) return;
+                pixie.isVehicle() || pixie.isLeashed())
+            return;
         if (isDesertHome()) pixie.deliverCrystal(this);
         // 保留 UUID、手持物、背包和悦灵记忆。屋内没有继续运行的实体。
         inside = pixie.saveWithoutId(new CompoundTag());
@@ -76,7 +77,8 @@ public final class PixieHomeBlockEntity extends BlockEntity {
     public static void serverTick(Level level, BlockPos pos, BlockState state, PixieHomeBlockEntity home) {
         if ((!home.newNest && home.inside == null) || (level.getGameTime() + pos.asLong()) % 20 != 0) return;
         if (level instanceof ServerLevel server && level.getGameTime() >= home.leaveAfter &&
-                !DestructionSeason.isActive(server)) home.release(server, false);
+                !DestructionSeason.isActive(server))
+            home.release(server, false);
     }
 
     public void evacuate(ServerLevel level) {

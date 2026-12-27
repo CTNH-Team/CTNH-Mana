@@ -31,8 +31,8 @@ import java.util.List;
 
 public final class ManaBee extends Bee {
 
-    private static final EntityDataAccessor<Boolean> RUINED =
-            SynchedEntityData.defineId(ManaBee.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Boolean> RUINED = SynchedEntityData.defineId(ManaBee.class,
+            EntityDataSerializers.BOOLEAN);
     private static final int RANGE = 16;
     private static final int BLINK_COOLDOWN = 120;
     private static final TargetingConditions PREY = TargetingConditions.forCombat().range(RANGE)
@@ -164,7 +164,8 @@ public final class ManaBee extends Bee {
             Vec3 dest = aim.add(Math.cos(angle) * 4, random.nextDouble() * 1.5, Math.sin(angle) * 4);
             var box = getBoundingBox().move(dest.subtract(position()));
             if (!level.hasChunkAt(BlockPos.containing(dest)) || !level.getWorldBorder().isWithinBounds(box) ||
-                    !level.noCollision(this, box) || level.containsAnyLiquid(box)) continue;
+                    !level.noCollision(this, box) || level.containsAnyLiquid(box))
+                continue;
             Vec3 start = box.getCenter();
             var ray = new ClipContext(start, aim, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, this);
             if (level.clip(ray).getType() != HitResult.Type.MISS) continue;
@@ -184,7 +185,8 @@ public final class ManaBee extends Bee {
     public boolean doHurtTarget(Entity entity) {
         if (!ruined()) return super.doHurtTarget(entity);
         if (!(entity instanceof LivingEntity target) || tickCount < nextSting ||
-                ShroudEntityEvents.isShroud(target)) return false;
+                ShroudEntityEvents.isShroud(target))
+            return false;
         nextSting = tickCount + 20;
         boolean hit = target.hurt(CMDamageTypes.shroud(level(), this, this),
                 (float) getAttributeValue(Attributes.ATTACK_DAMAGE));

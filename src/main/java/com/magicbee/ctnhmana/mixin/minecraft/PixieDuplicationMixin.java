@@ -13,8 +13,9 @@ import org.spongepowered.asm.mixin.injection.At;
 public abstract class PixieDuplicationMixin {
 
     // 原版在复制时写死了 EntityType.ALLAY。只替换小精灵的复制结果，交互和冷却仍由原版处理。
-    @ModifyExpressionValue(method = "duplicateAllay", at = @At(value = "FIELD",
-            target = "Lnet/minecraft/world/entity/EntityType;ALLAY:Lnet/minecraft/world/entity/EntityType;"))
+    @ModifyExpressionValue(method = "duplicateAllay",
+                           at = @At(value = "FIELD",
+                                    target = "Lnet/minecraft/world/entity/EntityType;ALLAY:Lnet/minecraft/world/entity/EntityType;"))
     private EntityType<? extends Allay> ctnhmana$duplicatePixie(EntityType<? extends Allay> original) {
         return (Object) this instanceof Pixie ? CMEntities.PIXIE.get() : original;
     }

@@ -1,0 +1,30 @@
+{
+  "parent": "ctnhmana:bee/return",
+  "display": {
+    "icon": {
+      "item": "ctnhmana:bee_vision"
+    },
+    "title": {
+      "translate": "advancements.ctnhmana.bee.farewell.title",
+      "fallback": "蜜蜂的离去"
+    },
+    "description": {
+      "translate": "advancements.ctnhmana.bee.farewell.description",
+      "fallback": "击败究极无敌魔力大悲Bee。怎么可能，你是不是作弊了？"
+    },
+    "frame": "challenge",
+    "hidden": true,
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "defeat": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "ctnhmana:giant_bee"
+        }
+      }
+    }
+  }
+}

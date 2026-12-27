@@ -32,6 +32,7 @@ public class ElementRitualEmiRecipe implements EmiRecipe {
 
     private static final EmiRecipeCategory CATEGORY = new EmiRecipeCategory(CTNHMana.id("element_ritual"),
             EmiStack.of(Botania.ELEMENT_RITUAL_ALTAR.asStack())) {
+
         @Override
         public Component getName() {
             return Botania.ELEMENT_RITUAL_ALTAR.getBlock().getName();

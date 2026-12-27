@@ -1,8 +1,8 @@
 package com.magicbee.ctnhmana.common.multiblock;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.Level;
 
 import com.magicbee.ctnhmana.common.blockentity.RuneStandBlockEntity;
@@ -28,7 +28,8 @@ public record RitualMatch(Ritual recipe, Map<RuneStandBlockEntity, Integer> sour
         var stands = new ArrayList<RuneStandBlockEntity>();
         for (var pos : BlockPos.betweenClosed(center.offset(-4, -4, -4), center.offset(4, 4, 4))) {
             if (level.hasChunkAt(pos) && level.getBlockEntity(pos) instanceof RuneStandBlockEntity stand &&
-                    !stand.rune().isEmpty()) stands.add(stand);
+                    !stand.rune().isEmpty())
+                stands.add(stand);
         }
         RitualMatch best = null;
         double bestRatio = -1;
@@ -37,7 +38,8 @@ public record RitualMatch(Ritual recipe, Map<RuneStandBlockEntity, Integer> sour
             if (match.missing.isEmpty() && powered.test(recipe)) return match;
             // 未满足时按备料比例决定连线和缺料提示，平局沿用注册顺序。
             int total = recipe.offerings().stream().mapToInt(ElementRitualRecipes.Offering::count).sum();
-            double ratio = total == 0 ? 1 : (double) match.sources.values().stream().mapToInt(Integer::intValue).sum() / total;
+            double ratio = total == 0 ? 1 :
+                    (double) match.sources.values().stream().mapToInt(Integer::intValue).sum() / total;
             if (ratio > bestRatio) {
                 best = match;
                 bestRatio = ratio;

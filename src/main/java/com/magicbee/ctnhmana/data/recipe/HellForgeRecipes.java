@@ -320,11 +320,11 @@ public class HellForgeRecipes {
                 .circuitMeta(1)
                 .save(provider);
         TartaricForgeRecipeBuilder.builder("field_restriction_casing")
-                .input(Ingredient.of(new ItemStack(CASING_FORCE_FILED.get(), 8)),
+                .input(Ingredient.of(new ItemStack(CASING_FORCE_FILED.get(), 16)),
                         Ingredient.of(ChemicalHelper.get(gear, GTMaterials.TungstenSteel)),
                         Ingredient.of(ENDSLATE.get()))
-                .output(new ItemStack(FIELD_RESTRICTION_CASING.get(), 4))
-                .minimumSouls(4000).soulDrain(2000)
+                .output(new ItemStack(FIELD_RESTRICTION_CASING.get(), 8))
+                .minimumSouls(2000).soulDrain(200)
                 .circuitMeta(1)
                 .save(provider);
         TartaricForgeRecipeBuilder.builder("demon_crystallizer")

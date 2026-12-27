@@ -15,6 +15,7 @@ import com.magicbee.ctnhmana.event.NullDisguise;
 import com.magicbee.ctnhmana.event.RealityDissociationEventHandler;
 import com.magicbee.ctnhmana.event.ShroudEntityEvents;
 import com.magicbee.ctnhmana.registry.CMDamageTypes;
+import com.magicbee.ctnhmana.registry.CMMobEffects;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
@@ -41,6 +42,8 @@ public abstract class ShroudDamageMixin {
     private static float ctnhmana$afterAbsorption(float result, LivingEntity target, DamageSource source,
                                                   float incoming) {
         float damage = source.is(CMDamageTypes.IS_SHROUD) ? Math.max(result, incoming) : result;
+        // 虚境伤害会还原普通事件减伤，坍缩在还原之后单独结算。
+        if (source.is(CMDamageTypes.IS_SHROUD) && target.hasEffect(CMMobEffects.COLLAPSE.get())) damage *= 0.9F;
         if (target instanceof Collapser collapser) damage = collapser.limitDamage(source, damage);
         damage = NullDisguise.limitDamage(target, source, damage);
         // 在减伤和吸收结算后限制单次扣血，诅咒按实际损失的生命值计算。

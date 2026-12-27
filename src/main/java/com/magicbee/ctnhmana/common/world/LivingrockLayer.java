@@ -1,5 +1,6 @@
 package com.magicbee.ctnhmana.common.world;
 
+import com.gregtechceu.gtceu.api.data.chemical.material.Material;
 import com.gregtechceu.gtceu.api.data.worldgen.BiomeWeightModifier;
 import com.gregtechceu.gtceu.api.data.worldgen.GTOreDefinition;
 import com.gregtechceu.gtceu.api.data.worldgen.SimpleWorldGenLayer;
@@ -37,33 +38,42 @@ public final class LivingrockLayer {
                 .getOrThrow(Alfheim.GLIMMERING_LAKE));
     }
 
+    private static HolderSet<Biome> desertBiomes() {
+        var biomes = GTRegistries.builtinRegistry().lookupOrThrow(Registries.BIOME);
+        return HolderSet.direct(biomes.getOrThrow(Alfheim.IRIDESCENT_DESERT), biomes.getOrThrow(Alfheim.DESERT_OASIS));
+    }
+
+    // GT 不会连续选择同一层。主矿层与含蕴魔的薄层交替，薄层内每个矿位独立抽取伴生矿。
+    private static void livingrockVein(GTOreDefinition vein, Material primary, Material... companions) {
+        vein.layer(layer)
+                .weight(VEIN_WEIGHT)
+                .clusterSize(UniformInt.of(18, 26))
+                .density(0.22F)
+                .discardChanceOnAirExposure(0)
+                .heightRangeUniform(12, 40)
+                .layeredVeinGenerator(generator -> generator.buildLayerPattern(pattern -> pattern
+                        .layer(stratum -> stratum.weight(2).mat(primary).size(3, 5))
+                        .layer(stratum -> {
+                            stratum.weight(1).mat(CMMaterials.Fused_Mana).size(1, 1 + companions.length);
+                            for (var companion : companions) stratum.mat(companion);
+                        })));
+    }
+
     public static void registerVeins() {
         // GTOres.init 在重载时会重新挂回已创建的矿脉。
         if (dragonstone != null) return;
-        dragonstone = GTOres.create(CTNHMana.id("dragonstone_vein"), vein -> vein
-                .layer(layer)
-                .weight(VEIN_WEIGHT)
-                // 湖区的纯龙石矿脉权重归零，其他群系保持原来的分布。
-                .biomeWeightModifier(new BiomeWeightModifier(LivingrockLayer::lakeBiomes, -VEIN_WEIGHT))
-                .clusterSize(UniformInt.of(18, 26))
-                .density(0.22F)
-                .discardChanceOnAirExposure(0)
-                .heightRangeUniform(12, 40)
-                .layeredVeinGenerator(generator -> generator.buildLayerPattern(pattern -> pattern
-                        .layer(stratum -> stratum.weight(1).mat(CMMaterials.Dragonstone).size(2, 4)))));
-
-        // GT 分层生成器不会连续选中同一层，用厚金矿层和薄龙石层交替形成伴生矿脉。
-        GTOres.create(CTNHMana.id("glimmering_lake_gold_vein"), vein -> vein
-                .layer(layer)
-                .biomes(LivingrockLayer::lakeBiomes)
-                .weight(VEIN_WEIGHT)
-                .clusterSize(UniformInt.of(18, 26))
-                .density(0.22F)
-                .discardChanceOnAirExposure(0)
-                .heightRangeUniform(12, 40)
-                .layeredVeinGenerator(generator -> generator.buildLayerPattern(pattern -> pattern
-                        .layer(stratum -> stratum.weight(2).mat(GTMaterials.Gold).size(3, 5))
-                        .layer(stratum -> stratum.weight(1).mat(CMMaterials.Dragonstone).size(1, 2)))));
+        dragonstone = GTOres.create(CTNHMana.id("dragonstone_vein"), vein -> {
+            vein.biomeWeightModifier(new BiomeWeightModifier(LivingrockLayer::lakeBiomes, -VEIN_WEIGHT));
+            livingrockVein(vein, CMMaterials.Dragonstone);
+        });
+        GTOres.create(CTNHMana.id("glimmering_lake_gold_vein"), vein -> {
+            vein.biomes(LivingrockLayer::lakeBiomes);
+            livingrockVein(vein, GTMaterials.Gold, CMMaterials.Dragonstone);
+        });
+        GTOres.create(CTNHMana.id("iridescent_desert_oilsands_vein"), vein -> {
+            vein.biomes(LivingrockLayer::desertBiomes);
+            livingrockVein(vein, GTMaterials.Oilsands, CMMaterials.RainbowOilsands);
+        });
     }
 
     private LivingrockLayer() {}

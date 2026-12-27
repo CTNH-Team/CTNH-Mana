@@ -13,8 +13,9 @@ import com.gregtechceu.gtceu.api.machine.trait.NotifiableItemStackHandler;
 import com.gregtechceu.gtceu.api.machine.trait.WorkLogic;
 import com.gregtechceu.gtceu.api.transfer.item.CustomItemStackHandler;
 import com.gregtechceu.gtceu.common.machine.owner.MachineOwner;
-import com.lowdragmc.lowdraglib.gui.widget.ComponentPanelWidget;
+
 import com.lowdragmc.lowdraglib.gui.modular.ModularUI;
+import com.lowdragmc.lowdraglib.gui.widget.ComponentPanelWidget;
 import com.lowdragmc.lowdraglib.gui.widget.ProgressWidget;
 import com.lowdragmc.lowdraglib.gui.widget.Widget;
 import com.lowdragmc.lowdraglib.gui.widget.WidgetGroup;
@@ -26,13 +27,13 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.npc.WanderingTrader;
-import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
 
 import com.ctnhlang.CN;
 import com.ctnhlang.EN;
@@ -101,13 +102,15 @@ public class ElementRitualAltar extends WorkableMultiblockMachine implements IFa
     @Persisted
     private final NotifiableItemStackHandler input = attachTrait(new NotifiableItemStackHandler(
             this, 1, IO.NONE, IO.IN, slots -> new CustomItemStackHandler(slots) {
+
                 @Override
                 public int getSlotLimit(int slot) {
                     return 1;
                 }
             }));
     @Persisted
-    private final NotifiableItemStackHandler output = attachTrait(new NotifiableItemStackHandler(this, 1, IO.NONE, IO.OUT));
+    private final NotifiableItemStackHandler output = attachTrait(
+            new NotifiableItemStackHandler(this, 1, IO.NONE, IO.OUT));
     @Persisted
     @DescSynced
     private String activeId = "";
@@ -190,7 +193,8 @@ public class ElementRitualAltar extends WorkableMultiblockMachine implements IFa
     public void onMachinePlaced(@Nullable LivingEntity player, ItemStack stack) {
         var level = getLevel();
         var top = getPos().above();
-        if (!level.getBlockState(top).isAir() || !level.setBlockAndUpdate(top, CMBlocks.RITUAL_CROWN.getDefaultState())) {
+        if (!level.getBlockState(top).isAir() ||
+                !level.setBlockAndUpdate(top, CMBlocks.RITUAL_CROWN.getDefaultState())) {
             level.destroyBlock(getPos(), !(player instanceof Player p) || !p.isCreative());
         }
     }
@@ -199,7 +203,8 @@ public class ElementRitualAltar extends WorkableMultiblockMachine implements IFa
     public void onMachineRemoved() {
         var level = getLevel();
         if (level.isClientSide) return;
-        if (level.getBlockState(getPos().above()).is(CMBlocks.RITUAL_CROWN.get())) level.removeBlock(getPos().above(), false);
+        if (level.getBlockState(getPos().above()).is(CMBlocks.RITUAL_CROWN.get()))
+            level.removeBlock(getPos().above(), false);
         clearInventory(input.storage);
         clearInventory(output.storage);
         detonate();
@@ -215,7 +220,8 @@ public class ElementRitualAltar extends WorkableMultiblockMachine implements IFa
         var pos = getPos();
         var level = getLevel();
         if (level.getBlockState(pos).is(getDefinition().getBlock())) level.removeBlock(pos, false);
-        level.explode(null, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 8.0F, Level.ExplosionInteraction.BLOCK);
+        level.explode(null, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 8.0F,
+                Level.ExplosionInteraction.BLOCK);
     }
 
     public List<ElementRelayBlockEntity> relays() {
@@ -245,49 +251,61 @@ public class ElementRitualAltar extends WorkableMultiblockMachine implements IFa
         return super.onTraitUse(state, level, pos, player, hand, hit);
     }
 
-    private void start(Player player) {
+    /** 功能花仅代替法杖触发，不绕过结构、材料、输出和共享节点检查。 */
+    public void tryStartFromRose() {
+        if (!isRemote() && !running() && isWorkingEnabled() && isFormed() && !input.isEmpty()) start(null);
+    }
+
+    private void start(@Nullable Player player) {
         var nodes = relays();
-        if (!isFormed() || nodes.size() != 4 || !getLevel().getBlockState(getPos().above()).is(CMBlocks.RITUAL_CROWN.get())) {
-            player.displayClientMessage(incomplete.translate(), true);
+        if (!isFormed() || nodes.size() != 4 ||
+                !getLevel().getBlockState(getPos().above()).is(CMBlocks.RITUAL_CROWN.get())) {
+            if (player != null) player.displayClientMessage(incomplete.translate(), true);
             return;
         }
         if (running() || !isWorkingEnabled()) {
-            player.displayClientMessage(busy.translate(), true);
+            if (player != null) player.displayClientMessage(busy.translate(), true);
             return;
         }
         refreshDisplay();
         var match = findMatch();
         if (match == null) {
-            player.displayClientMessage(noCore.translate(), true);
+            if (player != null) player.displayClientMessage(noCore.translate(), true);
             return;
         }
         var r = match.recipe();
         if (!fitsOutput(r)) {
-            player.displayClientMessage(outputBlocked.translate(), true);
+            if (player != null) player.displayClientMessage(outputBlocked.translate(), true);
             return;
         }
         for (var node : nodes) {
             for (var corner : CORNERS) {
                 var other = node.getBlockPos().subtract(corner);
-                if (getLevel().hasChunkAt(other) && MetaMachine.getMachine(getLevel(), other) instanceof ElementRitualAltar altar &&
+                if (getLevel().hasChunkAt(other) &&
+                        MetaMachine.getMachine(getLevel(), other) instanceof ElementRitualAltar altar &&
                         altar.running()) {
-                    player.displayClientMessage(shared.translate(), true);
+                    if (player != null) player.displayClientMessage(shared.translate(), true);
                     return;
                 }
             }
         }
 
         // 预检与提交在同一次服务端交互内完成。任何缺口都不会扣料。
-        match.missing().forEach((ingredient, count) -> {
-            var choices = ingredient.getItems();
-            player.sendSystemMessage(shortage.translate(choices.length == 1 ? choices[0].getHoverName() :
-                    seeds.translate(), count));
-        });
         boolean enough = match.missing().isEmpty();
+        if (!enough) {
+            if (player == null) return;
+            match.missing().forEach((ingredient, count) -> {
+                var choices = ingredient.getItems();
+                player.sendSystemMessage(shortage.translate(choices.length == 1 ? choices[0].getHoverName() :
+                        seeds.translate(), count));
+            });
+        }
         for (var entry : r.cost().entrySet()) {
             int available = available(nodes, entry.getKey());
             if (available < entry.getValue()) {
-                player.sendSystemMessage(shortage.translate(FlowerElements.name(entry.getKey()), entry.getValue() - available));
+                if (player == null) return;
+                player.sendSystemMessage(
+                        shortage.translate(FlowerElements.name(entry.getKey()), entry.getValue() - available));
                 enough = false;
             }
         }
@@ -298,7 +316,7 @@ public class ElementRitualAltar extends WorkableMultiblockMachine implements IFa
             var traders = getLevel().getEntitiesOfClass(WanderingTrader.class, new AABB(center, center).inflate(3),
                     WanderingTrader::isAlive);
             if (traders.isEmpty()) {
-                player.displayClientMessage(traderRequired.translate(), true);
+                if (player != null) player.displayClientMessage(traderRequired.translate(), true);
                 return;
             }
             var trader = traders.get(0);
@@ -315,7 +333,7 @@ public class ElementRitualAltar extends WorkableMultiblockMachine implements IFa
         setStatus(WorkLogic.Status.WORKING);
         workLogic.updateTickSubscription();
         markDirty();
-        player.displayClientMessage(danger.translate(), true);
+        if (player != null) player.displayClientMessage(danger.translate(), true);
     }
 
     private static int available(List<ElementRelayBlockEntity> nodes, RuneElementType type) {
@@ -408,7 +426,8 @@ public class ElementRitualAltar extends WorkableMultiblockMachine implements IFa
                 for (var entry : r.cost().entrySet()) {
                     long total = entry.getValue();
                     long due = total - total * Math.max(0, elapsed - ABSORB) / r.ticks();
-                    lines.add(requirement.translate(FlowerElements.name(entry.getKey()), available(nodes, entry.getKey()), due));
+                    lines.add(requirement.translate(FlowerElements.name(entry.getKey()),
+                            available(nodes, entry.getKey()), due));
                 }
             }
             if (!running() && r != null && !fitsOutput(r)) lines.add(outputBlocked.translate());

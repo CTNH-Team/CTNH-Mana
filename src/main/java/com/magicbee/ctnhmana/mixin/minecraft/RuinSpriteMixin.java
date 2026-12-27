@@ -17,7 +17,7 @@ public abstract class RuinSpriteMixin {
     // 图集别名会单独解码。只处理副本，保留资源包的轮廓、动画帧和原有贴图。
     @Inject(method = "loadSprite", at = @At("RETURN"))
     private static void ctnhmana$ruinSprite(ResourceLocation id, Resource resource,
-                                           CallbackInfoReturnable<SpriteContents> cir) {
+                                            CallbackInfoReturnable<SpriteContents> cir) {
         if (!id.getNamespace().equals(CTNHMana.MODID) || !id.getPath().startsWith("ruin/")) return;
         var sprite = cir.getReturnValue();
         if (sprite == null) return;

@@ -1,6 +1,8 @@
 package com.magicbee.ctnhmana.common.ritualtypes;
 
+import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.LivingEntity;
@@ -66,7 +68,13 @@ public class RitualBeeSummon extends Ritual {
         }
         bee.moveTo(pos.getX() + 0.5D, pos.getY() + 1.0D, pos.getZ() + 0.5D, 0.0F, 0.0F);
         bee.setPersistenceRequired();
-        level.addFreshEntity(bee);
+        if (!level.addFreshEntity(bee)) return;
+        // 只有唤蜂仪式成功生成实体才记给仪式主人，附近围观的玩家不算召唤者。
+        var owner = masterRitualStone.getOwner();
+        if (owner != null && level.getServer() != null) {
+            ServerPlayer player = level.getServer().getPlayerList().getPlayer(owner);
+            if (player != null) CriteriaTriggers.SUMMONED_ENTITY.trigger(player, bee);
+        }
         level.playSound(null, pos, SoundEvents.BEE_POLLINATE, SoundSource.HOSTILE, 1.0F, 1.0F);
     }
 

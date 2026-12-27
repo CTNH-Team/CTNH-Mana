@@ -161,7 +161,8 @@ final class ForgottenPalace {
                 tx <= 38 && tz >= -62 || tx <= 49 && tz >= 35 && tz <= 61 ||
                 tx < 68 && (Math.abs(tz - 8) <= 11 || Math.abs(tz + 24) <= 11) ||
                 tx >= 62 && tx <= 114 && Math.abs(tz) <= 54 ||
-                tx >= 81 && Math.abs(tz) >= 42) return;
+                tx >= 81 && Math.abs(tz) >= 42)
+            return;
         if (Math.max(Math.abs(u), Math.abs(v)) > 6) return;
         put(0, CMBlocks.FORGOTTEN_PATH.get());
         var leaf = CMBlocks.FADED_DREAM_LEAVES.getDefaultState().setValue(LeavesBlock.PERSISTENT, true);
@@ -251,7 +252,16 @@ final class ForgottenPalace {
     }
 
     private enum Room {
-        BEDROOM, ARCHIVE, DINING, GUARD, ALCHEMY, MAPS, CHAPEL, STUDY, KITCHEN, TREASURY
+        BEDROOM,
+        ARCHIVE,
+        DINING,
+        GUARD,
+        ALCHEMY,
+        MAPS,
+        CHAPEL,
+        STUDY,
+        KITCHEN,
+        TREASURY
     }
 
     private static final Room[] ROOMS = Room.values();

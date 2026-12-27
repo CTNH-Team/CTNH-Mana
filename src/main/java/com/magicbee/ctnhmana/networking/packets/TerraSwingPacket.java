@@ -34,7 +34,8 @@ public class TerraSwingPacket implements IPacket {
     public void execute(IHandlerContext handler) {
         var player = handler.getPlayer();
         if (player == null || !player.isAlive() || player.isSpectator() ||
-                !player.getMainHandItem().is(CMItems.TERRA_BROADSWORD.get())) return;
+                !player.getMainHandItem().is(CMItems.TERRA_BROADSWORD.get()))
+            return;
         if (player.getAttackStrengthScale(0.5F) >= 1) TerraWave.fire(player, null);
         player.resetAttackStrengthTicker();
     }

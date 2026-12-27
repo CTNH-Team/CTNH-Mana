@@ -54,7 +54,8 @@ public class Pixie extends Allay {
         if (!carryingCrystal || !nest.owns(this)) return;
         if (!nest.storeCrystal()) {
             var pos = nest.getBlockPos();
-            net.minecraft.world.level.block.Block.popResource(level(), pos.above(), CMBlocks.IRIDESCENT_CLUSTER.asStack());
+            net.minecraft.world.level.block.Block.popResource(level(), pos.above(),
+                    CMBlocks.IRIDESCENT_CLUSTER.asStack());
         }
         carryingCrystal = false;
     }
@@ -63,7 +64,8 @@ public class Pixie extends Allay {
     protected void customServerAiStep() {
         super.customServerAiStep();
         if (home == null || tickCount % 10 != 0 || !(level() instanceof ServerLevel server) ||
-                !server.dimension().location().toString().equals(homeDimension)) return;
+                !server.dimension().location().toString().equals(homeDimension))
+            return;
         boolean loaded = server.hasChunkAt(home);
         var nest = loaded && server.getBlockEntity(home) instanceof PixieHomeBlockEntity house ?
                 house : null;
@@ -116,7 +118,8 @@ public class Pixie extends Allay {
         }
         if (crystalTarget == null || !level.hasChunkAt(crystalTarget) || !mature(level, crystalTarget)) return false;
         if (crystalTarget.closerToCenterThan(position(), 1.8)) {
-            carryingCrystal = level.setBlockAndUpdate(crystalTarget, CMBlocks.IRIDESCENT_CLUSTER.get().defaultBlockState());
+            carryingCrystal = level.setBlockAndUpdate(crystalTarget,
+                    CMBlocks.IRIDESCENT_CLUSTER.get().defaultBlockState());
             crystalTarget = null;
             return false;
         }

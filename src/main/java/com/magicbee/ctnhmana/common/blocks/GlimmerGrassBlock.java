@@ -26,7 +26,8 @@ public final class GlimmerGrassBlock extends DoublePlantBlock {
     @Override
     @OnlyIn(Dist.CLIENT)
     public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
-        if (state.getValue(HALF) != DoubleBlockHalf.UPPER || !DreamTreeModel.inSeason() || random.nextInt(3) != 0) return;
+        if (state.getValue(HALF) != DoubleBlockHalf.UPPER || !DreamTreeModel.inSeason() || random.nextInt(3) != 0)
+            return;
         level.addParticle(random.nextBoolean() ? SHADOW : VIOLET,
                 pos.getX() + random.nextDouble(), pos.getY() - 0.6 + random.nextDouble() * 1.5,
                 pos.getZ() + random.nextDouble(), 0, 0.045, 0);

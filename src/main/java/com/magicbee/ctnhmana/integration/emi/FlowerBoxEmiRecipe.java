@@ -41,7 +41,8 @@ public class FlowerBoxEmiRecipe implements EmiRecipe {
         for (var type : RuneElementType.values()) registry.addEmiStack(new ElementEmiStack(type));
         for (var item : ForgeRegistries.ITEMS) {
             if (!FlowerElements.defaults().containsKey(item) &&
-                    !item.builtInRegistryHolder().is(BotaniaTags.Items.GENERATING_SPECIAL_FLOWERS)) continue;
+                    !item.builtInRegistryHolder().is(BotaniaTags.Items.GENERATING_SPECIAL_FLOWERS))
+                continue;
             var elements = FlowerElements.of(new ItemStack(item));
             if (!elements.isEmpty()) registry.addRecipe(new FlowerBoxEmiRecipe(item, elements));
         }

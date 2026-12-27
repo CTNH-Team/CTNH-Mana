@@ -63,8 +63,10 @@ final class GreatRiftFeature extends Feature<NoneFeatureConfiguration> {
                     var state = level.getBlockState(cursor);
                     if (state.isAir()) continue;
                     if (!state.is(BotaniaBlocks.livingrock) && !state.is(Blocks.DIRT) &&
-                            !state.is(CMBlocks.ELVEN_GRASS_BLOCK.get()) && !state.is(BotaniaBlocks.biomeStoneMountain) &&
-                            !state.is(Blocks.SNOW_BLOCK) && !state.is(Blocks.SNOW)) break;
+                            !state.is(CMBlocks.ELVEN_GRASS_BLOCK.get()) &&
+                            !state.is(BotaniaBlocks.biomeStoneMountain) &&
+                            !state.is(Blocks.SNOW_BLOCK) && !state.is(Blocks.SNOW))
+                        break;
                     level.setBlock(cursor, Blocks.AIR.defaultBlockState(), 2);
                     changed = true;
                 }
@@ -98,6 +100,7 @@ final class GreatRiftFeature extends Feature<NoneFeatureConfiguration> {
     }
 
     private static final class Flowers {
+
         private static final Set<Block> TYPES = new HashSet<>();
 
         static {

@@ -27,7 +27,7 @@ final class DesertFeature extends Feature<NoneFeatureConfiguration> {
         if (!level.getLevel().dimension().equals(Alfheim.LEVEL)) return false;
         int minX = context.origin().getX() & ~15;
         int minZ = context.origin().getZ() & ~15;
-        var center = DesertBasin.center(minX, minZ);
+        var center = DesertBasin.nearestOasis(DesertBasin.center(minX, minZ), minX + 8, minZ + 8);
         var random = context.random();
         boolean placed = false;
         if (Math.abs(minX + 8 - center.getX()) <= 36 && Math.abs(minZ + 8 - center.getZ()) <= 36) {
@@ -51,13 +51,14 @@ final class DesertFeature extends Feature<NoneFeatureConfiguration> {
                         placed = true;
                     } else if (oasisHome(level, bank, dx + 21, dz - 3) ||
                             oasisHome(level, bank, dx - 7, dz + 16)) {
-                        placed = true;
-                    } else if (distance < 1.35 && random.nextInt(9) == 0) {
-                        var aloe = CMBlocks.ELVEN_ALOE.get().defaultBlockState();
-                        if (level.isEmptyBlock(bank.above()) && aloe.canSurvive(level, bank.above())) {
-                            placed |= level.setBlock(bank.above(), aloe, 2);
+                                placed = true;
+                            } else
+                        if (distance < 1.35 && random.nextInt(9) == 0) {
+                            var aloe = CMBlocks.ELVEN_ALOE.get().defaultBlockState();
+                            if (level.isEmptyBlock(bank.above()) && aloe.canSurvive(level, bank.above())) {
+                                placed |= level.setBlock(bank.above(), aloe, 2);
+                            }
                         }
-                    }
                 }
             }
         }

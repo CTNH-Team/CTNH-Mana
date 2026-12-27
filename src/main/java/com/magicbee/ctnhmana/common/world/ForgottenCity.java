@@ -41,16 +41,21 @@ import vazkii.botania.common.block.block_entity.mana.ManaPoolBlockEntity;
 final class ForgottenCity {
 
     private static final int GROUND = 79;
-    private static final int APRON = 32;
-    private static final int FARM_SPACING = 39;
+    private static final int APRON = 24;
     private static final int LOT = 24;
     // 最大房型的屋檐占到距地块中心 10 格，剩下的地块边缘连成街巷。
     private static final int LOT_LANE = 11;
     private static final float HOUSE_CHEST_CHANCE = 0.5F;
+
     private record Plot(int centerX, int centerZ, int halfWidth, int halfDepth) {}
 
     private enum Industry {
-        FORGE, MANA, BAKERY, TIMBER, TEXTILE, STONE
+        FORGE,
+        MANA,
+        BAKERY,
+        TIMBER,
+        TEXTILE,
+        STONE
     }
 
     private record Workshop(int x, int z, int width, int depth, Industry type) {}
@@ -79,6 +84,7 @@ final class ForgottenCity {
     private final FoodFactory factory;
     private final ForgottenPalace palace;
     private final ForgottenShelter shelter;
+    private final Outbuilding outbuilding;
     private final Plot library;
     private final Block brick = CMBlocks.FADED_LIVINGROCK_BRICKS.get();
     private final Block carved = CMBlocks.CHISELED_FADED_LIVINGROCK_BRICKS.get();
@@ -102,6 +108,7 @@ final class ForgottenCity {
         int originalRadius = capital ? 500 : roll < 50 ? random.nextInt(49) + 96 :
                 roll < 85 ? random.nextInt(65) + 160 : random.nextInt(97) + 256;
         radius = Math.round(originalRadius * 0.79F);
+        outbuilding = planOutbuilding(x, z);
         plaza = capital ? 62 : 16 + radius / 12;
         fountain = capital || random.nextBoolean();
         // 按城选型，不消耗房屋和广场的随机序列，也不受区块加载顺序影响。
@@ -130,41 +137,88 @@ final class ForgottenCity {
         for (int y = low; y <= high; y++) put(y, block);
     }
 
+    private int wallDistance(int a, int b) {
+        return Math.max(Math.max(a, b) - radius, Math.floorDiv((a + b - radius * 17 / 10) * 7, 10));
+    }
+
+    private enum RuralType {
+        FARM,
+        PASTURE,
+        SHED,
+        HUT
+    }
+
+    private record Outbuilding(int x, int z, Direction facing, RuralType type, int crop) {}
+
+    private Outbuilding planOutbuilding(int worldX, int worldZ) {
+        // 与城外旧街共用 64 格街区。每个街区独立抽签，跨区块时用同一种子还原整座建筑。
+        int minX = worldX & ~63, minZ = worldZ & ~63;
+        var random = RandomSource.create(seed ^ Mth.getSeed(minX, 37, minZ));
+        if (random.nextInt(4) != 0) return null;
+        var types = RuralType.values();
+        var type = types[random.nextInt(types.length)];
+        var facing = Direction.from2DDataValue(random.nextInt(4));
+        int x = minX + 19 + random.nextInt(30);
+        int z = minZ + 19 + random.nextInt(30);
+        // 给旧地基、进城道路和削角城墙留出空地，缓坡也不越过群系的稳定边界。
+        int buffer = type == RuralType.FARM || type == RuralType.PASTURE ? 14 : 11;
+        if (x - minX <= 24 + buffer && z - minZ <= 21 + buffer) return null;
+        int a = Math.abs(x - cx), b = Math.abs(z - cz);
+        if (Math.min(a, b) < 23 || wallDistance(a, b) <= APRON + 19 ||
+                !ForgottenLand.insidePlateau(a, b, capital, 22))
+            return null;
+        return new Outbuilding(x, z, facing, type, random.nextInt(4));
+    }
+
+    private boolean ruralColumn(int worldX, int worldZ) {
+        if (outbuilding == null) return false;
+        int dx = worldX - outbuilding.x, dz = worldZ - outbuilding.z;
+        Direction facing = outbuilding.facing;
+        boolean eastWest = facing.getAxis() == Direction.Axis.X;
+        int u = eastWest ? dz : dx;
+        int v = dx * facing.getStepX() + dz * facing.getStepZ();
+        boolean shed = outbuilding.type == RuralType.SHED || outbuilding.type == RuralType.HUT;
+        int margin = Math.max(Math.abs(u) - (shed ? 4 : 7), Math.abs(v) - (shed ? 4 : 5));
+        if (margin >= 8 || !level.getBiome(pos.set(worldX, GROUND, worldZ)).is(Alfheim.FORGOTTEN_LAND)) {
+            return false;
+        }
+        int surface = level.getHeight(Heightmap.Types.WORLD_SURFACE, worldX, worldZ) - 1;
+        int height = Mth.floor(Mth.lerp(Math.max(0, margin) / 8.0, GROUND, surface) + 0.5);
+        gradeColumn(surface, height, CMBlocks.FORGOTTEN_PATH.get());
+        if (margin <= 0) {
+            if (shed) {
+                farmShed(u, v, facing, eastWest ? Direction.SOUTH : Direction.EAST, outbuilding.type == RuralType.HUT);
+            } else {
+                farmField(u, v, facing, outbuilding.type == RuralType.PASTURE, outbuilding.crop);
+            }
+        }
+        return true;
+    }
+
+    private void gradeColumn(int surface, int height, Block top) {
+        for (int y = surface; y > height; y--) put(y - GROUND, Blocks.AIR);
+        for (int y = Math.max(surface, level.getMinBuildHeight()); y < height; y++) put(y - GROUND, stone);
+        put(height - GROUND, top);
+    }
+
     boolean buildColumn(int worldX, int worldZ) {
+        if (ruralColumn(worldX, worldZ)) return true;
         int x = worldX - cx, z = worldZ - cz;
         int a = Math.abs(x), b = Math.abs(z);
         if (Math.max(a, b) > radius + APRON) return false;
         // 削角边的内外两层间距按对角线折算，四面城门对齐十字主街。
         int cut = radius * 17 / 10;
-        int distance = Math.max(Math.max(a, b) - radius, Math.floorDiv((a + b - cut) * 7, 10));
+        int distance = wallDistance(a, b);
         if (distance > APRON || !level.getBiome(pos.set(worldX, GROUND, worldZ)).is(Alfheim.FORGOTTEN_LAND)) {
             return false;
         }
         int surface = level.getHeight(Heightmap.Types.WORLD_SURFACE, worldX, worldZ) - 1;
-        // 城门两侧各留一列农庄，整块地共用标高，最外侧再向自然地表缓坡过渡。
         int lane = Math.min(a, b);
-        int outer = Math.max(a, b) - radius;
-        int lastLot = Math.floorDiv(cut - radius - 49, FARM_SPACING);
-        int lot = Math.max(0, Math.min(lastLot, Math.floorDiv(lane - 6, FARM_SPACING)));
-        int along = lane - 25 - lot * FARM_SPACING;
         double blend = (distance - 6) / 18.0;
-        if (lastLot >= 0 && outer > 6) {
-            int margin = Math.max(Math.abs(along) - 12, outer - 18);
-            blend = Math.min(blend, margin / 14.0);
-        }
         int height = Mth.floor(Mth.lerp(Mth.clamp(blend, 0, 1), GROUND, surface) + 0.5);
         // 平整城内地基，城外逐渐接回旧地表。地基下方保留原有洞穴。
-        for (int y = surface; y > height; y--) put(y - GROUND, Blocks.AIR);
-        for (int y = Math.max(surface, level.getMinBuildHeight()); y < height; y++) put(y - GROUND, stone);
         int gate = capital ? 7 : 4;
-        put(height - GROUND, lane <= gate ? paving : CMBlocks.FORGOTTEN_PATH.get());
-        if (lastLot >= 0 && Math.abs(along) <= 12 && outer >= 8 && outer <= 18) {
-            Direction outward = a > b ? (x > 0 ? Direction.EAST : Direction.WEST) :
-                    (z > 0 ? Direction.SOUTH : Direction.NORTH);
-            int variant = lot + outward.get2DDataValue() + ((a > b ? z : x) < 0 ? 1 : 0);
-            farmstead(along, outer - 13, outward, variant);
-            return true;
-        }
+        gradeColumn(surface, height, lane <= gate ? paving : CMBlocks.FORGOTTEN_PATH.get());
         if (distance > 6) return true;
         if (distance >= -5) {
             rampart(distance, lane, gate, a + b > cut - 8, Math.max(a, b));
@@ -176,21 +230,13 @@ final class ForgottenCity {
             return true;
         } else if (!libraryColumn(x, z) && !factory.buildColumn(worldX, worldZ) && !observatory(x, z) &&
                 !marketColumn(x, z) && !(capital && industrialColumn(x, z))) {
-            residential(x, z);
-            if (lane == gate + 1 && Math.max(a, b) % 20 == 10 && distance < -10) lampPost();
-        }
+                    residential(x, z);
+                    if (lane == gate + 1 && Math.max(a, b) % 20 == 10 && distance < -10) lampPost();
+                }
         return true;
     }
 
-    // 每处农庄由一块围栏地和一座附属棚组成，局部纵向从城墙指向荒野。
-    private void farmstead(int u, int v, Direction outward, int variant) {
-        Direction along = outward.getAxis() == Direction.Axis.X ? Direction.SOUTH : Direction.EAST;
-        if (u >= 4) {
-            farmShed(u - 8, v, outward, along, (variant & 2) != 0);
-            return;
-        }
-        if (u > 2) return;
-        int x = u + 5;
+    private void farmField(int x, int v, Direction outward, boolean pasture, int cropType) {
         int a = Math.abs(x), b = Math.abs(v);
         if (a == 7 || b == 5) {
             if (x == 0 && v == -5) {
@@ -199,14 +245,14 @@ final class ForgottenCity {
             } else if (a == 7 && b == 5) {
                 put(1, timber);
             } else {
-                boolean eastWest = (b == 5 ? along : outward).getAxis() == Direction.Axis.X;
+                boolean eastWest = (outward.getAxis() == Direction.Axis.X) == (a == 7);
                 put(1, CMBlocks.FADED_DREAMWOOD_FENCE.getDefaultState()
                         .setValue(FenceBlock.EAST, eastWest).setValue(FenceBlock.WEST, eastWest)
                         .setValue(FenceBlock.NORTH, !eastWest).setValue(FenceBlock.SOUTH, !eastWest));
             }
             return;
         }
-        if ((variant & 1) == 0) {
+        if (!pasture) {
             if (x == 0) {
                 if (v == 4) put(1, Blocks.COMPOSTER);
             } else if (a == 4 && b < 4) {
@@ -214,10 +260,11 @@ final class ForgottenCity {
                 put(0, Blocks.WATER);
             } else {
                 put(0, Blocks.FARMLAND.defaultBlockState().setValue(BlockStateProperties.MOISTURE, 7));
-                var crop = switch (Math.floorMod(variant / 2 + (x < 0 ? 0 : 1), 3)) {
+                var crop = switch ((cropType + (x < 0 ? 0 : 1)) % 4) {
                     case 0 -> Blocks.WHEAT;
                     case 1 -> Blocks.CARROTS;
-                    default -> Blocks.POTATOES;
+                    case 2 -> Blocks.POTATOES;
+                    default -> CMBlocks.FADED_WHEAT_CROP.get();
                 };
                 put(1, crop.defaultBlockState().setValue(BlockStateProperties.AGE_7,
                         3 + Math.floorMod(Mth.getSeed(pos) ^ seed, 5)));
@@ -400,7 +447,8 @@ final class ForgottenCity {
             int lamp = y == 0 ? 8 : y + 5;
             fill(lamp + 1, y == 0 ? 11 : y == 19 ? 29 : 18, Blocks.CHAIN);
             put(lamp, CMBlocks.FORGOTTEN_LANTERN.getDefaultState().setValue(BlockStateProperties.HANGING, true));
-            level.scheduleTick(pos.immutable(), CMBlocks.FORGOTTEN_LANTERN.get(), 1 + Math.floorMod(pos.hashCode(), 20));
+            level.scheduleTick(pos.immutable(), CMBlocks.FORGOTTEN_LANTERN.get(),
+                    1 + Math.floorMod(pos.hashCode(), 20));
         }
     }
 
@@ -457,7 +505,8 @@ final class ForgottenCity {
         }
         if (x == 0 && z == -2) fill(-8, -2, brick);
         if (x == 0 && z == -1) {
-            var ladder = Blocks.LADDER.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.SOUTH);
+            var ladder = Blocks.LADDER.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING,
+                    Direction.SOUTH);
             for (int h = -8; h <= -2; h++) put(h, ladder);
         }
         if ((a == 4 || a == 8) && b <= 7 && b != 1) {
@@ -733,7 +782,14 @@ final class ForgottenCity {
     }
 
     private enum Shop {
-        SMITH, GROCER, SWEETS, POTIONS, BOOKS, FLOWERS, TAILOR, MAPS
+        SMITH,
+        GROCER,
+        SWEETS,
+        POTIONS,
+        BOOKS,
+        FLOWERS,
+        TAILOR,
+        MAPS
     }
 
     private static final Shop[] SHOPS = Shop.values();
@@ -806,7 +862,8 @@ final class ForgottenCity {
         if (z == 4 && x == -3) {
             put(4, frame);
             put(3, CMBlocks.FORGOTTEN_LANTERN.getDefaultState().setValue(BlockStateProperties.HANGING, true));
-            level.scheduleTick(pos.immutable(), CMBlocks.FORGOTTEN_LANTERN.get(), 1 + Math.floorMod(pos.hashCode(), 20));
+            level.scheduleTick(pos.immutable(), CMBlocks.FORGOTTEN_LANTERN.get(),
+                    1 + Math.floorMod(pos.hashCode(), 20));
         }
         if (z >= -5 && z <= 4) {
             int rise = gable ? (5 - a) / 2 : Math.min(5 - a, Math.min(z + 5, 4 - z)) / 2;
@@ -1206,11 +1263,13 @@ final class ForgottenCity {
         int limitZ = capital ? rowStart + (z > 0 ? 2 : 3) * LOT :
                 Math.max(rowStart + LOT, radius * (z > 0 ? 3 : 4) / 10);
         if (centerX + LOT / 2 > limitX || centerZ + LOT / 2 > limitZ ||
-                centerX + centerZ + LOT > radius * 17 / 10 - 8) return;
+                centerX + centerZ + LOT > radius * 17 / 10 - 8)
+            return;
         // 街区按绝对距离对称排布，但瓦梯和阳台栅栏使用世界方向。西区也要保持东为正。
         int signedCenterX = x < 0 ? -centerX : centerX;
         if (Math.abs(signedCenterX - library.centerX) <= library.halfWidth + LOT / 2 &&
-                Math.abs(Integer.signum(z) * centerZ - library.centerZ) <= library.halfDepth + LOT / 2) return;
+                Math.abs(Integer.signum(z) * centerZ - library.centerZ) <= library.halfDepth + LOT / 2)
+            return;
         if (z > 0 && factory.overlapsLot(cx + signedCenterX, cz + centerZ, LOT / 2)) return;
         int localX = x - signedCenterX;
         int localZ = b - centerZ;

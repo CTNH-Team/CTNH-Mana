@@ -18,10 +18,10 @@ public class DreamSaplingBlock extends SaplingBlock {
     // 原版巨树逻辑负责检查四株、清出树苗位置，并在空间不足时还原它们。
     private static final class Grower extends AbstractMegaTreeGrower {
 
-        private static final ResourceKey<ConfiguredFeature<?, ?>> SMALL =
-                ResourceKey.create(Registries.CONFIGURED_FEATURE, CTNHMana.id("dream_spruce"));
-        private static final ResourceKey<ConfiguredFeature<?, ?>> GIANT =
-                ResourceKey.create(Registries.CONFIGURED_FEATURE, CTNHMana.id("giant_dream_spruce"));
+        private static final ResourceKey<ConfiguredFeature<?, ?>> SMALL = ResourceKey
+                .create(Registries.CONFIGURED_FEATURE, CTNHMana.id("dream_spruce"));
+        private static final ResourceKey<ConfiguredFeature<?, ?>> GIANT = ResourceKey
+                .create(Registries.CONFIGURED_FEATURE, CTNHMana.id("giant_dream_spruce"));
 
         @Override
         protected ResourceKey<ConfiguredFeature<?, ?>> getConfiguredFeature(RandomSource random, boolean hasFlowers) {

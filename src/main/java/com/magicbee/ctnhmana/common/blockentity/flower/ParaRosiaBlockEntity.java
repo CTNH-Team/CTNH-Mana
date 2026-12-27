@@ -14,7 +14,6 @@ import org.jetbrains.annotations.Nullable;
 import vazkii.botania.api.block_entity.GeneratingFlowerBlockEntity;
 import vazkii.botania.api.block_entity.RadiusDescriptor;
 import vazkii.botania.common.handler.EquipmentHandler;
-import vazkii.botania.common.item.BotaniaItems;
 import vazkii.botania.common.item.equipment.bauble.ThirdEyeItem;
 
 import java.util.List;
@@ -55,7 +54,8 @@ public class ParaRosiaBlockEntity extends GeneratingFlowerBlockEntity {
                 if (entity instanceof Player player) {
                     double playerToFlowerDistance = getDistanceToFlowerSqr(player);
 
-                    ItemStack item = EquipmentHandler.findOrEmpty(BotaniaItems.thirdEye, player);
+                    ItemStack item = EquipmentHandler.findOrEmpty(stack -> stack.getItem() instanceof ThirdEyeItem,
+                            player);
                     if (item.getItem() instanceof ThirdEyeItem) {
                         satori = player;
                     }

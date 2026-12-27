@@ -90,6 +90,16 @@ public class CMMaterials {
         TagPrefix.block.setIgnoredBlock(Dragonstone, () -> BotaniaBlocks.dragonstoneBlock);
     }
 
+    public static final Material ElvenSyrup = REGISTRATE.material(CTNHMana.id("elven_syrup"))
+            .cnlang("精灵糖浆")
+            .liquid()
+            .color(0xFA85B5)
+            .buildAndRegister();
+    public static final Material CollapseSyrup = REGISTRATE.material(CTNHMana.id("collapse_syrup"))
+            .cnlang("坍缩糖浆")
+            .liquid()
+            .color(0x7338A9)
+            .buildAndRegister();
     public static final Material Mana = REGISTRATE.material(CTNHMana.id("mana"))
             .cnlang("凝聚魔力能量")
             .liquid()
@@ -144,6 +154,13 @@ public class CMMaterials {
             .color(0xBC91CC)
             .dust()
             .ingot()
+            .buildAndRegister();
+    public static final Material RainbowOilsands = REGISTRATE.material(CTNHMana.id("rainbow_oilsands"))
+            .cnlang("彩虹油沙")
+            .dust(1).ore()
+            .color(0xF4BADA).secondaryColor(0x50437D)
+            .iconSet(MaterialIconSet.SAND)
+            .flags(FLAMMABLE)
             .buildAndRegister();
     public static final Material Fused_Mixed_Mana = REGISTRATE.material(CTNHMana.id("fused_mixed_mana"))
             .cnlang("分选蕴魔")

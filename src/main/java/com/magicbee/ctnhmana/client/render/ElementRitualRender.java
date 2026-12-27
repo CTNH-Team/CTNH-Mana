@@ -3,6 +3,7 @@ package com.magicbee.ctnhmana.client.render;
 import com.gregtechceu.gtceu.api.machine.feature.IMachineFeature;
 import com.gregtechceu.gtceu.client.renderer.machine.DynamicRender;
 import com.gregtechceu.gtceu.client.renderer.machine.DynamicRenderType;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -27,8 +28,8 @@ import java.util.Map;
 
 public class ElementRitualRender extends DynamicRender<IMachineFeature, ElementRitualRender> {
 
-    public static final DynamicRenderType<IMachineFeature, ElementRitualRender> TYPE =
-            new DynamicRenderType<>(Codec.unit(ElementRitualRender::new));
+    public static final DynamicRenderType<IMachineFeature, ElementRitualRender> TYPE = new DynamicRenderType<>(
+            Codec.unit(ElementRitualRender::new));
 
     private final Map<BlockPos, Integer> preview = new HashMap<>();
     private WeakReference<ElementRitualAltar> target = new WeakReference<>(null);
@@ -111,20 +112,23 @@ public class ElementRitualRender extends DynamicRender<IMachineFeature, ElementR
                     (hit.getBlockPos().equals(altar.getPos()) || hit.getBlockPos().equals(altar.getPos().above())) &&
                     (mc.player.getMainHandItem().getItem() instanceof WandOfTheForestItem ||
                             mc.player.getOffhandItem().getItem() instanceof WandOfTheForestItem)) {
-                if (target.get() != altar || Math.abs(level.getGameTime() - lastPreview) >= 10) {
-                    target = new WeakReference<>(altar);
-                    lastPreview = level.getGameTime();
-                    preview.clear();
-                    var match = altar.findMatch();
-                    if (match != null) {
-                        for (var stand : match.sources().keySet()) {
-                            preview.put(stand.getBlockPos(), match.missing().keySet().stream().anyMatch(i -> i.test(stand.rune())) ?
-                                    0xFF8B37 : 0x82FF9A);
-                        }
-                    }
-                }
-                preview.forEach((pos, color) -> beam(pose, out, source(pos, altar.getPos()), focus, 0.009, color, 155));
-            }
+                                if (target.get() != altar || Math.abs(level.getGameTime() - lastPreview) >= 10) {
+                                    target = new WeakReference<>(altar);
+                                    lastPreview = level.getGameTime();
+                                    preview.clear();
+                                    var match = altar.findMatch();
+                                    if (match != null) {
+                                        for (var stand : match.sources().keySet()) {
+                                            preview.put(stand.getBlockPos(),
+                                                    match.missing().keySet().stream()
+                                                            .anyMatch(i -> i.test(stand.rune())) ?
+                                                                    0xFF8B37 : 0x82FF9A);
+                                        }
+                                    }
+                                }
+                                preview.forEach((pos, color) -> beam(pose, out, source(pos, altar.getPos()), focus,
+                                        0.009, color, 155));
+                            }
         }
         pose.popPose();
     }
@@ -140,7 +144,8 @@ public class ElementRitualRender extends DynamicRender<IMachineFeature, ElementR
     // 两片交叉的发光四边形，俯视与侧视均可见。
     private static void beam(PoseStack pose, VertexConsumer out, Vec3 a, Vec3 b, double width, int color, int alpha) {
         Vec3 axis = b.subtract(a).normalize();
-        Vec3 side = axis.cross(Math.abs(axis.y) > 0.95 ? new Vec3(1, 0, 0) : new Vec3(0, 1, 0)).normalize().scale(width);
+        Vec3 side = axis.cross(Math.abs(axis.y) > 0.95 ? new Vec3(1, 0, 0) : new Vec3(0, 1, 0)).normalize()
+                .scale(width);
         strip(pose, out, a, b, side, color, alpha);
         strip(pose, out, a, b, axis.cross(side), color, alpha);
     }

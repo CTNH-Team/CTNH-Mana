@@ -18,7 +18,7 @@ public abstract class RuinWaterSpriteCacheMixin {
 
     @Inject(method = "getSprites", at = @At("RETURN"))
     private void ctnhmana$water(BlockAndTintGetter level, BlockPos pos, FluidState state,
-                                       CallbackInfoReturnable<TextureAtlasSprite[]> cir) {
+                                CallbackInfoReturnable<TextureAtlasSprite[]> cir) {
         RuinWater.apply(state, cir.getReturnValue());
     }
 }

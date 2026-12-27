@@ -47,17 +47,19 @@ import static wayoftime.bloodmagic.common.item.BloodMagicItems.HELLFORGED_BLOCK;
 public class ManaMachineRecipes {
 
     public static void init(Consumer<FinishedRecipe> provider) {
-        GTRecipeTypes.ASSEMBLER_RECIPES.recipeBuilder("gaia_reactor")// 盖亚反应器
-                .inputItems(gaiaIngot, 4)
-                .inputItems(CASING_STEEL_SOLID.asItem(), 4)
-                .inputItems(EMITTER_MV, 2)
-                .inputItems(ChemicalHelper.get(screw, TerraSteel))
-                .inputItems(manaDiamond)
-                .inputFluids(Polyethylene.getFluid(288))
-                .outputItems(GAIA_REACTOR)
-                .EUt(120)
-                .duration(200)
-                .save(provider);
+        if (GaiaReactorRecipes.ENABLED) {
+            GTRecipeTypes.ASSEMBLER_RECIPES.recipeBuilder("gaia_reactor")
+                    .inputItems(gaiaIngot, 4)
+                    .inputItems(CASING_STEEL_SOLID.asItem(), 4)
+                    .inputItems(EMITTER_MV, 2)
+                    .inputItems(ChemicalHelper.get(screw, TerraSteel))
+                    .inputItems(manaDiamond)
+                    .inputFluids(Polyethylene.getFluid(288))
+                    .outputItems(GAIA_REACTOR)
+                    .EUt(120)
+                    .duration(200)
+                    .save(provider);
+        }
         GTRecipeTypes.ASSEMBLER_RECIPES.recipeBuilder("industrial_petal_apothecary")// 工业花药台
                 .inputItems(LIVING_ROCK_CASING.asItem(), 8)
                 .inputItems(PURE_MAGIC_CALCULATE_CORE.asItem(), 1)
@@ -446,7 +448,7 @@ public class ManaMachineRecipes {
                 .save(provider);
         GTRecipeTypes.ASSEMBLY_LINE_RECIPES.recipeBuilder("ahcc_assembly_line")
                 .inputItems(MANA_REACTOR.asStack(4))
-                .inputItems(GAIA_REACTOR.asStack(4))
+                .inputItems((GaiaReactorRecipes.ENABLED ? GAIA_REACTOR : RUNIC_LOOM).asStack(4))
                 .inputItems(MACHINE_CASING_LuV.asStack(1))
                 .inputItems(TERRA_STEEL_FRAME.asStack(16))
                 .inputItems(CustomTags.ZPM_CIRCUITS, 32)

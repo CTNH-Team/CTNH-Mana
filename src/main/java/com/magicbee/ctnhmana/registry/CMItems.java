@@ -13,14 +13,22 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.food.Foods;
 import net.minecraft.world.item.HoneyBottleItem;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.Items;
+import net.minecraft.world.item.ItemNameBlockItem;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.MobBucketItem;
-import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.item.Rarity;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.material.Fluids;
 import net.minecraftforge.client.model.generators.ModelFile;
 import net.minecraftforge.common.ForgeSpawnEggItem;
 import net.minecraftforge.fluids.FluidStack;
@@ -38,6 +46,7 @@ import com.magicbee.ctnhmana.common.item.dungeon.PerfectMineKeyItem;
 import com.magicbee.ctnhmana.common.item.equipment.ArcaneWandItem;
 import com.magicbee.ctnhmana.common.item.equipment.CompressionOrbItem;
 import com.magicbee.ctnhmana.common.item.equipment.KoishiEyeItem;
+import com.magicbee.ctnhmana.common.item.equipment.PrescientEyeItem;
 import com.magicbee.ctnhmana.common.item.equipment.SaberWandItem;
 import com.magicbee.ctnhmana.common.item.equipment.ShroudTerminalItem;
 import com.magicbee.ctnhmana.common.item.equipment.SkyDestroyerItem;
@@ -82,19 +91,64 @@ public class CMItems {
                 .lang("Bucket of Rainbow Fish")
                 .register();
 
+        FADED_DOUGH = REGISTRATE.item("faded_dough", CMItems::fadedDough)
+                .cnlang("褪色面团").lang("Faded Dough")
+                .properties(p -> p.food(new FoodProperties.Builder()
+                        .nutrition(2).saturationMod(0.1F).alwaysEat().build()))
+                .register();
+        SUPREME_BEE_CAKE = REGISTRATE.item("supreme_bee_cake", Item::new)
+                .cnlang("究极无敌至尊大蜜蜂蛋糕").lang("Ultimate Invincible Supreme Giant Bee Cake")
+                .properties(p -> p.food(new FoodProperties.Builder().nutrition(66).saturationMod(0.1F).build()))
+                .register();
+        MIRACLE_PRESERVES = REGISTRATE.item("miracle_preserves", CMItems::miraclePreserves)
+                .cnlang("双拼奇迹蜜饯").lang("Miracle Berry Duo Preserves")
+                .properties(p -> p.stacksTo(16).craftRemainder(Items.GLASS_BOTTLE)
+                        .food(new FoodProperties.Builder().nutrition(6).saturationMod(0.3F)
+                                .effect(() -> new MobEffectInstance(MobEffects.REGENERATION, 600, 1), 1.0F)
+                                .effect(() -> new MobEffectInstance(CMMobEffects.REALITY_DISSOCIATION.get(),
+                                        600, 1, true, true), 1.0F)
+                                .build()))
+                .register();
+        COLLAPSE_LAYER_PANCAKE = REGISTRATE.item("collapse_layer_pancake", Item::new)
+                .cnlang("坍缩千层饼").lang("Collapse Layered Pancake")
+                .properties(p -> p.food(new FoodProperties.Builder()
+                        .nutrition(77).saturationMod(0.1F)
+                        .effect(() -> new MobEffectInstance(MobEffects.SATURATION, 120 * 20), 1.0F)
+                        .effect(() -> new MobEffectInstance(CMMobEffects.COLLAPSE.get(), 60 * 20), 1.0F)
+                        .build()))
+                .register();
+        IRIDESCENT_CANDY = REGISTRATE.item("iridescent_candy", CMItems::iridescentCandy)
+                .cnlang("虹彩跳跳糖").lang("Iridescent Popping Candy")
+                .properties(p -> p.food(new FoodProperties.Builder()
+                        .nutrition(1).saturationMod(0.1F)
+                        .effect(() -> new MobEffectInstance(MobEffects.REGENERATION, 30 * 20, 0), 1.0F)
+                        .effect(() -> new MobEffectInstance(MobEffects.JUMP, 5 * 20, 9), 1.0F)
+                        .build()))
+                .register();
+        FADED_WHEAT = REGISTRATE.item("faded_wheat", Item::new)
+                .cnlang("褪色麦").lang("Faded Wheat")
+                .register();
+        FADED_SEEDS = REGISTRATE.item("faded_seeds", p -> new ItemNameBlockItem(CMBlocks.FADED_WHEAT_CROP.get(), p))
+                .cnlang("褪色种子").lang("Faded Seeds")
+                .register();
+
+        var shroudFruit = new FoodProperties.Builder()
+                .nutrition(Foods.GLOW_BERRIES.getNutrition()).saturationMod(Foods.GLOW_BERRIES.getSaturationModifier())
+                .effect(() -> new MobEffectInstance(CMMobEffects.COLLAPSE.get(), 100), 1.0F)
+                .effect(() -> new MobEffectInstance(CMMobEffects.ShroudGazing.get(), 100), 1.0F)
+                .build();
         COLLAPSE_BERRIES = REGISTRATE.item("collapse_berries", Item::new)
                 .cnlang("坍缩浆果").lang("Collapse Berries")
-                .properties(p -> p.food(Foods.GLOW_BERRIES))
+                .properties(p -> p.food(shroudFruit))
                 .register();
 
         SHROUD_CACTUS_FRUIT = REGISTRATE.item("shroud_cactus_fruit", Item::new)
                 .cnlang("虚境仙人果").lang("Shroud Cactus Fruit")
-                .properties(p -> p.food(Foods.GLOW_BERRIES))
+                .properties(p -> p.food(shroudFruit))
                 .register();
         FADED_ALOE = REGISTRATE.item("faded_aloe", Item::new)
                 .cnlang("褪色芦荟").lang("Faded Aloe")
                 .properties(p -> p.food(Foods.GLOW_BERRIES))
-                .model((ctx, provider) -> provider.generated(ctx, CTNHMana.id("block/ruin_elven_aloe")))
                 .register();
         ABYSSAL_MANA_HONEY = REGISTRATE.item("abyssal_mana_honey", HoneyBottleItem::new)
                 .cnlang("深渊魔蜜").lang("Abyssal Mana Honey")
@@ -270,6 +324,14 @@ public class CMItems {
                 .lang("Spire Conversion Efficiency Rune (Omega)")
                 .register();
 
+        PRESCIENT_EYE = REGISTRATE
+                .item("prescient_eye", PrescientEyeItem::new)
+                .cnlang("预知的第三只眼")
+                .lang("Prescient Third Eye")
+                .properties(props -> props.rarity(Rarity.EPIC).stacksTo(1))
+                .tag(accessory("body"))
+                .model((ctx, provider) -> {})
+                .register();
         KOISHI_EYE = REGISTRATE
                 .item("koishi_eye", KoishiEyeItem::new)
                 .cnlang("§9紧闭的第三只眼")
@@ -616,6 +678,60 @@ public class CMItems {
     public static ItemEntry<ComponentItem> ZENITH_STAR;
     public static ItemEntry<ForgeSpawnEggItem> PIXIE_SPAWN_EGG;
     public static ItemEntry<ForgeSpawnEggItem> MANA_BEE_SPAWN_EGG;
+    public static ItemEntry<Item> FADED_DOUGH;
+    public static ItemEntry<Item> SUPREME_BEE_CAKE;
+
+    private static Item fadedDough(Item.Properties properties) {
+        return new Item(properties) {
+
+            @Override
+            public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity eater) {
+                // 使用牛奶作为 Forge 的治愈物判据，尊重其他模组设置的不可清除效果。
+                if (!level.isClientSide) eater.curePotionEffects(Items.MILK_BUCKET.getDefaultInstance());
+                return super.finishUsingItem(stack, level, eater);
+            }
+        };
+    }
+
+    public static ItemEntry<Item> MIRACLE_PRESERVES;
+
+    private static Item miraclePreserves(Item.Properties properties) {
+        return new Item(properties) {
+
+            @Override
+            public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity eater) {
+                var remaining = super.finishUsingItem(stack, level, eater);
+                if (eater instanceof Player player && player.getAbilities().instabuild) return remaining;
+                var bottle = new ItemStack(Items.GLASS_BOTTLE);
+                if (remaining.isEmpty()) return bottle;
+                if (!level.isClientSide && eater instanceof Player player && !player.getInventory().add(bottle)) {
+                    player.drop(bottle, false);
+                }
+                return remaining;
+            }
+        };
+    }
+
+    public static ItemEntry<Item> COLLAPSE_LAYER_PANCAKE;
+    public static ItemEntry<Item> IRIDESCENT_CANDY;
+
+    @CN("跳起来！")
+    @EN("Jump!")
+    public static Lang iridescentCandyHint;
+
+    private static Item iridescentCandy(Item.Properties properties) {
+        return new Item(properties) {
+
+            @Override
+            public void appendHoverText(ItemStack stack, Level level, List<Component> tooltip, TooltipFlag flag) {
+                tooltip.add(
+                        iridescentCandyHint.translate().withStyle(style -> style.withColor(0xFF99CC).withItalic(true)));
+            }
+        };
+    }
+
+    public static ItemEntry<Item> FADED_WHEAT;
+    public static ItemEntry<ItemNameBlockItem> FADED_SEEDS;
     public static ItemEntry<Item> COLLAPSE_BERRIES;
     public static ItemEntry<Item> SHROUD_CACTUS_FRUIT;
     public static ItemEntry<Item> FADED_ALOE;
@@ -648,6 +764,7 @@ public class CMItems {
     public static ItemEntry<SpireUpgradeRuneItem> UPGRADE_RUNE_TRANSLOCATION_3;
     public static ItemEntry<SpireUpgradeRuneItem> UPGRADE_RUNE_OMEGA;
     public static ItemEntry<KoishiEyeItem> KOISHI_EYE;
+    public static ItemEntry<PrescientEyeItem> PRESCIENT_EYE;
     public static ItemEntry<YurikoRingItem> YURIKO_RING;
     public static ItemEntry<ComponentItem> BLOODY_NANO_PROCESSOR_MAINFRAME;
     public static ItemEntry<ComponentItem> MIXIN_WILL_PROCESSOR_MAINFRAME;

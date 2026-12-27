@@ -59,11 +59,42 @@ public class CMKeyBindings {
     public static final KeyMapping SELECT_ARCANE_SKILL = new KeyMapping(SELECT_SKILL_KEY,
             WAND_CONTEXT, InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_V, CATEGORY);
 
+    @Key("key.ctnhmana.eye.sight")
+    @CN("预知的第三只眼 · 矿石与生物透视")
+    @EN("Prescient Eye · Ore and creature vision")
+    public static Lang sight;
+    @Key("key.ctnhmana.eye.ore")
+    @CN("预知的第三只眼 · 探矿视野")
+    @EN("Prescient Eye · Ore survey")
+    public static Lang ore;
+    @Key("key.ctnhmana.eye.aura")
+    @CN("预知的第三只眼 · 光环指示视野")
+    @EN("Prescient Eye · Aura survey")
+    public static Lang aura;
+    @Key("key.ctnhmana.eye.fluid")
+    @CN("预知的第三只眼 · 流体矿脉视野")
+    @EN("Prescient Eye · Fluid survey")
+    public static Lang fluid;
+
+    public static final KeyMapping EYE_SIGHT = eyeKey("sight", GLFW.GLFW_KEY_V);
+    public static final KeyMapping EYE_ORE = eyeKey("ore", GLFW.GLFW_KEY_B);
+    public static final KeyMapping EYE_AURA = eyeKey("aura", GLFW.GLFW_KEY_N);
+    public static final KeyMapping EYE_FLUID = eyeKey("fluid", GLFW.GLFW_KEY_M);
+
+    private static KeyMapping eyeKey(String name, int key) {
+        return new KeyMapping("key.ctnhmana.eye." + name, net.minecraftforge.client.settings.KeyConflictContext.IN_GAME,
+                InputConstants.Type.KEYSYM, key, CATEGORY);
+    }
+
     @SubscribeEvent
     public static void registerKeyBindings(RegisterKeyMappingsEvent event) {
         event.register(FORTUNA);
         event.register(OPEN_CADUCEUS);
         event.register(CONFIGURE_ARCANE_WAND);
         event.register(SELECT_ARCANE_SKILL);
+        event.register(EYE_SIGHT);
+        event.register(EYE_ORE);
+        event.register(EYE_AURA);
+        event.register(EYE_FLUID);
     }
 }

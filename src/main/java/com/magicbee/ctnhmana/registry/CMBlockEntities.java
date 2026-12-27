@@ -12,6 +12,7 @@ import com.magicbee.ctnhmana.common.blockentity.WitherAconiteTrapBlockEntity;
 import com.magicbee.ctnhmana.common.blockentity.flower.AnattaLotusBlockEntity;
 import com.magicbee.ctnhmana.common.blockentity.flower.BlackVeinMarigoldBlockEntity;
 import com.magicbee.ctnhmana.common.blockentity.flower.BloodAntiarisBlockEntity;
+import com.magicbee.ctnhmana.common.blockentity.flower.ConcertoRoseBlockEntity;
 import com.magicbee.ctnhmana.common.blockentity.flower.DemonFlytrapBlockEntity;
 import com.magicbee.ctnhmana.common.blockentity.flower.GenethistleBlockEntity;
 import com.magicbee.ctnhmana.common.blockentity.flower.ParaRosiaBlockEntity;
@@ -50,6 +51,11 @@ public class CMBlockEntities {
     public static final BlockEntityEntry<ElvenPlateBlockEntity> ELVEN_PLATE = REGISTRATE
             .blockEntity("elven_plate", ElvenPlateBlockEntity::new)
             .validBlock(CMBlocks.ELVEN_PLATE)
+            .register();
+
+    public static final BlockEntityEntry<ConcertoRoseBlockEntity> CONCERTO_ROSE = REGISTRATE
+            .blockEntity("concerto_rose", ConcertoRoseBlockEntity::new)
+            .validBlocks(CMBlocks.CONCERTO_ROSE)
             .register();
 
     public static BlockEntityEntry<DemonFlytrapBlockEntity> DEMON_FLYTRAP = REGISTRATE

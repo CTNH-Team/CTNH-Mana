@@ -17,7 +17,8 @@ public abstract class FlowerDecayMixin {
 
     // 水绣球与额外植物学被动花先销毁自己，再尝试放置枯枝。只保护当前花本身所在的坐标。
     @Inject(method = "destroyBlock(Lnet/minecraft/core/BlockPos;ZLnet/minecraft/world/entity/Entity;I)Z",
-            at = @At("HEAD"), cancellable = true)
+            at = @At("HEAD"),
+            cancellable = true)
     private void ctnhmana$flowerDecay(BlockPos pos, boolean drops, Entity actor, int depth,
                                       CallbackInfoReturnable<Boolean> cir) {
         if (drops || actor != null) return;

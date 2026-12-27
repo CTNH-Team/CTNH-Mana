@@ -1,15 +1,16 @@
 package com.magicbee.ctnhmana.common.blocks;
 
+import com.gregtechceu.gtceu.api.machine.MetaMachine;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -18,13 +19,13 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 import com.magicbee.ctnhmana.common.blockentity.ElementRelayBlockEntity;
 import com.magicbee.ctnhmana.common.multiblock.ElementRitualAltar;
-import com.gregtechceu.gtceu.api.machine.MetaMachine;
 import com.magicbee.ctnhmana.registry.CMBlockEntities;
 import org.jetbrains.annotations.Nullable;
 import vazkii.botania.common.item.WandOfTheForestItem;
@@ -47,7 +48,8 @@ public class ElementRelayBlock extends Block implements EntityBlock {
 
     @Override
     @Nullable
-    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
+    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state,
+                                                                  BlockEntityType<T> type) {
         if (level.isClientSide || type != CMBlockEntities.ELEMENT_RELAY.get()) return null;
         return (world, pos, block, entity) -> {
             if (world.getGameTime() % 5 == 0 && entity instanceof ElementRelayBlockEntity relay) relay.transfer();
@@ -72,7 +74,8 @@ public class ElementRelayBlock extends Block implements EntityBlock {
             return FlowerBoxBlock.useBindingWand(level, pos, player, hand, hit);
         }
         if (player.isShiftKeyDown() || !player.getItemInHand(hand).isEmpty() ||
-                !(level.getBlockEntity(pos) instanceof ElementRelayBlockEntity relay)) return InteractionResult.PASS;
+                !(level.getBlockEntity(pos) instanceof ElementRelayBlockEntity relay))
+            return InteractionResult.PASS;
         if (!level.isClientSide) {
             relay.cycleFilter();
             player.displayClientMessage(ElementRelayBlockEntity.status(relay.element(), relay.stored()), true);

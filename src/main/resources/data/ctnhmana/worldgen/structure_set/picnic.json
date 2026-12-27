@@ -1,0 +1,11 @@
+{
+  "structures": [
+    {
+      "structure": "ctnhmana:picnic",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "ctnhmana:picnic"
+  }
+}

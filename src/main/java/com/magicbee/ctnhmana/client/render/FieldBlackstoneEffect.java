@@ -74,8 +74,9 @@ public final class FieldBlackstoneEffect {
         long key = chunk.getPos().toLong();
         STONES.remove(key);
         // findBlocks 先检查区段调色板，没有立场黑石的区段直接跳过。
-        chunk.findBlocks(FieldBlackstoneEffect::isStone, (pos, state) ->
-                STONES.computeIfAbsent(key, ignored -> new StoneChunk()).positions.add(pos.immutable()));
+        chunk.findBlocks(FieldBlackstoneEffect::isStone,
+                (pos, state) -> STONES.computeIfAbsent(key, ignored -> new StoneChunk()).positions
+                        .add(pos.immutable()));
     }
 
     @SubscribeEvent
@@ -119,7 +120,8 @@ public final class FieldBlackstoneEffect {
             int z0 = ChunkPos.getZ(entry.getKey()) << 4;
             var level = event.getCamera().getEntity().level();
             if (!event.getFrustum().isVisible(new AABB(x0, level.getMinBuildHeight(), z0,
-                    x0 + 16, level.getMaxBuildHeight(), z0 + 16))) continue;
+                    x0 + 16, level.getMaxBuildHeight(), z0 + 16)))
+                continue;
             for (var box : entry.getValue().boxes()) {
                 if (!event.getFrustum().isVisible(box)) continue;
                 if (!started) {

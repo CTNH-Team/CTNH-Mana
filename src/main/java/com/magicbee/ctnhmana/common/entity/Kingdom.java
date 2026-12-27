@@ -87,7 +87,8 @@ public class Kingdom extends Entity {
                 center.getX() + radius + 1, level.getMaxBuildHeight(), center.getZ() + radius + 1);
         for (var mob : level.getEntitiesOfClass(LivingEntity.class, box)) {
             if (!mob.isAlive() || mob instanceof Cresson || mob.isSpectator() ||
-                    !covers(center, radius, mob.blockPosition())) continue;
+                    !covers(center, radius, mob.blockPosition()))
+                continue;
             if (ShroudEntityEvents.isShroud(mob)) {
                 EMPOWERED.merge(mob, Math.min(until, now + 6), Math::max);
                 var speed = mob.getAttribute(Attributes.MOVEMENT_SPEED);

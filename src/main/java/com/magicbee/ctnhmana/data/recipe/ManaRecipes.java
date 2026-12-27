@@ -12,8 +12,13 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 
+import com.magicbee.ctnhmana.CTNHMana;
 import com.magicbee.ctnhmana.registry.CMItems;
 import com.magicbee.ctnhmana.registry.CMMaterials;
+import com.simibubi.create.content.kinetics.deployer.DeployerApplicationRecipe;
+import com.simibubi.create.content.kinetics.press.PressingRecipe;
+import com.simibubi.create.content.kinetics.saw.CuttingRecipe;
+import com.simibubi.create.content.processing.sequenced.SequencedAssemblyRecipeBuilder;
 import vazkii.botania.common.block.BotaniaBlocks;
 import vazkii.botania.common.item.BotaniaItems;
 import wayoftime.bloodmagic.common.block.BloodMagicBlocks;
@@ -30,6 +35,17 @@ import static vazkii.botania.common.item.BotaniaItems.dragonstone;
 public class ManaRecipes {
 
     public static void init(Consumer<FinishedRecipe> provider) {
+        // 每项独立判定，电压等级不提高出率。
+        GTRecipeTypes.CENTRIFUGE_RECIPES.recipeBuilder("rainbow_oilsands_dust_separation")
+                .inputItems(dust, RainbowOilsands)
+                .chancedOutput(IRIDESCENT_SAND.asStack(64), 7500, 0)
+                .chancedOutput(GTMaterials.OilHeavy.getFluid(1000), 2500, 0)
+                .chancedOutput(GTMaterials.OilLight.getFluid(1000), 2500, 0)
+                .chancedOutput(GTMaterials.Naphtha.getFluid(1000), 2500, 0)
+                .chancedOutput(CMMaterials.Mana.getFluid(25), 2500, 0)
+                .chancedOutput(GTMaterials.Diesel.getFluid(250), 500, 0)
+                .duration(200).EUt(30).save(provider);
+
         VanillaRecipeHelper.addShapedRecipe(// 产物：符文载体
                 provider, "rune_carrier_block_recipe_one",
                 RUNE_CARRIER_BLOCK.asStack(),
@@ -511,11 +527,24 @@ public class ManaRecipes {
                 .save(provider);
         GTRecipeTypes.CUTTER_RECIPES.recipeBuilder("empty_rune")
                 .inputItems(BotaniaBlocks.livingrock.asItem(), 16)
-                .inputFluids(CMMaterials.Mana, 100)
+                .inputFluids(GTMaterials.Water, 100)
                 .outputItems(CMItems.EMPTY_RUNE, 4)
-                .duration(200)
+                .duration(100)
                 .EUt(8)
                 .save(provider);
+
+        // 活石本身作为过渡物，Create 用 SequencedAssembly 标签区分步骤和未加工的活石。
+        var rock = BotaniaBlocks.livingrock;
+        new SequencedAssemblyRecipeBuilder(CTNHMana.id("blank_rune"))
+                .require(rock)
+                .transitionTo(rock)
+                .addStep(CuttingRecipe::new, step -> step.duration(50))
+                .addStep(PressingRecipe::new, step -> step)
+                .addStep(CuttingRecipe::new, step -> step.duration(50))
+                .addStep(DeployerApplicationRecipe::new, step -> step.require(rock))
+                .loops(2)
+                .addOutput(CMItems.EMPTY_RUNE.get(), 1)
+                .build(provider);
         VanillaRecipeHelper.addShapedRecipe(
                 provider, "caduceus", new ItemStack(CMItems.CADUCEUS),
                 "ACA",

@@ -19,7 +19,8 @@ public abstract class GlimmeringWaterMixin {
 
     // 按世界坐标给水面铺连续的青、蓝、紫、粉色光带。区块网格重建时颜色保持稳定。
     @Inject(method = "getAverageWaterColor", at = @At("RETURN"), cancellable = true)
-    private static void ctnhmana$iridescence(BlockAndTintGetter view, BlockPos pos, CallbackInfoReturnable<Integer> cir) {
+    private static void ctnhmana$iridescence(BlockAndTintGetter view, BlockPos pos,
+                                             CallbackInfoReturnable<Integer> cir) {
         var level = Minecraft.getInstance().level;
         if (level == null || !level.dimension().equals(Alfheim.LEVEL)) return;
         // 毁灭季不叠加湖区虹彩，紫色来自不透明水纹与底色相乘。

@@ -80,7 +80,8 @@ final class BattlefieldRuinsFeature extends Feature<NoneFeatureConfiguration> {
         var soil = level.getBlockState(pos);
         if (!level.getBiome(pos).is(Alfheim.BURIAL_WILDS) ||
                 !(soil.is(CMBlocks.WITHERED_ELVEN_GRASS_BLOCK.get()) ||
-                        soil.is(CMBlocks.ERODED_ELVEN_GRASS_BLOCK.get()))) return null;
+                        soil.is(CMBlocks.ERODED_ELVEN_GRASS_BLOCK.get())))
+            return null;
         return pos;
     }
 
@@ -133,7 +134,8 @@ final class BattlefieldRuinsFeature extends Feature<NoneFeatureConfiguration> {
         var left = ground(level, site.x() - arm.getStepX(), site.z() - arm.getStepZ());
         var right = ground(level, site.x() + arm.getStepX(), site.z() + arm.getStepZ());
         if (left == null || right == null) return false;
-        var frame = GTMaterialBlocks.MATERIAL_BLOCKS.get(TagPrefix.frameGt, GTMaterials.Steel).get().defaultBlockState();
+        var frame = GTMaterialBlocks.MATERIAL_BLOCKS.get(TagPrefix.frameGt, GTMaterials.Steel).get()
+                .defaultBlockState();
         var broken = CMBlocks.DAMAGED_ORICHALCOS_FRAME.get().defaultBlockState();
         int height = 9 + random.nextInt(5);
         // 双柱塔身，一侧横担断落。残存的绝缘子下悬着断线。

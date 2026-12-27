@@ -12,8 +12,8 @@ import com.magicbee.ctnhmana.client.render.CollapserRenderer;
 import com.magicbee.ctnhmana.client.render.CressonRenderer;
 import com.magicbee.ctnhmana.client.render.DeltaSparkRenderer;
 import com.magicbee.ctnhmana.client.render.GiantBeeRenderer;
-import com.magicbee.ctnhmana.client.render.ManaBeeRenderer;
 import com.magicbee.ctnhmana.client.render.MaliciousThermalilyProjectileRenderer;
+import com.magicbee.ctnhmana.client.render.ManaBeeRenderer;
 import com.magicbee.ctnhmana.client.render.NullBodyRenderer;
 import com.magicbee.ctnhmana.client.render.OmegaSparkRenderer;
 import com.magicbee.ctnhmana.client.render.PixieRenderer;
@@ -27,8 +27,8 @@ import com.magicbee.ctnhmana.common.entity.Collapse;
 import com.magicbee.ctnhmana.common.entity.Collapser;
 import com.magicbee.ctnhmana.common.entity.Cresson;
 import com.magicbee.ctnhmana.common.entity.DeltaSpark;
-import com.magicbee.ctnhmana.common.entity.Kingdom;
 import com.magicbee.ctnhmana.common.entity.GiantBee;
+import com.magicbee.ctnhmana.common.entity.Kingdom;
 import com.magicbee.ctnhmana.common.entity.ManaBee;
 import com.magicbee.ctnhmana.common.entity.NullBody;
 import com.magicbee.ctnhmana.common.entity.OmegaSpark;
@@ -86,7 +86,8 @@ public class CMEntities {
             .entity("cresson", Cresson::new, MobCategory.MONSTER)
             .cnlang("无垠回荡克雷松")
             .lang("Cresson, the Boundless Echo")
-            .properties(props -> props.sized(Cresson.SIZE, Cresson.SIZE).fireImmune().setTrackingRange(12).setUpdateInterval(1))
+            .properties(props -> props.sized(Cresson.SIZE, Cresson.SIZE).fireImmune().setTrackingRange(12)
+                    .setUpdateInterval(1))
             .attributes(Cresson::createAttributes)
             .loot((tables, type) -> tables.add(type, LootTable.lootTable()))
             .renderer(() -> CressonRenderer::new)

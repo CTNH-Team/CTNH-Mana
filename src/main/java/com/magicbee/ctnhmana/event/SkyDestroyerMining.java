@@ -66,11 +66,13 @@ public final class SkyDestroyerMining {
                 return;
             }
             BlockPos pos = job.positions.next().immutable();
-            if (pos.equals(job.center) || !level.hasChunkAt(pos) || !level.getWorldBorder().isWithinBounds(pos)) continue;
+            if (pos.equals(job.center) || !level.hasChunkAt(pos) || !level.getWorldBorder().isWithinBounds(pos))
+                continue;
             BlockState state = level.getBlockState(pos);
             if (!state.is(BlockTags.MINEABLE_WITH_PICKAXE) || state.hasBlockEntity() ||
                     state.getDestroySpeed(level, pos) < 0 || !job.tool.isCorrectToolForDrops(state) ||
-                    !level.mayInteract(player, pos)) continue;
+                    !level.mayInteract(player, pos))
+                continue;
             player.gameMode.destroyBlock(pos);
         }
         if (!job.positions.hasNext()) JOBS.remove(player);

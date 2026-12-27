@@ -19,16 +19,20 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.food.Foods;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.DoubleHighBlockItem;
+import net.minecraft.world.item.ItemNameBlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.PlaceOnWaterBlockItem;
 import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.BushBlock;
 import net.minecraft.world.level.block.ButtonBlock;
 import net.minecraft.world.level.block.CactusBlock;
 import net.minecraft.world.level.block.CaveVines;
+import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.DoublePlantBlock;
 import net.minecraft.world.level.block.FenceBlock;
@@ -59,6 +63,8 @@ import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
+import net.minecraft.world.level.storage.loot.functions.ApplyBonusCount;
+import net.minecraft.world.level.storage.loot.functions.ApplyExplosionDecay;
 import net.minecraft.world.level.storage.loot.predicates.ExplosionCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -70,23 +76,23 @@ import net.minecraftforge.common.ToolActions;
 
 import com.magicbee.ctnhmana.CTNHMana;
 import com.magicbee.ctnhmana.common.blocks.CoilType;
+import com.magicbee.ctnhmana.common.blocks.DoubleWaterPlantBlock;
 import com.magicbee.ctnhmana.common.blocks.DreamSaplingBlock;
 import com.magicbee.ctnhmana.common.blocks.ElementRelayBlock;
 import com.magicbee.ctnhmana.common.blocks.ElvenBerriesBlock;
 import com.magicbee.ctnhmana.common.blocks.ElvenPlateBlock;
-import com.magicbee.ctnhmana.common.blocks.DoubleWaterPlantBlock;
 import com.magicbee.ctnhmana.common.blocks.FlowerBoxBlock;
 import com.magicbee.ctnhmana.common.blocks.ForgottenLanternBlock;
 import com.magicbee.ctnhmana.common.blocks.FrameBlock;
 import com.magicbee.ctnhmana.common.blocks.GlimmerGrassBlock;
-import com.magicbee.ctnhmana.common.blocks.IridescentClusterBlock;
 import com.magicbee.ctnhmana.common.blocks.GlowingWorldLeavesBlock;
+import com.magicbee.ctnhmana.common.blocks.IridescentClusterBlock;
 import com.magicbee.ctnhmana.common.blocks.ManaHiveBlock;
 import com.magicbee.ctnhmana.common.blocks.PixieHomeBlock;
 import com.magicbee.ctnhmana.common.blocks.PsionicPowerTriggerBlock;
+import com.magicbee.ctnhmana.common.blocks.RitualCrownBlock;
 import com.magicbee.ctnhmana.common.blocks.RuneBlock;
 import com.magicbee.ctnhmana.common.blocks.RuneStandBlock;
-import com.magicbee.ctnhmana.common.blocks.RitualCrownBlock;
 import com.magicbee.ctnhmana.common.blocks.WitherAconiteTrapBlock;
 import com.magicbee.ctnhmana.common.event.DestructionSeason;
 import com.magicbee.ctnhmana.common.item.TooltipsBlockItem;
@@ -113,10 +119,10 @@ public class CMBlocks {
 
     private static void crossModel(DataGenContext<Block, ? extends Block> ctx, RegistrateBlockstateProvider provider,
                                    String layer) {
-        provider.simpleBlock(ctx.getEntry(), provider.models().cross(ctx.getName(), provider.blockTexture(ctx.getEntry()))
-                .renderType(layer));
+        provider.simpleBlock(ctx.getEntry(),
+                provider.models().cross(ctx.getName(), provider.blockTexture(ctx.getEntry()))
+                        .renderType(layer));
     }
-
 
     public static BlockEntry<RuneBlock> createRuneBlock(String name, String cnName, ResourceLocation texture) {
         return createRuneBlock(name, cnName, RuneBlock::new, texture, () -> Blocks.IRON_BLOCK,
@@ -267,7 +273,8 @@ public class CMBlocks {
             .loot((table, block) -> table.add(block, ManaHiveBlock.drops(block)))
             .tag(BlockTags.MINEABLE_WITH_AXE, BlockTags.BEEHIVES)
             .item().model((ctx, provider) -> provider.withExistingParent(ctx.getName(),
-                    CTNHMana.id("block/mana_hive"))).build().register();
+                    CTNHMana.id("block/mana_hive")))
+            .build().register();
 
     public static final BlockEntry<PixieHomeBlock> PIXIE_HOME = REGISTRATE
             .block("pixie_home", PixieHomeBlock::new)
@@ -279,7 +286,8 @@ public class CMBlocks {
                     .getExistingFile(CTNHMana.id("block/pixie_home"))))
             .tag(BlockTags.MINEABLE_WITH_AXE)
             .item().model((ctx, provider) -> provider.withExistingParent(ctx.getName(),
-                    CTNHMana.id("block/pixie_home"))).build().register();
+                    CTNHMana.id("block/pixie_home")))
+            .build().register();
 
     public static final BlockEntry<PixieHomeBlock> SAND_PIXIE_HOME = REGISTRATE
             .block("sand_pixie_home", p -> new PixieHomeBlock(p, true))
@@ -290,7 +298,8 @@ public class CMBlocks {
                     .getExistingFile(CTNHMana.id("block/sand_pixie_home"))))
             .tag(BlockTags.MINEABLE_WITH_AXE)
             .item().model((ctx, provider) -> provider.withExistingParent(ctx.getName(),
-                    CTNHMana.id("block/sand_pixie_home"))).build().register();
+                    CTNHMana.id("block/sand_pixie_home")))
+            .build().register();
 
     public static final BlockEntry<ElvenBerriesBlock> ELVEN_BERRIES = REGISTRATE
             .block("elven_berries", ElvenBerriesBlock::new)
@@ -321,7 +330,8 @@ public class CMBlocks {
         for (boolean ripe : new boolean[] { false, true }) {
             String model = ripe ? name + "_ripe" : name;
             variants.partialState().with(CaveVines.BERRIES, ripe).modelForState()
-                    .modelFile(provider.models().cross(model, CTNHMana.id("block/" + model)).renderType(CUTOUT)).addModel();
+                    .modelFile(provider.models().cross(model, CTNHMana.id("block/" + model)).renderType(CUTOUT))
+                    .addModel();
         }
     }
 
@@ -330,7 +340,8 @@ public class CMBlocks {
                 .add(LootItem.lootTableItem(ELVEN_BERRIES.get()))
                 .when(ExplosionCondition.survivesExplosion())
                 .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(block)
-                        .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(CaveVines.BERRIES, true))));
+                        .setProperties(
+                                StatePropertiesPredicate.Builder.properties().hasProperty(CaveVines.BERRIES, true))));
     }
 
     public static final BlockEntry<BushBlock> RAINBOW_PETALS = REGISTRATE
@@ -353,6 +364,49 @@ public class CMBlocks {
                 return shape;
             }
         };
+    }
+
+    public static final BlockEntry<CropBlock> FADED_WHEAT_CROP = REGISTRATE
+            .block("faded_wheat_crop", CMBlocks::fadedWheat)
+            .cnlang("褪色麦").lang("Faded Wheat")
+            .initialProperties(() -> Blocks.WHEAT)
+            .properties(p -> p.randomTicks().noCollission().instabreak())
+            .tag(BlockTags.CROPS)
+            .blockstate((ctx, provider) -> {
+                var variants = provider.getVariantBuilder(ctx.get());
+                for (int age : CropBlock.AGE.getPossibleValues()) {
+                    String name = "faded_wheat_stage" + age;
+                    var model = provider.models().withExistingParent(name, provider.mcLoc("block/crop"))
+                            .texture("crop", CTNHMana.id("block/" + name)).renderType(CUTOUT);
+                    variants.partialState().with(CropBlock.AGE, age).modelForState().modelFile(model).addModel();
+                }
+            })
+            .loot((table, crop) -> table.add(crop, fadedWheatDrops(crop)))
+            .register();
+
+    private static CropBlock fadedWheat(BlockBehaviour.Properties properties) {
+        return new CropBlock(properties) {
+
+            @Override
+            protected ItemLike getBaseSeedId() {
+                return CMItems.FADED_SEEDS.get();
+            }
+        };
+    }
+
+    // 未成熟时只返还种子。成熟时收获一份褪色麦，额外种子沿用小麦的时运计算。
+    private static LootTable.Builder fadedWheatDrops(CropBlock crop) {
+        var ripe = LootItemBlockStatePropertyCondition.hasBlockStateProperties(crop)
+                .setProperties(
+                        StatePropertiesPredicate.Builder.properties().hasProperty(CropBlock.AGE, crop.getMaxAge()));
+        var seeds = CMItems.FADED_SEEDS.get();
+        return LootTable.lootTable()
+                .withPool(LootPool.lootPool().add(LootItem.lootTableItem(CMItems.FADED_WHEAT.get())
+                        .when(ripe).otherwise(LootItem.lootTableItem(seeds))))
+                .withPool(LootPool.lootPool().when(ripe).add(LootItem.lootTableItem(seeds)
+                        .apply(ApplyBonusCount.addBonusBinomialDistributionCount(Enchantments.BLOCK_FORTUNE, 0.5714286F,
+                                3))))
+                .apply(ApplyExplosionDecay.explosionDecay());
     }
 
     public static final BlockEntry<BushBlock> ELVEN_ALOE = REGISTRATE
@@ -418,19 +472,22 @@ public class CMBlocks {
             .blockstate((ctx, provider) -> provider.simpleBlock(ctx.get(), provider.models().cross(ctx.getName(),
                     ResourceLocation.fromNamespaceAndPath("botania", "block/hydroangeas")).renderType(CUTOUT)))
             .item().model((ctx, provider) -> provider.generated(ctx,
-                    ResourceLocation.fromNamespaceAndPath("botania", "block/hydroangeas"))).build()
+                    ResourceLocation.fromNamespaceAndPath("botania", "block/hydroangeas")))
+            .build()
             .register();
 
     private static BushBlock decorativePlant(BlockBehaviour.Properties properties) {
         return new BushBlock(properties) {};
     }
 
-    private static void doublePlantModels(DataGenContext<Block, ? extends Block> ctx, RegistrateBlockstateProvider provider) {
+    private static void doublePlantModels(DataGenContext<Block, ? extends Block> ctx,
+                                          RegistrateBlockstateProvider provider) {
         var builder = provider.getVariantBuilder(ctx.get());
         for (var half : DoubleBlockHalf.values()) {
             String name = ctx.getName() + "_" + half.getSerializedName();
             builder.partialState().with(DoublePlantBlock.HALF, half).modelForState()
-                    .modelFile(provider.models().cross(name, CTNHMana.id("block/" + name)).renderType(CUTOUT)).addModel();
+                    .modelFile(provider.models().cross(name, CTNHMana.id("block/" + name)).renderType(CUTOUT))
+                    .addModel();
         }
     }
 
@@ -548,11 +605,13 @@ public class CMBlocks {
     // 延迟到玩家用斧时才访问去皮方块，同时兼容支持 Forge 去皮动作的 GT 工具。
     private static RotatedPillarBlock fadedLog(BlockBehaviour.Properties properties) {
         return new RotatedPillarBlock(properties) {
+
             @Override
             public BlockState getToolModifiedState(BlockState state, UseOnContext context, ToolAction action,
                                                    boolean simulate) {
                 if (action == ToolActions.AXE_STRIP && context.getItemInHand().canPerformAction(action)) {
-                    var stripped = state.is(FADED_DREAMWOOD.get()) ? STRIPPED_FADED_DREAMWOOD : STRIPPED_FADED_DREAMWOOD_WOOD;
+                    var stripped = state.is(FADED_DREAMWOOD.get()) ? STRIPPED_FADED_DREAMWOOD :
+                            STRIPPED_FADED_DREAMWOOD_WOOD;
                     return stripped.getDefaultState().setValue(AXIS, state.getValue(AXIS));
                 }
                 return super.getToolModifiedState(state, context, action, simulate);
@@ -594,7 +653,8 @@ public class CMBlocks {
             .cnlang("去皮六面失色梦之木").lang("Stripped Faded Dreamwood Bark")
             .initialProperties(() -> Blocks.STRIPPED_BIRCH_WOOD)
             .properties(p -> p.mapColor(MapColor.COLOR_LIGHT_GRAY))
-            .blockstate((ctx, provider) -> provider.axisBlock(ctx.get(), provider.blockTexture(STRIPPED_FADED_DREAMWOOD.get()),
+            .blockstate((ctx, provider) -> provider.axisBlock(ctx.get(),
+                    provider.blockTexture(STRIPPED_FADED_DREAMWOOD.get()),
                     provider.blockTexture(STRIPPED_FADED_DREAMWOOD.get())))
             .tag(BlockTags.MINEABLE_WITH_AXE, BlockTags.LOGS)
             .item().tag(ItemTags.LOGS).build().register();
@@ -643,7 +703,8 @@ public class CMBlocks {
             .cnlang("失色梦之叶").lang("Faded Dream Leaves")
             .initialProperties(() -> Blocks.SPRUCE_LEAVES)
             .blockstate((ctx, provider) -> provider.simpleBlock(ctx.get(),
-                    provider.models().cubeAll(ctx.getName(), provider.blockTexture(ctx.get())).renderType(CUTOUT_MIPPED)))
+                    provider.models().cubeAll(ctx.getName(), provider.blockTexture(ctx.get()))
+                            .renderType(CUTOUT_MIPPED)))
             .tag(BlockTags.LEAVES, BlockTags.MINEABLE_WITH_HOE)
             .item().tag(ItemTags.LEAVES).build().register();
 
@@ -684,16 +745,16 @@ public class CMBlocks {
                 .item().tag(wood ? ItemTags.WOODEN_SLABS : ItemTags.SLABS).build().register();
     }
 
-    public static final BlockEntry<Block> FADED_LIVINGROCK_BRICKS =
-            fadedMasonry("livingrock_bricks", "失色活石砖", "Faded Livingrock Bricks");
-    public static final BlockEntry<Block> CRACKED_FADED_LIVINGROCK_BRICKS =
-            fadedMasonry("cracked_livingrock_bricks", "裂纹失色活石砖", "Cracked Faded Livingrock Bricks");
-    public static final BlockEntry<Block> CHISELED_FADED_LIVINGROCK_BRICKS =
-            fadedMasonry("chiseled_livingrock_bricks", "雕刻失色活石砖", "Chiseled Faded Livingrock Bricks");
-    public static final BlockEntry<Block> FADED_PAVING_STONE =
-            fadedMasonry("paving_stone", "失色铺路石", "Faded Paving Stone");
-    public static final BlockEntry<Block> FADED_STAR_CHART_BRICK =
-            fadedMasonry("star_chart_brick", "失色星图砖", "Faded Star Chart Brick");
+    public static final BlockEntry<Block> FADED_LIVINGROCK_BRICKS = fadedMasonry("livingrock_bricks", "失色活石砖",
+            "Faded Livingrock Bricks");
+    public static final BlockEntry<Block> CRACKED_FADED_LIVINGROCK_BRICKS = fadedMasonry("cracked_livingrock_bricks",
+            "裂纹失色活石砖", "Cracked Faded Livingrock Bricks");
+    public static final BlockEntry<Block> CHISELED_FADED_LIVINGROCK_BRICKS = fadedMasonry("chiseled_livingrock_bricks",
+            "雕刻失色活石砖", "Chiseled Faded Livingrock Bricks");
+    public static final BlockEntry<Block> FADED_PAVING_STONE = fadedMasonry("paving_stone", "失色铺路石",
+            "Faded Paving Stone");
+    public static final BlockEntry<Block> FADED_STAR_CHART_BRICK = fadedMasonry("star_chart_brick", "失色星图砖",
+            "Faded Star Chart Brick");
     public static final BlockEntry<Block> FADED_TILES = fadedMasonry("tiles", "失色瓦片", "Faded Tiles");
     public static final BlockEntry<RotatedPillarBlock> FADED_LIVINGROCK_PILLAR = REGISTRATE
             .block("faded_livingrock_pillar", RotatedPillarBlock::new)
@@ -712,25 +773,25 @@ public class CMBlocks {
             .tag(BlockTags.PLANKS, BlockTags.MINEABLE_WITH_AXE)
             .item().tag(ItemTags.PLANKS).build().register();
 
-    public static final BlockEntry<StairBlock> FADED_LIVINGROCK_BRICK_STAIRS =
-            fadedStairs("livingrock_brick", "失色活石砖", "Faded Livingrock Brick", FADED_LIVINGROCK_BRICKS);
-    public static final BlockEntry<SlabBlock> FADED_LIVINGROCK_BRICK_SLAB =
-            fadedSlab("livingrock_brick", "失色活石砖", "Faded Livingrock Brick", FADED_LIVINGROCK_BRICKS);
-    public static final BlockEntry<StairBlock> FADED_DREAMWOOD_STAIRS =
-            fadedStairs("dreamwood", "失色梦之木", "Faded Dreamwood", FADED_DREAMWOOD_PLANKS);
-    public static final BlockEntry<SlabBlock> FADED_DREAMWOOD_SLAB =
-            fadedSlab("dreamwood", "失色梦之木", "Faded Dreamwood", FADED_DREAMWOOD_PLANKS);
-    public static final BlockEntry<StairBlock> FADED_TILE_STAIRS =
-            fadedStairs("tile", "失色瓦", "Faded Tile", FADED_TILES);
-    public static final BlockEntry<SlabBlock> FADED_TILE_SLAB =
-            fadedSlab("tile", "失色瓦", "Faded Tile", FADED_TILES);
+    public static final BlockEntry<StairBlock> FADED_LIVINGROCK_BRICK_STAIRS = fadedStairs("livingrock_brick", "失色活石砖",
+            "Faded Livingrock Brick", FADED_LIVINGROCK_BRICKS);
+    public static final BlockEntry<SlabBlock> FADED_LIVINGROCK_BRICK_SLAB = fadedSlab("livingrock_brick", "失色活石砖",
+            "Faded Livingrock Brick", FADED_LIVINGROCK_BRICKS);
+    public static final BlockEntry<StairBlock> FADED_DREAMWOOD_STAIRS = fadedStairs("dreamwood", "失色梦之木",
+            "Faded Dreamwood", FADED_DREAMWOOD_PLANKS);
+    public static final BlockEntry<SlabBlock> FADED_DREAMWOOD_SLAB = fadedSlab("dreamwood", "失色梦之木", "Faded Dreamwood",
+            FADED_DREAMWOOD_PLANKS);
+    public static final BlockEntry<StairBlock> FADED_TILE_STAIRS = fadedStairs("tile", "失色瓦", "Faded Tile",
+            FADED_TILES);
+    public static final BlockEntry<SlabBlock> FADED_TILE_SLAB = fadedSlab("tile", "失色瓦", "Faded Tile", FADED_TILES);
 
     public static final BlockEntry<WallBlock> FADED_LIVINGROCK_BRICK_WALL = REGISTRATE
             .block("faded_livingrock_brick_wall", WallBlock::new)
             .cnlang("失色活石砖墙").lang("Faded Livingrock Brick Wall")
             .initialProperties(() -> Blocks.STONE_BRICK_WALL)
             .tag(BlockTags.WALLS, BlockTags.MINEABLE_WITH_PICKAXE)
-            .blockstate((ctx, provider) -> provider.wallBlock(ctx.get(), provider.blockTexture(FADED_LIVINGROCK_BRICKS.get())))
+            .blockstate((ctx, provider) -> provider.wallBlock(ctx.get(),
+                    provider.blockTexture(FADED_LIVINGROCK_BRICKS.get())))
             .item().model((ctx, provider) -> provider.wallInventory(ctx.getName(),
                     FADED_LIVINGROCK_BRICKS.getId().withPrefix("block/")))
             .tag(ItemTags.WALLS).build().register();
@@ -739,7 +800,8 @@ public class CMBlocks {
             .cnlang("失色梦之木栅栏").lang("Faded Dreamwood Fence")
             .initialProperties(() -> Blocks.BIRCH_FENCE)
             .tag(BlockTags.WOODEN_FENCES, BlockTags.MINEABLE_WITH_AXE)
-            .blockstate((ctx, provider) -> provider.fenceBlock(ctx.get(), provider.blockTexture(FADED_DREAMWOOD_PLANKS.get())))
+            .blockstate((ctx, provider) -> provider.fenceBlock(ctx.get(),
+                    provider.blockTexture(FADED_DREAMWOOD_PLANKS.get())))
             .item().model((ctx, provider) -> provider.fenceInventory(ctx.getName(),
                     FADED_DREAMWOOD_PLANKS.getId().withPrefix("block/")))
             .tag(ItemTags.WOODEN_FENCES).build().register();
@@ -747,7 +809,8 @@ public class CMBlocks {
             .block("faded_dreamwood_fence_gate", p -> new FenceGateBlock(p, WoodType.BIRCH))
             .cnlang("失色梦之木栅栏门").lang("Faded Dreamwood Fence Gate")
             .initialProperties(() -> Blocks.BIRCH_FENCE_GATE)
-            .blockstate((ctx, provider) -> provider.fenceGateBlock(ctx.get(), provider.blockTexture(FADED_DREAMWOOD_PLANKS.get())))
+            .blockstate((ctx, provider) -> provider.fenceGateBlock(ctx.get(),
+                    provider.blockTexture(FADED_DREAMWOOD_PLANKS.get())))
             .tag(BlockTags.FENCE_GATES, BlockTags.MINEABLE_WITH_AXE)
             .item().tag(ItemTags.FENCE_GATES).build().register();
 
@@ -758,14 +821,17 @@ public class CMBlocks {
             .blockstate((ctx, provider) -> provider.trapdoorBlockWithRenderType(ctx.get(),
                     provider.blockTexture(ctx.get()), true, CUTOUT))
             .tag(BlockTags.WOODEN_TRAPDOORS, BlockTags.MINEABLE_WITH_AXE)
-            .item().model((ctx, provider) -> provider.trapdoorOrientableBottom(ctx.getName(), ctx.getId().withPrefix("block/")))
+            .item()
+            .model((ctx, provider) -> provider.trapdoorOrientableBottom(ctx.getName(),
+                    ctx.getId().withPrefix("block/")))
             .tag(ItemTags.WOODEN_TRAPDOORS).build().register();
 
     public static final BlockEntry<ButtonBlock> FADED_DREAMWOOD_BUTTON = REGISTRATE
             .block("faded_dreamwood_button", p -> new ButtonBlock(p, BlockSetType.BIRCH, 30, true))
             .cnlang("失色梦之木按钮").lang("Faded Dreamwood Button")
             .initialProperties(() -> Blocks.BIRCH_BUTTON)
-            .blockstate((ctx, provider) -> provider.buttonBlock(ctx.get(), provider.blockTexture(FADED_DREAMWOOD_PLANKS.get())))
+            .blockstate((ctx, provider) -> provider.buttonBlock(ctx.get(),
+                    provider.blockTexture(FADED_DREAMWOOD_PLANKS.get())))
             .tag(BlockTags.WOODEN_BUTTONS, BlockTags.MINEABLE_WITH_AXE)
             .item().model((ctx, provider) -> provider.buttonInventory(ctx.getName(),
                     FADED_DREAMWOOD_PLANKS.getId().withPrefix("block/")))
@@ -776,7 +842,8 @@ public class CMBlocks {
                     p -> new PressurePlateBlock(PressurePlateBlock.Sensitivity.EVERYTHING, p, BlockSetType.BIRCH))
             .cnlang("失色梦之木压力板").lang("Faded Dreamwood Pressure Plate")
             .initialProperties(() -> Blocks.BIRCH_PRESSURE_PLATE)
-            .blockstate((ctx, provider) -> provider.pressurePlateBlock(ctx.get(), provider.blockTexture(FADED_DREAMWOOD_PLANKS.get())))
+            .blockstate((ctx, provider) -> provider.pressurePlateBlock(ctx.get(),
+                    provider.blockTexture(FADED_DREAMWOOD_PLANKS.get())))
             .tag(BlockTags.WOODEN_PRESSURE_PLATES, BlockTags.MINEABLE_WITH_AXE)
             .item().tag(ItemTags.WOODEN_PRESSURE_PLATES).build().register();
 
@@ -788,7 +855,8 @@ public class CMBlocks {
                     provider.blockTexture(FADED_GLASS.get()), provider.blockTexture(ctx.get()).withSuffix("_top"),
                     TRANSLUCENT))
             .item().model((ctx, provider) -> provider.singleTexture(ctx.getName(), provider.mcLoc("item/generated"),
-                    "layer0", FADED_GLASS.getId().withPrefix("block/"))).build().register();
+                    "layer0", FADED_GLASS.getId().withPrefix("block/")))
+            .build().register();
 
     public static final BlockEntry<DoorBlock> FADED_DOOR = REGISTRATE
             .block("faded_door", p -> new DoorBlock(p, BlockSetType.BIRCH))
@@ -809,7 +877,8 @@ public class CMBlocks {
             .initialProperties(() -> Blocks.BOOKSHELF)
             .properties(p -> p.mapColor(MapColor.COLOR_LIGHT_GRAY))
             .blockstate((ctx, provider) -> provider.simpleBlock(ctx.get(), provider.models().cubeColumn(
-                    ctx.getName(), provider.blockTexture(ctx.get()), provider.blockTexture(FADED_DREAMWOOD_PLANKS.get()))))
+                    ctx.getName(), provider.blockTexture(ctx.get()),
+                    provider.blockTexture(FADED_DREAMWOOD_PLANKS.get()))))
             .tag(BlockTags.MINEABLE_WITH_AXE, BlockTags.ENCHANTMENT_POWER_PROVIDER)
             .item().build().register();
 
@@ -884,17 +953,23 @@ public class CMBlocks {
             .block("iridescent_cluster", IridescentClusterBlock::new)
             .cnlang("虹彩晶簇").lang("Iridescent Cluster")
             .initialProperties(() -> Blocks.AMETHYST_CLUSTER)
-            .properties(p -> p.noCollission().noOcclusion().randomTicks().lightLevel(s -> 3 + s.getValue(IridescentClusterBlock.AGE) * 3))
+            .properties(p -> p.noCollission().noOcclusion().randomTicks()
+                    .lightLevel(s -> 3 + s.getValue(IridescentClusterBlock.AGE) * 3))
             .blockstate((ctx, provider) -> {
                 for (int age = 0; age <= 2; age++) {
                     String name = ctx.getName() + (age == 2 ? "" : "_" + age);
                     provider.getVariantBuilder(ctx.get()).partialState().with(IridescentClusterBlock.AGE, age)
                             .modelForState().modelFile(provider.models().cross(name, CTNHMana.id("block/" + name))
-                                    .renderType(TRANSLUCENT)).addModel();
+                                    .renderType(TRANSLUCENT))
+                            .addModel();
                 }
             })
             .tag(BlockTags.MINEABLE_WITH_PICKAXE)
-            .item().model(GTModels::rubberTreeSaplingModel).build().register();
+            // 沿用原物品 ID，晶体和晶簇分别使用物品名与方块名。种下时使用默认的晶芽状态。
+            .item(ItemNameBlockItem::new)
+            .lang("Iridescent Crystal")
+            .model((ctx, provider) -> provider.generated(ctx, CTNHMana.id("item/iridescent_crystal")))
+            .build().register();
 
     public static final BlockEntry<CactusBlock> CAMOUFLAGE_CACTUS = REGISTRATE
             .block("camouflage_cactus", CMBlocks::camouflageCactus)
@@ -921,7 +996,8 @@ public class CMBlocks {
             @Override
             public boolean canSustainPlant(BlockState state, BlockGetter level, BlockPos pos, Direction facing,
                                            IPlantable plant) {
-                return facing == Direction.UP && plant == this || super.canSustainPlant(state, level, pos, facing, plant);
+                return facing == Direction.UP && plant == this ||
+                        super.canSustainPlant(state, level, pos, facing, plant);
             }
         };
     }
@@ -936,7 +1012,8 @@ public class CMBlocks {
             .loot((table, block) -> table.dropOther(block, ELVEN_GRASS_BLOCK.get()))
             .tag(BlockTags.MINEABLE_WITH_SHOVEL, BlockTags.DEAD_BUSH_MAY_PLACE_ON)
             .item().model((ctx, provider) -> provider.withExistingParent(ctx.getName(),
-                    CTNHMana.id("block/elven_grass_block_ruin"))).build().register();
+                    CTNHMana.id("block/elven_grass_block_ruin")))
+            .build().register();
 
     public static final BlockEntry<Block> WITHERED_ELVEN_GRASS_BLOCK = REGISTRATE
             .block("withered_elven_grass_block", Block::new)
@@ -971,26 +1048,26 @@ public class CMBlocks {
         };
     }
 
-    public static final BlockEntry<RotatedPillarBlock> WORLD_TREE_LOG =
-            worldWood("world_tree_log", "世界树原木", "World Tree Log");
-    public static final BlockEntry<RotatedPillarBlock> WORLD_TREE_ROOT =
-            worldWood("world_tree_root", "世界树根", "World Tree Root");
-    public static final BlockEntry<Block> WORLD_TREE_LEAVES =
-            worldLeaves("world_tree_leaves", "世界树叶", "World Tree Leaves", Block::new, 10);
-    public static final BlockEntry<RotatedPillarBlock> SCORCHED_WORLD_TREE_LOG =
-            worldWood("scorched_world_tree_log", "烧灼的世界树原木", "Scorched World Tree Log", 3);
-    public static final BlockEntry<RotatedPillarBlock> SCORCHED_WORLD_TREE_ROOT =
-            worldWood("scorched_world_tree_root", "烧灼的世界树根", "Scorched World Tree Root");
-    public static final BlockEntry<Block> SCORCHED_WORLD_TREE_LEAVES =
-            worldLeaves("scorched_world_tree_leaves", "烧灼的世界树叶", "Scorched World Tree Leaves",
-                    GlowingWorldLeavesBlock::scorched, 10);
-    public static final BlockEntry<RotatedPillarBlock> CORRODED_WORLD_TREE_LOG =
-            worldWood("corroded_world_tree_log", "被腐蚀的世界树原木", "Corroded World Tree Log");
-    public static final BlockEntry<RotatedPillarBlock> CORRODED_WORLD_TREE_ROOT =
-            worldWood("corroded_world_tree_root", "被腐蚀的世界树根", "Corroded World Tree Root");
-    public static final BlockEntry<Block> CORRODED_WORLD_TREE_LEAVES =
-            worldLeaves("corroded_world_tree_leaves", "被腐蚀的世界树叶", "Corroded World Tree Leaves",
-                    GlowingWorldLeavesBlock::corroded, 10);
+    public static final BlockEntry<RotatedPillarBlock> WORLD_TREE_LOG = worldWood("world_tree_log", "世界树原木",
+            "World Tree Log");
+    public static final BlockEntry<RotatedPillarBlock> WORLD_TREE_ROOT = worldWood("world_tree_root", "世界树根",
+            "World Tree Root");
+    public static final BlockEntry<Block> WORLD_TREE_LEAVES = worldLeaves("world_tree_leaves", "世界树叶",
+            "World Tree Leaves", Block::new, 10);
+    public static final BlockEntry<RotatedPillarBlock> SCORCHED_WORLD_TREE_LOG = worldWood("scorched_world_tree_log",
+            "烧灼的世界树原木", "Scorched World Tree Log", 3);
+    public static final BlockEntry<RotatedPillarBlock> SCORCHED_WORLD_TREE_ROOT = worldWood("scorched_world_tree_root",
+            "烧灼的世界树根", "Scorched World Tree Root");
+    public static final BlockEntry<Block> SCORCHED_WORLD_TREE_LEAVES = worldLeaves("scorched_world_tree_leaves",
+            "烧灼的世界树叶", "Scorched World Tree Leaves",
+            GlowingWorldLeavesBlock::scorched, 10);
+    public static final BlockEntry<RotatedPillarBlock> CORRODED_WORLD_TREE_LOG = worldWood("corroded_world_tree_log",
+            "被腐蚀的世界树原木", "Corroded World Tree Log");
+    public static final BlockEntry<RotatedPillarBlock> CORRODED_WORLD_TREE_ROOT = worldWood("corroded_world_tree_root",
+            "被腐蚀的世界树根", "Corroded World Tree Root");
+    public static final BlockEntry<Block> CORRODED_WORLD_TREE_LEAVES = worldLeaves("corroded_world_tree_leaves",
+            "被腐蚀的世界树叶", "Corroded World Tree Leaves",
+            GlowingWorldLeavesBlock::corroded, 10);
 
     private static BlockEntry<RotatedPillarBlock> worldWood(String name, String cn, String en) {
         return worldWood(name, cn, en, 0);
@@ -1000,8 +1077,8 @@ public class CMBlocks {
         // 使用不可燃的下界木属性，避免从橡木复制熔岩引燃标记。原木与根不加入可燃木材标签。
         return REGISTRATE.block(name, RotatedPillarBlock::new).cnlang(cn).lang(en)
                 .initialProperties(() -> Blocks.WARPED_STEM)
-                .properties(p -> p.sound(SoundType.WOOD).mapColor(state ->
-                        state.getValue(RotatedPillarBlock.AXIS).isVertical() ? MapColor.WOOD : MapColor.PODZOL)
+                .properties(p -> p.sound(SoundType.WOOD).mapColor(
+                        state -> state.getValue(RotatedPillarBlock.AXIS).isVertical() ? MapColor.WOOD : MapColor.PODZOL)
                         .lightLevel(state -> light))
                 .blockstate((ctx, provider) -> provider.axisBlock(ctx.get(), provider.blockTexture(ctx.get()),
                         CTNHMana.id("block/" + name + "_top")))
@@ -1036,7 +1113,8 @@ public class CMBlocks {
                     provider.models().getExistingFile(CTNHMana.id("block/world_tree_heart"))))
             .tag(BlockTags.MINEABLE_WITH_AXE)
             .item().model((ctx, provider) -> provider.withExistingParent(ctx.getName(),
-                    CTNHMana.id("block/world_tree_heart"))).build().register();
+                    CTNHMana.id("block/world_tree_heart")))
+            .build().register();
 
     private static Block worldTreeHeart(BlockBehaviour.Properties properties) {
         return new Block(properties) {
@@ -1068,7 +1146,8 @@ public class CMBlocks {
                     provider.models().cubeAll(ctx.getName(), provider.blockTexture(ctx.get()))
                             .renderType(CUTOUT_MIPPED)))
             .loot((table, block) -> table.add(block,
-                    table.createLeavesDrops(block, DREAM_SAPLING.get(), new float[] { 0.05F, 0.0625F, 0.083333336F, 0.1F })))
+                    table.createLeavesDrops(block, DREAM_SAPLING.get(),
+                            new float[] { 0.05F, 0.0625F, 0.083333336F, 0.1F })))
             .tag(BlockTags.LEAVES, BlockTags.MINEABLE_WITH_HOE)
             .item().tag(ItemTags.LEAVES).build()
             .register();
@@ -1270,6 +1349,16 @@ public class CMBlocks {
             "mana_forge_core", "魔力锻压核心", CTNHMana.id("block/casings/core/mana_forge_core"));
     public static final BlockEntry<Block> PURE_MAGIC_CALCULATE_CORE = createCasingBlock(
             "pure_magic_calculate_core", "纯净魔力计算核心", CTNHMana.id("block/casings/pure_magic_calculate_casing"));
+    public static final BlockEntry<ForgeSpecialFlowerBlock> CONCERTO_ROSE = REGISTRATE
+            .block("concerto_rose", properties -> new ForgeSpecialFlowerBlock(MobEffects.REGENERATION, 1,
+                    BlockBehaviour.Properties.copy(Blocks.POPPY), () -> CMBlockEntities.CONCERTO_ROSE.get()))
+            .cnlang("协奏玫瑰").lang("Concerto Rose")
+            .initialProperties(() -> Blocks.POPPY)
+            .blockstate((ctx, provider) -> crossModel(ctx, provider, CUTOUT_MIPPED))
+            .item((block, props) -> (BlockItem) new TooltipsBlockItem(block, props, concertoRoseLang))
+            .model(GTModels::rubberTreeSaplingModel)
+            .build().register();
+
     public static final BlockEntry<ForgeSpecialFlowerBlock> DEMON_FLYTRAP = REGISTRATE
             .block("demon_flytrap",
                     properties -> new ForgeSpecialFlowerBlock(MobEffects.HARM, 20,

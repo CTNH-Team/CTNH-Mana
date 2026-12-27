@@ -852,7 +852,7 @@ public class GiantBee extends AbstractRampageBee {
     @Override
     public InteractionResult mobInteract(Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
-        if (this.isThirdEyeItem(stack)) {
+        if (isFeedingItem(stack)) {
             if (this.feedingCooldown > 0) {
                 if (!player.level().isClientSide) {
                     player.displayClientMessage(
@@ -861,8 +861,9 @@ public class GiantBee extends AbstractRampageBee {
                 return InteractionResult.sidedSuccess(player.level().isClientSide);
             }
             if (!player.level().isClientSide) {
+                int reward = stack.is(CMItems.SUPREME_BEE_CAKE.get()) ? 64 : 1;
                 stack.shrink(1);
-                this.spawnAtLocation(new ItemStack(CMItems.WISH_BEE.get()));
+                this.spawnAtLocation(new ItemStack(CMItems.WISH_BEE.get(), reward));
                 this.feedingCooldown = FEEDING_COOLDOWN;
             }
             return InteractionResult.sidedSuccess(player.level().isClientSide);
@@ -875,11 +876,15 @@ public class GiantBee extends AbstractRampageBee {
         return InteractionResult.sidedSuccess(player.level().isClientSide);
     }
 
+    public static boolean isFeedingItem(ItemStack stack) {
+        return stack.is(CMItems.SUPREME_BEE_CAKE.get()) || isThirdEyeItem(stack);
+    }
+
     /** 第三只眼 / 紧闭的第三只眼 / 污血泣眼 */
     public static boolean isThirdEyeItem(ItemStack stack) {
         Item item = stack.getItem();
         return item == CMItems.KOISHI_EYE.get() || item == CMItems.TAINTED_BLOOD_EYE.get() ||
-                item == BotaniaItems.thirdEye;
+                item == BotaniaItems.thirdEye || item == CMItems.PRESCIENT_EYE.get();
     }
 
     // ---------- boss 特性 ----------

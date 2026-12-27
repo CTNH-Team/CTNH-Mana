@@ -1,7 +1,9 @@
 package com.magicbee.ctnhmana.data.recipe;
 
+import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
+import com.gregtechceu.gtceu.common.data.GTMachines;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
 import com.gregtechceu.gtceu.data.recipe.CustomTags;
 
@@ -13,12 +15,13 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraftforge.registries.ForgeRegistries;
 
 import com.magicbee.ctnhmana.data.recipe.builder.botania.TerraPlateRecipeBuilder;
-import com.magicbee.ctnhmana.registry.CMItems;
 import com.magicbee.ctnhmana.registry.CMBlocks;
-import com.magicbee.ctnhmana.registry.multiblock.Botania;
+import com.magicbee.ctnhmana.registry.CMItems;
 import com.magicbee.ctnhmana.registry.CMMachines;
 import com.magicbee.ctnhmana.registry.CMMaterials;
+import com.magicbee.ctnhmana.registry.CMMultiblockMachines;
 import com.magicbee.ctnhmana.registry.CMRecipeTypes;
+import com.magicbee.ctnhmana.registry.multiblock.Botania;
 import com.simibubi.create.AllItems;
 import vazkii.botania.common.block.BotaniaBlocks;
 import vazkii.botania.common.block.BotaniaFlowerBlocks;
@@ -35,9 +38,61 @@ import static wayoftime.bloodmagic.common.item.BloodMagicItems.*;
 public class TerraPlateRecipes {
 
     public static void init(Consumer<FinishedRecipe> provider) {
+        // 凝聚板按独立输入项匹配，同类材料逐件列出。
+        var casing = CMBlocks.LIVING_ROCK_CASING.asItem();
+        var relay = CMBlocks.ELEMENT_RELAY.asItem();
+        var inputBus = GTMachines.ITEM_IMPORT_BUS[GTValues.LV].getItem();
+        TerraPlateRecipeBuilder.builder("runic_loom")
+                .input(MAGIC_CORE.get(), casing, BotaniaItems.runeMana, BotaniaItems.runeMana)
+                .input(CustomTags.HV_CIRCUITS)
+                .output(CMMultiblockMachines.RUNIC_LOOM.asStack())
+                .mana(100_000)
+                .allowReactor(false)
+                .save(provider);
+
+        TerraPlateRecipeBuilder.builder("element_energy_hatch")
+                .input(casing, MAGIC_CORE.get(), relay, relay, relay, relay, relay)
+                .output(CMMachines.ELEMENT_ENERGY_HATCH.asStack())
+                .mana(50_000)
+                .allowReactor(false)
+                .save(provider);
+
+        TerraPlateRecipeBuilder.builder("spirit_catalyst_hatch")
+                .input(casing, MAGIC_CORE.get(), inputBus, inputBus, inputBus, inputBus)
+                .output(CMMachines.SPIRIT_CATALYST_HATCH.asStack())
+                .mana(50_000)
+                .allowReactor(false)
+                .save(provider);
+
+        TerraPlateRecipeBuilder.builder("ascending_mana_spirit")
+                .input(WEAK_MANA_SPIRIT.get(), WEAK_MANA_SPIRIT.get(),
+                        WEAK_MANA_SPIRIT.get(), WEAK_MANA_SPIRIT.get(), BotaniaItems.terrasteelNugget)
+                .output(ASCENDING_MANA_SPIRIT.asStack())
+                .mana(10_000)
+                .allowReactor(true)
+                .save(provider);
+
+        // 凝聚板逐件匹配，反应器由同一组输入合并成堆叠。
+        var alfNugget = ChemicalHelper.get(TagPrefix.nugget, CMMaterials.AlfSteel).getItem();
+        TerraPlateRecipeBuilder.builder("giga_mana_spirit")
+                .input(ASCENDING_MANA_SPIRIT.get(), ASCENDING_MANA_SPIRIT.get(),
+                        ASCENDING_MANA_SPIRIT.get(), ASCENDING_MANA_SPIRIT.get(), alfNugget, alfNugget)
+                .output(GIGA_MANA_SPIRIT.asStack())
+                .mana(100_000)
+                .allowReactor(true)
+                .save(provider);
+
+        TerraPlateRecipeBuilder.builder("rainbow_mana_spirit")
+                .input(GIGA_MANA_SPIRIT.get(), GIGA_MANA_SPIRIT.get(), GIGA_MANA_SPIRIT.get(), GIGA_MANA_SPIRIT.get(),
+                        orichalcosNugget, orichalcosNugget, orichalcosNugget)
+                .output(RAINBOW_MANA_SPIRIT.asStack())
+                .mana(1_000_000)
+                .allowReactor(true)
+                .save(provider);
+
         TerraPlateRecipeBuilder.builder("alfsteel_ingot")
                 .input(BotaniaItems.terrasteel, BotaniaItems.dragonstone, BotaniaItems.elementium,
-                        BotaniaBlocks.elfGlass.asItem(), RAINBOW_MANA_SPIRIT.get(),BotaniaItems.elfQuartz.asItem())
+                        BotaniaBlocks.elfGlass.asItem(), RAINBOW_MANA_SPIRIT.get(), BotaniaItems.elfQuartz.asItem())
                 .output(ChemicalHelper.get(TagPrefix.ingot, CMMaterials.AlfSteel))
                 .mana(1_000_000)
                 .allowReactor(false)

@@ -96,7 +96,8 @@ final class DamagedDeviceFeature extends Feature<NoneFeatureConfiguration> {
         }
 
         var steel = GTBlocks.CASING_STEEL_SOLID.get().defaultBlockState();
-        var frame = GTMaterialBlocks.MATERIAL_BLOCKS.get(TagPrefix.frameGt, GTMaterials.Steel).get().defaultBlockState();
+        var frame = GTMaterialBlocks.MATERIAL_BLOCKS.get(TagPrefix.frameGt, GTMaterials.Steel).get()
+                .defaultBlockState();
         var broken = CMBlocks.DAMAGED_ORICHALCOS_FRAME.get().defaultBlockState();
         var panel = CMBlocks.DAMAGED_FIELD_RESTRICTION_CASING.get().defaultBlockState();
         for (int i = 0; i < WRECK.size(); i++) {
@@ -118,6 +119,7 @@ final class DamagedDeviceFeature extends Feature<NoneFeatureConfiguration> {
     private static boolean ground(BlockState state) {
         return state.is(CMBlocks.ELVEN_GRASS_BLOCK.get()) || state.is(CMBlocks.WITHERED_ELVEN_GRASS_BLOCK.get()) ||
                 state.is(CMBlocks.ERODED_ELVEN_GRASS_BLOCK.get()) || state.is(CMBlocks.ERODED_LIVINGROCK.get()) ||
-                state.is(Blocks.DIRT) || state.is(BotaniaBlocks.livingrock) || state.is(BotaniaBlocks.biomeStoneMountain);
+                state.is(Blocks.DIRT) || state.is(BotaniaBlocks.livingrock) ||
+                state.is(BotaniaBlocks.biomeStoneMountain);
     }
 }

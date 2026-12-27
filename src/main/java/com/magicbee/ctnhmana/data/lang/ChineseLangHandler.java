@@ -165,6 +165,9 @@ public class ChineseLangHandler {
             "§1你将收获永世的折磨"
     })
     public static Lang[] flyTrapLang;
+    @CN({ "§9CTNH 功能花", "§c§o一场美丽的仪式乐章" })
+    @EN({ "§9CTNH Functional Flower", "§c§oA beautiful movement of ritual music" })
+    public static Lang[] concertoRoseLang;
     @CN({
             "§6完美§r地控制每一个中央槽位",
             "该机器用于精确控制§n多方块结构主机器UI§r的存储槽位",
@@ -553,6 +556,13 @@ public class ChineseLangHandler {
         provider.add("ctnhmana.pararosia.lexicon.3",
                 "那双眼睛歌颂的市羁绊之物,§c成双成对§r的才是背德的模拟$(p)就让那恋心随之绽放吧，尽管这只是一场仿造的舞台$(p)如果与之相关，那么会不会绽放出更美丽的花呢？");
 
+        provider.add("ctnhmana.entry.concerto_rose", "协奏玫瑰");
+        provider.add("ctnhmana.concerto_rose.lexicon.3",
+                "以$(item)虞美人$(0)为核心，在符文支架放置 32 枚春之符文、16 枚穆斯贝尔海姆符文、16 枚火之符文、1 颗魔力钻石和 1 个音符盒。$(p)备齐 10 万火元素及风、地、罪孽元素各 3 万，用森林法杖启动仪式。");
+        provider.add("ctnhmana.concerto_rose.lexicon.1",
+                "一场美丽的仪式乐章。$(p)把$(item)协奏玫瑰$(0)种在$(thing)元素共鸣仪式台$(0)旁。每隔 5 秒，它会检查以花为中心的 11×11×11 范围，替你启动所有准备就绪的仪式。");
+        provider.add("ctnhmana.concerto_rose.lexicon.2",
+                "放好核心材料和支架上的供品，为中继节点备齐元素能量，并给成品留出空间。玫瑰本身无需魔力池。$(p)需要献祭流浪商人的仪式也会自动执行。$(c)仪式开始后请勿拆除结构！$(0)");
         provider.add("ctnhmana.entry.demon_flytrap", "恶魔捕蝇草");
         provider.add("ctnhmana.demon_flytrap.lexicon.1",
                 "恶魔捕蝇草可以捕捉怪物,每4tick消耗666mana对周围怪物造成4点伤害,并施加灵魂汲取效果,灵魂汲取将会持续对怪物造成伤害,并且怪物死亡时将就地释放最大生命值/20的普通意志.$(p)恶魔捕蝇草击杀怪物时,同样会释放最大生命值/20的普通意志,两者可以相互叠加");

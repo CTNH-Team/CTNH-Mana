@@ -92,7 +92,8 @@ public final class PsionicPowerTriggerBlock extends Block {
         boolean open = ruin || level.players().stream()
                 .anyMatch(player -> !player.isSpectator() && player.getBoundingBox().intersects(exit));
         var top = center.north();
-        var ladder = Blocks.LADDER.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.SOUTH);
+        var ladder = Blocks.LADDER.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING,
+                Direction.SOUTH);
         var panel = CMBlocks.SHELTER_BLACKSTONE.get();
         for (BlockPos p : BlockPos.betweenClosed(center.offset(-1, 0, -1), center.offset(1, 0, 1))) {
             var current = level.getBlockState(p);
@@ -117,7 +118,8 @@ public final class PsionicPowerTriggerBlock extends Block {
             if (p.equals(center) || level.getBlockState(p).is(ceiling)) level.removeBlock(p, false);
         }
         // 补齐井壁上端两节梯子，入口开启后可以从地下原路返回。
-        var ladder = Blocks.LADDER.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.SOUTH);
+        var ladder = Blocks.LADDER.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING,
+                Direction.SOUTH);
         for (int h = 0; h <= 1; h++) {
             var p = center.north().above(h);
             if (level.isEmptyBlock(p) && ladder.canSurvive(level, p)) level.setBlockAndUpdate(p, ladder);

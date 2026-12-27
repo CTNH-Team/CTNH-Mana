@@ -73,7 +73,8 @@ public class TerraWave extends Projectile {
 
     private boolean canDamage(LivingEntity entity) {
         if (!(getOwner() instanceof Player owner) || entity == owner || !entity.isAlive() ||
-                entity.isSpectator() || owner.isAlliedTo(entity)) return false;
+                entity.isSpectator() || owner.isAlliedTo(entity))
+            return false;
         if (entity instanceof Player player) return !player.isCreative() && owner.canHarmPlayer(player);
         return !(entity instanceof OwnableEntity pet && pet.getOwner() == owner);
     }

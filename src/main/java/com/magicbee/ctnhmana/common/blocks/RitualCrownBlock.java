@@ -1,7 +1,7 @@
 package com.magicbee.ctnhmana.common.blocks;
 
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
-import com.magicbee.ctnhmana.common.multiblock.ElementRitualAltar;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -11,6 +11,8 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
+
+import com.magicbee.ctnhmana.common.multiblock.ElementRitualAltar;
 
 public class RitualCrownBlock extends Block {
 

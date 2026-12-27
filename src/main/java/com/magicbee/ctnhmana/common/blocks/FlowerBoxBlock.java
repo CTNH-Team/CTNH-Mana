@@ -28,16 +28,16 @@ import net.minecraftforge.fml.common.Mod;
 import com.ctnhlang.CN;
 import com.ctnhlang.EN;
 import com.magicbee.ctnhmana.CTNHMana;
-import com.magicbee.ctnhmana.common.blockentity.FlowerBoxBlockEntity;
 import com.magicbee.ctnhmana.common.blockentity.ElementRelayBlockEntity;
+import com.magicbee.ctnhmana.common.blockentity.FlowerBoxBlockEntity;
 import com.magicbee.ctnhmana.common.flowerbox.FlowerElements;
 import com.magicbee.ctnhmana.registry.CMBlockEntities;
 import org.jetbrains.annotations.Nullable;
 import tech.vixhentx.mcmod.ctnhlib.langprovider.Lang;
-import vazkii.botania.common.block.BotaniaBlock;
-import vazkii.botania.common.item.WandOfTheForestItem;
 import vazkii.botania.api.block.Bound;
 import vazkii.botania.api.block.WandBindable;
+import vazkii.botania.common.block.BotaniaBlock;
+import vazkii.botania.common.item.WandOfTheForestItem;
 
 import java.util.List;
 
@@ -84,7 +84,8 @@ public class FlowerBoxBlock extends BotaniaBlock implements EntityBlock {
     }
 
     @Override
-    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
+    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state,
+                                                                  BlockEntityType<T> type) {
         return level.isClientSide ? null :
                 createTickerHelper(type, CMBlockEntities.FLOWER_BOX.get(), FlowerBoxBlockEntity::serverTick);
     }
@@ -116,7 +117,8 @@ public class FlowerBoxBlock extends BotaniaBlock implements EntityBlock {
         if (usingWand(event.getEntity())) return;
         // Forge 潜行时检查双手，副手持物也可能跳过 Block.use。只为主手取花放行。
         if (event.getHand() != InteractionHand.MAIN_HAND || !event.getEntity().isShiftKeyDown() ||
-                event.getUseBlock() == Event.Result.DENY || event.getEntity().isSpectator()) return;
+                event.getUseBlock() == Event.Result.DENY || event.getEntity().isSpectator())
+            return;
         if (event.getLevel().getBlockEntity(event.getPos()) instanceof FlowerBoxBlockEntity box &&
                 !box.flower().isEmpty()) {
             event.setUseBlock(Event.Result.ALLOW);
@@ -136,13 +138,15 @@ public class FlowerBoxBlock extends BotaniaBlock implements EntityBlock {
         var source = WandOfTheForestItem.getBindingAttempt(wand).orElse(null);
         var origin = source != null && level.hasChunkAt(source) ? level.getBlockEntity(source) : null;
         if (source != null && !(origin instanceof FlowerBoxBlockEntity) &&
-                !(origin instanceof ElementRelayBlockEntity)) return InteractionResult.PASS;
+                !(origin instanceof ElementRelayBlockEntity))
+            return InteractionResult.PASS;
         var target = level.getBlockEntity(pos);
         if (!WandOfTheForestItem.getBindMode(wand)) {
             if (!level.isClientSide) player.displayClientMessage(bindMode.translate(), true);
         } else if (source == null || pos.equals(source) || target instanceof FlowerBoxBlockEntity) {
             if (!(target instanceof WandBindable bindable) ||
-                    !bindable.canSelect(player, wand, pos, hit.getDirection())) return InteractionResult.FAIL;
+                    !bindable.canSelect(player, wand, pos, hit.getDirection()))
+                return InteractionResult.FAIL;
             boolean clear = pos.equals(source);
             WandOfTheForestItem.setBindingAttempt(wand, clear ? Bound.UNBOUND_POS : pos);
             var message = target instanceof ElementRelayBlockEntity ? selectedRelay : selected;
@@ -151,9 +155,9 @@ public class FlowerBoxBlock extends BotaniaBlock implements EntityBlock {
         } else if (origin instanceof WandBindable bindable &&
                 player.mayUseItemAt(pos, hit.getDirection(), wand) && level.mayInteract(player, source) &&
                 bindable.bindTo(player, wand, pos, hit.getDirection())) {
-            WandOfTheForestItem.setBindingAttempt(wand, Bound.UNBOUND_POS);
-            WandOfTheForestItem.doParticleBeamWithOffset(level, source, pos);
-        }
+                    WandOfTheForestItem.setBindingAttempt(wand, Bound.UNBOUND_POS);
+                    WandOfTheForestItem.doParticleBeamWithOffset(level, source, pos);
+                }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
 

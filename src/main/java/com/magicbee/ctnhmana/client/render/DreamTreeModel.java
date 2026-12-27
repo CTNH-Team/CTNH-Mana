@@ -179,7 +179,8 @@ public final class DreamTreeModel extends BakedModelWrapper<BakedModel> {
         wrapSeasonal(event, CMBlocks.ELVEN_VINES.get(), VINES);
         wrapSeasonal(event, Blocks.CAVE_VINES, BERRIES);
         wrapSeasonal(event, Blocks.CAVE_VINES_PLANT, VINES);
-        for (Block block : List.of(BotaniaBlocks.dreamwoodLog, BotaniaBlocks.dreamwoodLogGlimmering, CMBlocks.DREAM_LEAVES.get(),
+        for (Block block : List.of(BotaniaBlocks.dreamwoodLog, BotaniaBlocks.dreamwoodLogGlimmering,
+                CMBlocks.DREAM_LEAVES.get(),
                 CMBlocks.ELVEN_GRASS_BLOCK.get(), Blocks.GRASS, Blocks.TALL_GRASS, CMBlocks.GLIMMER_GRASS.get(),
                 CMBlocks.ELVEN_REED.get(), CMBlocks.SPARKLING_GRASS.get())) {
             boolean log = block == BotaniaBlocks.dreamwoodLog || block == BotaniaBlocks.dreamwoodLogGlimmering;
@@ -192,7 +193,7 @@ public final class DreamTreeModel extends BakedModelWrapper<BakedModel> {
                 } else if (block instanceof DoublePlantBlock) {
                     var base = block == Blocks.TALL_GRASS ? TALL_GRASS :
                             block == CMBlocks.ELVEN_REED.get() ? REED :
-                            block == CMBlocks.SPARKLING_GRASS.get() ? SPARKLING_GRASS : GLIMMER_GRASS;
+                                    block == CMBlocks.SPARKLING_GRASS.get() ? SPARKLING_GRASS : GLIMMER_GRASS;
                     id = base.withSuffix("_" + state.getValue(DoublePlantBlock.HALF).getSerializedName());
                 } else if (block == CMBlocks.ELVEN_GRASS_BLOCK.get()) {
                     // 积雪只盖住腐化的草根，季节切换不改写世界中的方块状态。
@@ -273,7 +274,8 @@ public final class DreamTreeModel extends BakedModelWrapper<BakedModel> {
                                       ModelData data, @Nullable RenderType layer) {
         var faces = originalModel.getQuads(state, side, random, data, layer);
         if (faces.isEmpty() || !inSeason() ||
-                !(retexture || (log && state != null && state.is(BotaniaBlocks.dreamwoodLogGlimmering)))) return faces;
+                !(retexture || (log && state != null && state.is(BotaniaBlocks.dreamwoodLogGlimmering))))
+            return faces;
         if (faces.size() == 1) return purpleFaces.computeIfAbsent(faces.get(0), DreamTreeModel::purpleFace);
         var result = new ArrayList<BakedQuad>(faces.size());
         for (var face : faces) result.addAll(purpleFaces.computeIfAbsent(face, DreamTreeModel::purpleFace));
@@ -292,7 +294,8 @@ public final class DreamTreeModel extends BakedModelWrapper<BakedModel> {
             texture = CTNHMana.id("ruin/wood/" + name.getPath().substring(6));
         } else return List.of(face);
         var to = Minecraft.getInstance().getTextureAtlas(TextureAtlas.LOCATION_BLOCKS).apply(texture);
-        if (to.contents().name().equals(net.minecraft.client.renderer.texture.MissingTextureAtlasSprite.getLocation())) {
+        if (to.contents().name()
+                .equals(net.minecraft.client.renderer.texture.MissingTextureAtlasSprite.getLocation())) {
             return List.of(face);
         }
         int[] vertices = face.getVertices().clone();

@@ -20,12 +20,12 @@ import tech.vixhentx.mcmod.ctnhlib.langprovider.Lang;
 /** 维度和群系本身由 data/ctnhmana 下的数据包注册。 */
 public final class Alfheim {
 
-    public static final DeferredRegister<Feature<?>> FEATURES =
-            DeferredRegister.create(ForgeRegistries.FEATURES, CTNHMana.MODID);
-    public static final DeferredRegister<WorldCarver<?>> CARVERS =
-            DeferredRegister.create(ForgeRegistries.WORLD_CARVERS, CTNHMana.MODID);
-    public static final DeferredRegister<Codec<? extends DensityFunction>> DENSITIES =
-            DeferredRegister.create(Registries.DENSITY_FUNCTION_TYPE, CTNHMana.MODID);
+    public static final DeferredRegister<Feature<?>> FEATURES = DeferredRegister.create(ForgeRegistries.FEATURES,
+            CTNHMana.MODID);
+    public static final DeferredRegister<WorldCarver<?>> CARVERS = DeferredRegister
+            .create(ForgeRegistries.WORLD_CARVERS, CTNHMana.MODID);
+    public static final DeferredRegister<Codec<? extends DensityFunction>> DENSITIES = DeferredRegister
+            .create(Registries.DENSITY_FUNCTION_TYPE, CTNHMana.MODID);
 
     static {
         DENSITIES.register("lake_basin", () -> LakeBasin.CODEC.codec());
@@ -51,18 +51,18 @@ public final class Alfheim {
     }
 
     public static final ResourceKey<Level> LEVEL = ResourceKey.create(Registries.DIMENSION, CTNHMana.id("alfheim"));
-    public static final ResourceKey<Biome> FORGOTTEN_LAND =
-            ResourceKey.create(Registries.BIOME, CTNHMana.id("forgotten_land"));
+    public static final ResourceKey<Biome> FORGOTTEN_LAND = ResourceKey.create(Registries.BIOME,
+            CTNHMana.id("forgotten_land"));
 
     @Key("biome.ctnhmana.forgotten_land")
     @CN("遗忘之地")
     @EN("Forgotten Land")
     public static Lang forgottenLandName;
 
-    public static final ResourceKey<Biome> IRIDESCENT_DESERT =
-            ResourceKey.create(Registries.BIOME, CTNHMana.id("iridescent_desert"));
-    public static final ResourceKey<Biome> DESERT_OASIS =
-            ResourceKey.create(Registries.BIOME, CTNHMana.id("desert_oasis"));
+    public static final ResourceKey<Biome> IRIDESCENT_DESERT = ResourceKey.create(Registries.BIOME,
+            CTNHMana.id("iridescent_desert"));
+    public static final ResourceKey<Biome> DESERT_OASIS = ResourceKey.create(Registries.BIOME,
+            CTNHMana.id("desert_oasis"));
 
     @Key("biome.ctnhmana.iridescent_desert")
     @CN("虹境荒漠")
@@ -74,45 +74,43 @@ public final class Alfheim {
     @EN("Desert Oasis")
     public static Lang desertOasisName;
 
-    public static final ResourceKey<Biome> BURIAL_WILDS =
-            ResourceKey.create(Registries.BIOME, CTNHMana.id("burial_wilds"));
+    public static final ResourceKey<Biome> BURIAL_WILDS = ResourceKey.create(Registries.BIOME,
+            CTNHMana.id("burial_wilds"));
 
     @Key("biome.ctnhmana.burial_wilds")
     @CN("众神死亡的荒野")
     @EN("Wastes of the Fallen Gods")
     public static Lang burialWildsName;
 
-    public static final ResourceKey<Biome> GREAT_RIFT =
-            ResourceKey.create(Registries.BIOME, CTNHMana.id("great_rift"));
+    public static final ResourceKey<Biome> GREAT_RIFT = ResourceKey.create(Registries.BIOME, CTNHMana.id("great_rift"));
 
     @Key("biome.ctnhmana.great_rift")
     @CN("大裂隙")
     @EN("Great Rift")
     public static Lang riftName;
 
-    public static final ResourceKey<Biome> RAINBOW_MEADOW =
-            ResourceKey.create(Registries.BIOME, CTNHMana.id("rainbow_meadow"));
+    public static final ResourceKey<Biome> RAINBOW_MEADOW = ResourceKey.create(Registries.BIOME,
+            CTNHMana.id("rainbow_meadow"));
 
     @Key("biome.ctnhmana.rainbow_meadow")
     @CN("虹彩花海")
     @EN("Rainbow Meadow")
     public static Lang meadowName;
 
-    public static final ResourceKey<Biome> ETERNAL_PLAINS =
-            ResourceKey.create(Registries.BIOME, CTNHMana.id("eternal_plains"));
-    public static final ResourceKey<Biome> GLIMMERING_FOREST =
-            ResourceKey.create(Registries.BIOME, CTNHMana.id("glimmering_forest"));
+    public static final ResourceKey<Biome> ETERNAL_PLAINS = ResourceKey.create(Registries.BIOME,
+            CTNHMana.id("eternal_plains"));
+    public static final ResourceKey<Biome> GLIMMERING_FOREST = ResourceKey.create(Registries.BIOME,
+            CTNHMana.id("glimmering_forest"));
 
     @Key("biome.ctnhmana.glimmering_forest")
     @CN("微光森林")
     @EN("Glimmering Forest")
     public static Lang forestName;
-    public static final ResourceKey<Biome> GLIMMERING_LAKE =
-            ResourceKey.create(Registries.BIOME, CTNHMana.id("glimmering_lake"));
-    public static final ResourceKey<Biome> METAMORPHIC_MOUNTAINS =
-            ResourceKey.create(Registries.BIOME, CTNHMana.id("metamorphic_mountains"));
-    public static final ResourceKey<Biome> DEEP_OASIS =
-            ResourceKey.create(Registries.BIOME, CTNHMana.id("deep_oasis"));
+    public static final ResourceKey<Biome> GLIMMERING_LAKE = ResourceKey.create(Registries.BIOME,
+            CTNHMana.id("glimmering_lake"));
+    public static final ResourceKey<Biome> METAMORPHIC_MOUNTAINS = ResourceKey.create(Registries.BIOME,
+            CTNHMana.id("metamorphic_mountains"));
+    public static final ResourceKey<Biome> DEEP_OASIS = ResourceKey.create(Registries.BIOME, CTNHMana.id("deep_oasis"));
 
     @Key("biome.ctnhmana.metamorphic_mountains")
     @CN("异构山")
@@ -138,6 +136,11 @@ public final class Alfheim {
     @CN("闪光之湖金矿脉")
     @EN("Glimmering Lake Gold Vein")
     public static Lang lakeGoldVein;
+
+    @Key("ctnhmana.ore_vein.iridescent_desert_oilsands_vein")
+    @CN("虹境荒漠油砂矿脉")
+    @EN("Iridescent Desert Oilsands Vein")
+    public static Lang desertOilsandsVein;
 
     @Key("dimension.ctnhmana.alfheim")
     @CN("亚尔夫海姆")

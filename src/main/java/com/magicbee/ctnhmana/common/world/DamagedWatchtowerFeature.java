@@ -6,7 +6,6 @@ import com.gregtechceu.gtceu.common.data.GTMaterials;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ChestBlock;
 import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
@@ -32,7 +31,8 @@ final class DamagedWatchtowerFeature extends Feature<NoneFeatureConfiguration> {
         var origin = context.origin();
         var site = BurialSite.locate(level.getSeed(), origin.getX(), origin.getZ());
         if (site == null || site.kind() != BurialSite.Kind.WATCHTOWER ||
-                (origin.getX() >> 4) != (site.x() >> 4) || (origin.getZ() >> 4) != (site.z() >> 4)) return false;
+                (origin.getX() >> 4) != (site.x() >> 4) || (origin.getZ() >> 4) != (site.z() >> 4))
+            return false;
 
         var rotation = site.rotation();
         var center = new BlockPos(site.x(), 0, site.z());
@@ -47,7 +47,8 @@ final class DamagedWatchtowerFeature extends Feature<NoneFeatureConfiguration> {
                 var soil = level.getBlockState(p.atY(y));
                 if (!level.getBiome(p.atY(y)).is(Alfheim.BURIAL_WILDS) ||
                         !(soil.is(CMBlocks.WITHERED_ELVEN_GRASS_BLOCK.get()) ||
-                                soil.is(CMBlocks.ERODED_ELVEN_GRASS_BLOCK.get()))) return false;
+                                soil.is(CMBlocks.ERODED_ELVEN_GRASS_BLOCK.get())))
+                    return false;
                 low = Math.min(low, y);
                 high = Math.max(high, y);
                 if (high - low > 2) return false;
@@ -56,7 +57,8 @@ final class DamagedWatchtowerFeature extends Feature<NoneFeatureConfiguration> {
         }
 
         var random = context.random();
-        var steel = GTMaterialBlocks.MATERIAL_BLOCKS.get(TagPrefix.frameGt, GTMaterials.Steel).get().defaultBlockState();
+        var steel = GTMaterialBlocks.MATERIAL_BLOCKS.get(TagPrefix.frameGt, GTMaterials.Steel).get()
+                .defaultBlockState();
         var broken = CMBlocks.DAMAGED_ORICHALCOS_FRAME.get().defaultBlockState();
         var casing = CMBlocks.MANA_STEEL_CASING.get().defaultBlockState();
         int deck = ground[0][5] + 6;

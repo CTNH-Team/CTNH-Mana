@@ -1,5 +1,8 @@
 package com.magicbee.ctnhmana.common.blocks;
 
+import net.minecraft.advancements.critereon.EnchantmentPredicate;
+import net.minecraft.advancements.critereon.ItemPredicate;
+import net.minecraft.advancements.critereon.MinMaxBounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.BlockSource;
 import net.minecraft.core.Direction;
@@ -31,9 +34,6 @@ import net.minecraft.world.level.storage.loot.functions.CopyBlockState;
 import net.minecraft.world.level.storage.loot.functions.CopyNbtFunction;
 import net.minecraft.world.level.storage.loot.predicates.MatchTool;
 import net.minecraft.world.level.storage.loot.providers.nbt.ContextNbtProvider;
-import net.minecraft.advancements.critereon.EnchantmentPredicate;
-import net.minecraft.advancements.critereon.ItemPredicate;
-import net.minecraft.advancements.critereon.MinMaxBounds;
 import net.minecraftforge.registries.DeferredRegister;
 
 import com.magicbee.ctnhmana.CTNHMana;
@@ -101,7 +101,7 @@ public final class ManaHiveBlock extends BeehiveBlock {
 
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state,
-                                                                 BlockEntityType<T> type) {
+                                                                  BlockEntityType<T> type) {
         if (level.isClientSide) return null;
         return createTickerHelper(type, BlockEntityType.BEEHIVE, (world, pos, current, hive) -> {
             // 入季立即放蜂，不结算未交付的花蜜，也不会因雨夜延迟转化。

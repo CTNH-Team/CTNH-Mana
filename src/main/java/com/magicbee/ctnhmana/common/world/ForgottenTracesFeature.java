@@ -44,7 +44,8 @@ final class ForgottenTracesFeature extends Feature<NoneFeatureConfiguration> {
                 if (trace < (road ? 0.08 : 0.19)) continue;
                 var ground = new BlockPos(x, level.getHeight(Heightmap.Types.WORLD_SURFACE, x, z) - 1, z);
                 if (!level.getBiome(ground).is(Alfheim.FORGOTTEN_LAND) ||
-                        !level.getBlockState(ground).is(CMBlocks.FORGOTTEN_PATH.get())) continue;
+                        !level.getBlockState(ground).is(CMBlocks.FORGOTTEN_PATH.get()))
+                    continue;
                 var stone = trace > 0.38 ? CMBlocks.ERODED_LIVINGROCK.get() : BotaniaBlocks.livingrock;
                 placed |= level.setBlock(ground, stone.defaultBlockState(), 2);
                 if (wall && trace > 0.43) level.setBlock(ground.above(), stone.defaultBlockState(), 2);

@@ -17,12 +17,11 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.block.Blocks;
 
 import com.magicbee.ctnhmana.CTNHMana;
+import com.magicbee.ctnhmana.client.render.ElementRitualRender;
 import com.magicbee.ctnhmana.client.render.EternalGardenRender;
 import com.magicbee.ctnhmana.client.render.ManaCondenserRender;
-import com.magicbee.ctnhmana.common.multiblock.EternalGarden;
 import com.magicbee.ctnhmana.common.multiblock.ElementRitualAltar;
-import com.magicbee.ctnhmana.client.render.ElementRitualRender;
-import static com.gregtechceu.gtceu.common.data.models.GTMachineModels.createBasicMachineModel;
+import com.magicbee.ctnhmana.common.multiblock.EternalGarden;
 import com.magicbee.ctnhmana.common.multiblock.ManaCondenserMachine;
 import com.magicbee.ctnhmana.common.parts.CMPartsAbility;
 import com.magicbee.ctnhmana.registry.CMBlocks;
@@ -33,6 +32,7 @@ import vazkii.botania.common.block.BotaniaFlowerBlocks;
 
 import static com.gregtechceu.gtceu.api.GTValues.EV;
 import static com.gregtechceu.gtceu.common.data.GTBlocks.*;
+import static com.gregtechceu.gtceu.common.data.models.GTMachineModels.createBasicMachineModel;
 import static com.gregtechceu.gtceu.common.data.models.GTMachineModels.createWorkableCasingMachineModel;
 import static com.hollingsworth.arsnouveau.setup.registry.BlockRegistry.*;
 import static com.hollingsworth.arsnouveau.setup.registry.BlockRegistry.VEXING_LOG;

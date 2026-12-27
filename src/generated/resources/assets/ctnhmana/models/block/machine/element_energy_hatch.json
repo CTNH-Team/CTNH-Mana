@@ -1,0 +1,26 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "gtceu:machine",
+  "machine": "ctnhmana:element_energy_hatch",
+  "replaceable_textures": [
+    "all"
+  ],
+  "variants": {
+    "is_formed=false": {
+      "model": {
+        "parent": "ctnhmana:block/machine/part/element_energy_hatch",
+        "textures": {
+          "all": "ctnhmana:block/casings/living_rock_casing"
+        }
+      }
+    },
+    "is_formed=true": {
+      "model": {
+        "parent": "ctnhmana:block/machine/part/element_energy_hatch",
+        "textures": {
+          "all": "ctnhmana:block/casings/living_rock_casing"
+        }
+      }
+    }
+  }
+}

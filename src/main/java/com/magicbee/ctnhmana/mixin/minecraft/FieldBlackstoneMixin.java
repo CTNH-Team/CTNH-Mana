@@ -16,7 +16,8 @@ public abstract class FieldBlackstoneMixin {
 
     @Inject(method = "setBlocksDirty", at = @At("HEAD"))
     private void ctnhmana$trackBlackstone(BlockPos pos, BlockState old, BlockState state, CallbackInfo ci) {
-        if (old.getBlock() == state.getBlock() || !((ClientLevel) (Object) this).dimension().equals(Alfheim.LEVEL)) return;
+        if (old.getBlock() == state.getBlock() || !((ClientLevel) (Object) this).dimension().equals(Alfheim.LEVEL))
+            return;
         if (FieldBlackstoneEffect.isStone(old) != FieldBlackstoneEffect.isStone(state)) {
             FieldBlackstoneEffect.changed(pos, state);
         }

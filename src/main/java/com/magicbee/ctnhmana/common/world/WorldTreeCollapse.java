@@ -78,7 +78,8 @@ public final class WorldTreeCollapse extends SavedData {
     @SubscribeEvent
     public static void tick(TickEvent.LevelTickEvent event) {
         if (event.phase != TickEvent.Phase.END || !(event.level instanceof ServerLevel level) ||
-                !level.dimension().equals(Alfheim.LEVEL)) return;
+                !level.dimension().equals(Alfheim.LEVEL))
+            return;
         var data = get(level);
         if (data.heart == null) {
             if (level.isPositionEntityTicking(CENTER)) data.awaken(level);
@@ -97,7 +98,8 @@ public final class WorldTreeCollapse extends SavedData {
     private void awaken(ServerLevel level) {
         // 心室跨过 X/Z 零点。等整个围栏的区块自然加载后再放置，避免读写未生成的邻区块。
         if (!level.hasChunkAt(CENTER.west()) || !level.hasChunkAt(CENTER.north()) ||
-                !level.hasChunkAt(CENTER.north().west())) return;
+                !level.hasChunkAt(CENTER.north().west()))
+            return;
         if (!level.getBlockState(CENTER).is(CMBlocks.WORLD_TREE_HEART.get())) return;
         var entity = CMEntities.WORLD_TREE_HEART.get().create(level);
         if (entity == null) return;
@@ -146,7 +148,8 @@ public final class WorldTreeCollapse extends SavedData {
                     pos.set(px, y + dy, pz);
                     if (!isTree(level.getBlockState(pos).getBlock())) continue;
                     if (level.setBlock(pos, Blocks.AIR.defaultBlockState(),
-                            Block.UPDATE_CLIENTS | Block.UPDATE_SUPPRESS_DROPS)) removed++;
+                            Block.UPDATE_CLIENTS | Block.UPDATE_SUPPRESS_DROPS))
+                        removed++;
                 }
             }
             if (before != removed) level.sendParticles(ParticleTypes.EXPLOSION, x + 0.5, y, z + 0.5, 2, 1, 1, 1, 0);
@@ -216,7 +219,8 @@ public final class WorldTreeCollapse extends SavedData {
                         hit = true;
                     }
                 }
-                if (hit) level.sendParticles(ParticleTypes.EXPLOSION, pos.getX(), pos.getY(), pos.getZ(), 3, 2, 2, 2, 0);
+                if (hit)
+                    level.sendParticles(ParticleTypes.EXPLOSION, pos.getX(), pos.getY(), pos.getZ(), 3, 2, 2, 2, 0);
             }
             if (offset < VOLUME) pending.addFirst(index * VOLUME + offset);
             setDirty();
@@ -231,7 +235,8 @@ public final class WorldTreeCollapse extends SavedData {
         if (x * x + z * z > RADIUS * RADIUS) return false;
         double damage = RUPTURE.noise(x * 0.032, y * 0.043, z * 0.032) +
                 0.25 * RUPTURE.noise(x * 0.13, y * 0.14, z * 0.13);
-        boolean leaves = block == CMBlocks.WORLD_TREE_LEAVES.get() || block == CMBlocks.SCORCHED_WORLD_TREE_LEAVES.get() ||
+        boolean leaves = block == CMBlocks.WORLD_TREE_LEAVES.get() ||
+                block == CMBlocks.SCORCHED_WORLD_TREE_LEAVES.get() ||
                 block == CMBlocks.CORRODED_WORLD_TREE_LEAVES.get();
         return damage > (leaves ? -0.10 : 0.12);
     }

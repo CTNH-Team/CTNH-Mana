@@ -6,19 +6,18 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.BaseEntityBlock;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
@@ -60,7 +59,8 @@ public final class PixieHomeBlock extends BaseEntityBlock {
     @Override
     public BlockState updateShape(BlockState state, Direction side, BlockState neighbor, LevelAccessor level,
                                   BlockPos pos, BlockPos other) {
-        return side == (desert ? Direction.DOWN : Direction.UP) && !canSurvive(state, level, pos) ? Blocks.AIR.defaultBlockState() :
+        return side == (desert ? Direction.DOWN : Direction.UP) && !canSurvive(state, level, pos) ?
+                Blocks.AIR.defaultBlockState() :
                 super.updateShape(state, side, neighbor, level, pos, other);
     }
 
@@ -68,7 +68,8 @@ public final class PixieHomeBlock extends BaseEntityBlock {
     public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player,
                                  InteractionHand hand, BlockHitResult hit) {
         var held = player.getItemInHand(hand);
-        if (!desert || (!held.isEmpty() && !held.is(CMBlocks.IRIDESCENT_CLUSTER.asItem()))) return InteractionResult.PASS;
+        if (!desert || (!held.isEmpty() && !held.is(CMBlocks.IRIDESCENT_CLUSTER.asItem())))
+            return InteractionResult.PASS;
         if (!level.isClientSide && level.getBlockEntity(pos) instanceof PixieHomeBlockEntity home) {
             if (held.isEmpty()) player.setItemInHand(hand, home.takeCrystals());
             else if (home.storeCrystal() && !player.getAbilities().instabuild) held.shrink(1);
@@ -82,7 +83,8 @@ public final class PixieHomeBlock extends BaseEntityBlock {
     }
 
     @Override
-    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
+    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state,
+                                                                  BlockEntityType<T> type) {
         return level.isClientSide ? null : createTickerHelper(type, CMBlockEntities.PIXIE_HOME.get(),
                 PixieHomeBlockEntity::serverTick);
     }

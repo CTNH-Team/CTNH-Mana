@@ -17,7 +17,7 @@ import vazkii.botania.api.mana.spark.ManaSpark;
 
 import java.util.EnumSet;
 
-/** 巨蜂中立行为：被拿三眼系列物品的玩家（优先）/产魔花/功能花/火花吸引，靠近后悬停；没有目标时交还给漫游 goal */
+/** 中立巨蜂优先靠近手持喂食物品的玩家，其次寻找产魔花、功能花和火花。 */
 public class GiantBeeFlowerAttractionGoal extends Goal {
 
     /** 重新扫描间隔（tick） */
@@ -85,14 +85,12 @@ public class GiantBeeFlowerAttractionGoal extends Goal {
         }
     }
 
-    /** 扫描附近拿三眼物品的玩家（优先）/产魔花/功能花/火花，选最近的目标 */
     private void scanTarget() {
         Level level = this.bee.level();
         BlockPos center = this.bee.blockPosition();
-        BlockPos eyePlayer = findNearestEyeHolder(level, center);
-        if (eyePlayer != null) {
-            // 拿着第三只眼系列的玩家优先吸引
-            this.target = eyePlayer;
+        BlockPos feeder = findNearestFeeder(level, center);
+        if (feeder != null) {
+            this.target = feeder;
             return;
         }
         BlockPos nearest = findNearestFlower(level, center, (int) RANGE);
@@ -105,15 +103,14 @@ public class GiantBeeFlowerAttractionGoal extends Goal {
         this.target = nearest;
     }
 
-    /** 找范围内主手/副手拿着第三只眼系列物品的玩家 */
-    private static BlockPos findNearestEyeHolder(Level level, BlockPos center) {
+    private static BlockPos findNearestFeeder(Level level, BlockPos center) {
         BlockPos nearest = null;
         double best = Double.MAX_VALUE;
         AABB area = new AABB(center).inflate(RANGE);
         for (Player player : level.getEntitiesOfClass(Player.class, area, p -> {
             ItemStack mainHand = p.getMainHandItem();
             ItemStack offHand = p.getOffhandItem();
-            return GiantBee.isThirdEyeItem(mainHand) || GiantBee.isThirdEyeItem(offHand);
+            return GiantBee.isFeedingItem(mainHand) || GiantBee.isFeedingItem(offHand);
         })) {
             BlockPos pos = player.blockPosition();
             double dist = pos.distToCenterSqr(center.getX() + 0.5D, center.getY(), center.getZ() + 0.5D);

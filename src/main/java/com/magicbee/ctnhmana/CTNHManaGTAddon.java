@@ -9,8 +9,8 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 
 import com.google.gson.JsonObject;
-import com.magicbee.ctnhmana.data.recipe.*;
 import com.magicbee.ctnhmana.common.world.LivingrockLayer;
+import com.magicbee.ctnhmana.data.recipe.*;
 import com.magicbee.ctnhmana.registry.*;
 import org.jetbrains.annotations.Nullable;
 import tech.vixhentx.mcmod.ctnhlib.data.recipe.RecipeRemovalHelper;

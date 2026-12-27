@@ -1,0 +1,72 @@
+{
+  "parent": "ctnhmana:bee/picnic",
+  "display": {
+    "icon": {
+      "item": "ctnhmana:wish_bee"
+    },
+    "title": {
+      "translate": "advancements.ctnhmana.bee.past.title",
+      "fallback": "蜜蜂的旧日"
+    },
+    "description": {
+      "translate": "advancements.ctnhmana.bee.past.description",
+      "fallback": "探索 CTNHMana 的全部三座结构。"
+    },
+    "frame": "challenge",
+    "hidden": true,
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "picnic": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "location": {
+            "dimension": "minecraft:overworld",
+            "structure": "ctnhmana:picnic",
+            "position": {
+              "x": {
+                "min": 51311,
+                "max": 51591.999
+              },
+              "y": {
+                "min": 80,
+                "max": 281
+              },
+              "z": {
+                "min": 82335,
+                "max": 82628.999
+              }
+            }
+          }
+        }
+      }
+    },
+    "moonflower": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "location": {
+            "structure": "ctnhmana:moonflower"
+          }
+        }
+      }
+    },
+    "yurikosword": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "location": {
+            "structure": "ctnhmana:yurikosword"
+          }
+        }
+      }
+    }
+  },
+  "rewards": {
+    "loot": [
+      "ctnhmana:advancements/wish_bee"
+    ]
+  }
+}

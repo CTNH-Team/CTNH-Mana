@@ -56,16 +56,16 @@ public class FlowerBoxBlockEntity extends BotaniaBlockEntity implements ITooltip
     @EN("Waiting for rebirth")
     public static Lang dormant;
 
-    @CN("元素能量中继节点  [%s, %s, %s]")
-    @EN("Elemental energy relay  [%s, %s, %s]")
+    @CN("元素能量输出至 [%s, %s, %s]")
+    @EN("Elemental energy output [%s, %s, %s]")
     public static Lang connected;
 
     @CN("已解除中继绑定")
     @EN("Relay unlinked")
     public static Lang disconnected;
 
-    @CN("请选择距花格箱 8 格以内的元素能量中继节点")
-    @EN("Select an elemental energy relay within 8 blocks of the flower box.")
+    @CN("请选择距花格箱 8 格以内的中继节点或元素能量中介仓")
+    @EN("Select a relay or elemental energy hatch within 8 blocks of the flower box.")
     public static Lang invalidRelay;
 
     @CN("中继节点已满或储存了其他元素")
@@ -99,8 +99,7 @@ public class FlowerBoxBlockEntity extends BotaniaBlockEntity implements ITooltip
 
     @Override
     public boolean bindTo(Player player, ItemStack wand, BlockPos pos, Direction side) {
-        if (level == null || !inRange(pos) || !level.hasChunkAt(pos) ||
-                !(level.getBlockEntity(pos) instanceof ElementRelayBlockEntity)) {
+        if (level == null || !inRange(pos) || ElementReceiver.at(level, pos) == null) {
             if (level != null && !level.isClientSide) player.displayClientMessage(invalidRelay.translate(), true);
             return false;
         }
@@ -122,7 +121,8 @@ public class FlowerBoxBlockEntity extends BotaniaBlockEntity implements ITooltip
     private void transferToRelay() {
         // 不加载目标区块。区块卸载时保留绑定，确认节点被拆除后才清理。
         if (relayPos == null || !level.hasChunkAt(relayPos)) return;
-        if (!(level.getBlockEntity(relayPos) instanceof ElementRelayBlockEntity relay)) {
+        var relay = ElementReceiver.at(level, relayPos);
+        if (relay == null) {
             relayPos = null;
             dirtyStorage = true;
         } else if (stored > 0) {
@@ -388,7 +388,8 @@ public class FlowerBoxBlockEntity extends BotaniaBlockEntity implements ITooltip
         super.onDataPacket(net, packet);
         // 中继可能在同步前已取走全部产出，按生产时刻而非净库存变化触发工作粒子。
         if (level == null || !level.isClientSide || lastProduction == before || element == null ||
-                flower.isEmpty() || recovering()) return;
+                flower.isEmpty() || recovering())
+            return;
         int color = FlowerElements.color(element);
         float red = (color >> 16 & 255) / 255F;
         float green = (color >> 8 & 255) / 255F;

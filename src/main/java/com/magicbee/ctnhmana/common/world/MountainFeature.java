@@ -73,7 +73,8 @@ final class MountainFeature extends Feature<NoneFeatureConfiguration> {
             for (int dx = -1; dx <= 1; dx++) {
                 for (int dz = -1; dz <= 1; dz++) {
                     if (random.nextInt(4) == 0 || ((x + dx) >> 4) != (x >> 4) ||
-                            ((z + dz) >> 4) != (z >> 4)) continue;
+                            ((z + dz) >> 4) != (z >> 4))
+                        continue;
                     var ground = floor(level, center.offset(dx, 0, dz));
                     if (ground == null) continue;
                     level.setBlock(ground, moss.defaultBlockState(), 2);
@@ -135,7 +136,8 @@ final class MountainFeature extends Feature<NoneFeatureConfiguration> {
                 var pos = ground[x + rim][z + rim];
                 if (pos == null) continue;
                 if (x * x + z * z <= radius * radius) {
-                    for (int y = pos.getY(); y > low; y--) level.setBlock(pos.atY(y), Blocks.AIR.defaultBlockState(), 2);
+                    for (int y = pos.getY(); y > low; y--)
+                        level.setBlock(pos.atY(y), Blocks.AIR.defaultBlockState(), 2);
                     level.setBlock(pos.atY(low), Blocks.WATER.defaultBlockState(), 2);
                     if (x * x + z * z <= (radius - 2) * (radius - 2)) {
                         level.setBlock(pos.atY(low - 1), Blocks.WATER.defaultBlockState(), 2);

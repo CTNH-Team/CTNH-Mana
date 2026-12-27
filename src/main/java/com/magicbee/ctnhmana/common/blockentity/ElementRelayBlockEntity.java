@@ -1,12 +1,14 @@
 package com.magicbee.ctnhmana.common.blockentity;
 
+import com.gregtechceu.gtceu.api.machine.MetaMachine;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
@@ -17,17 +19,17 @@ import com.hollingsworth.arsnouveau.api.client.ITooltipProvider;
 import com.magicbee.ctnhmana.common.flowerbox.FlowerElements;
 import com.magicbee.ctnhmana.common.item.rune.RuneElementType;
 import com.magicbee.ctnhmana.common.multiblock.ElementRitualAltar;
-import com.gregtechceu.gtceu.api.machine.MetaMachine;
 import org.jetbrains.annotations.Nullable;
 import tech.vixhentx.mcmod.ctnhlib.langprovider.Lang;
-import vazkii.botania.common.block.block_entity.BotaniaBlockEntity;
 import vazkii.botania.api.block.WandBindable;
+import vazkii.botania.common.block.block_entity.BotaniaBlockEntity;
 
 import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 
-public class ElementRelayBlockEntity extends BotaniaBlockEntity implements ITooltipProvider, WandBindable {
+public class ElementRelayBlockEntity extends BotaniaBlockEntity
+                                     implements ITooltipProvider, WandBindable, ElementReceiver {
 
     public static final int CAPACITY = 100_000_000;
     private static final int LINK_RANGE = 15;
@@ -35,11 +37,11 @@ public class ElementRelayBlockEntity extends BotaniaBlockEntity implements ITool
     @EN("No element stored")
     public static Lang empty;
 
-    @CN("输出至中继节点 [%s, %s, %s]")
-    @EN("Output to relay [%s, %s, %s]")
+    @CN("输出至 [%s, %s, %s]")
+    @EN("Output to [%s, %s, %s]")
     public static Lang destination;
-    @CN("请选择距起点 15 格以内的另一个中继节点")
-    @EN("Select another relay within 15 blocks of the source.")
+    @CN("请选择 15 格以内的中继节点或元素能量中介仓")
+    @EN("Select a relay or elemental energy hatch within 15 blocks.")
     public static Lang invalidTarget;
     @CN("无法绑定，元素传输会形成回路")
     @EN("Cannot bind relays in a loop.")
@@ -98,12 +100,12 @@ public class ElementRelayBlockEntity extends BotaniaBlockEntity implements ITool
     @Override
     public boolean bindTo(Player player, ItemStack wand, BlockPos pos, Direction side) {
         if (level == null) return false;
-        if (!inRange(worldPosition, pos) || !level.hasChunkAt(pos) ||
-                !(level.getBlockEntity(pos) instanceof ElementRelayBlockEntity target)) {
+        var receiver = inRange(worldPosition, pos) ? ElementReceiver.at(level, pos) : null;
+        if (receiver == null) {
             if (!level.isClientSide) player.displayClientMessage(invalidTarget.translate(), true);
             return false;
         }
-        if (!pos.equals(output)) {
+        if (!pos.equals(output) && receiver instanceof ElementRelayBlockEntity target) {
             // 只在新建连接时沿下游检查，正常传输每次只访问相邻一跳。
             var visited = new HashSet<BlockPos>();
             visited.add(worldPosition);
@@ -134,7 +136,8 @@ public class ElementRelayBlockEntity extends BotaniaBlockEntity implements ITool
 
     public void transfer() {
         if (level == null || level.isClientSide || output == null || !level.hasChunkAt(output)) return;
-        if (!(level.getBlockEntity(output) instanceof ElementRelayBlockEntity target)) {
+        var target = ElementReceiver.at(level, output);
+        if (target == null) {
             output = null;
             changed();
             return;
@@ -144,16 +147,19 @@ public class ElementRelayBlockEntity extends BotaniaBlockEntity implements ITool
         for (var corner : ElementRitualAltar.CORNERS) {
             var base = worldPosition.subtract(corner);
             if (level.hasChunkAt(base) && MetaMachine.getMachine(level, base) instanceof ElementRitualAltar altar &&
-                    altar.running()) return;
+                    altar.running())
+                return;
         }
         int moved = target.receive(element, stored);
         if (moved > 0) extract(element, moved, false);
     }
 
     // 花格箱与上游节点共用同一入口，按实际接收量结算。
-    int receive(RuneElementType type, int amount) {
+    @Override
+    public int receive(RuneElementType type, int amount) {
         if (level == null || level.isClientSide || type == null || amount <= 0 ||
-                (element != null && type != element)) return 0;
+                (element != null && type != element))
+            return 0;
         int moved = Math.min(amount, CAPACITY - stored);
         if (moved > 0) {
             element = type;

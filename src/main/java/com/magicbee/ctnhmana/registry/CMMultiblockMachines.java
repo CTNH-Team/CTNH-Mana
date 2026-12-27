@@ -1,6 +1,7 @@
 package com.magicbee.ctnhmana.registry;
 
 import com.gregtechceu.gtceu.GTCEu;
+import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.data.RotationState;
 import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition;
 import com.gregtechceu.gtceu.api.machine.multiblock.PartAbility;
@@ -27,6 +28,7 @@ import com.magicbee.ctnhmana.api.pattern.CMPredicates;
 import com.magicbee.ctnhmana.client.render.ManaReactorRender;
 import com.magicbee.ctnhmana.client.render.ZenithMatrixRender;
 import com.magicbee.ctnhmana.common.multiblock.*;
+import com.magicbee.ctnhmana.common.multiblock.loom.RunicLoomMachine;
 import com.magicbee.ctnhmana.common.parts.CMPartsAbility;
 import com.magicbee.ctnhmana.registry.multiblock.BloodMagic;
 import com.magicbee.ctnhmana.registry.multiblock.Botania;
@@ -101,6 +103,80 @@ public class CMMultiblockMachines {
             "Final operating speed +25%"
     })
     public static Lang[] basemanamutiblockLang;
+
+    @CN({
+            "§d§o将万象奇语印刻在符文中",
+            "§c无法超频§r。电压从 §b%s§r 起每升一级，最大并行数变为原来的 §e%s 倍§r。",
+            "§b输入总线§r放入§f空无符文§r和§6定向材料§r，§d催化仓§r放入§a元素灵魄§r和§b精魄§r。",
+            "§e普通模式",
+            "消耗§b精魄§r和§f空无符文§r，按§a元素能量§r配比随机抽取符文。",
+            "§b精魄§r决定符文等级，每枚提供一次对应等级的抽取。",
+            "§a元素灵魄§r提高对应元素占比，并抵扣至多 §e90%%§r 的该元素消耗。",
+            "§6定向模式 §8（暂未开放）",
+            "使用指定的§6定向材料§r合成对应符文。",
+            "无法使用§a元素灵魄§r催化，§a元素能量§r消耗 §c+100%%§r。"
+    })
+    @EN({
+            "§d§oInscribe the whispers of all things into runes.",
+            "§cNo overclocking.§r Each voltage tier above §b%s§r multiplies maximum parallelism by §e%s§r.",
+            "Put §fBlank Runes§r and §6targeting materials§r in the §binput bus§r, and §aspirits§r and §bessences§r in the §dcatalyst hatch§r.",
+            "§eRandom mode",
+            "Consumes §bessences§r and §fBlank Runes§r to draw runes based on §aelemental energy§r shares.",
+            "Each §bessence§r grants one draw of its tier.",
+            "§aElemental spirits§r raise their element's share and offset up to §e90%%§r of its cost.",
+            "§6Targeted mode §8(not yet available)",
+            "Use the specified §6targeting material§r to craft its rune.",
+            "§aElemental spirits§r cannot catalyze this mode. §aElemental energy§r cost §c+100%%§r."
+    })
+    public static Lang[] loomTips;
+
+    private static List<Component> loomTooltips() {
+        List<Component> lines = new ArrayList<>();
+        for (int i = 0; i < loomTips.length; i++) {
+            lines.add(i == 1 ? loomTips[i].translate(GTValues.VN[GTValues.ULV], 2) : loomTips[i].translate());
+        }
+        return lines;
+    }
+
+    // 四角固定柱脚，四边中段共 19 个纯净机械方块位。主控与中央魔法水晶位于同一中轴。
+    public static final MultiblockMachineDefinition RUNIC_LOOM = REGISTRATE
+            .multiblock("runic_loom", RunicLoomMachine::new)
+            .cnLangValue("万象符文锻刻者")
+            .tooltips(loomTooltips())
+            .tier(GTValues.LV)
+            .appearanceBlock(() -> LIVING_ROCK_CASING.get())
+            .rotationState(RotationState.NON_Y_AXIS)
+            .recipeType(CMRecipeTypes.RUNE_WEAVING)
+            .pattern(definition -> {
+                var hatches = Predicates.abilities(CMPartsAbility.SPIRIT_CATALYST).setMinGlobalLimited(1)
+                        .or(Predicates.abilities(CMPartsAbility.ELEMENT_ENERGY).setMinGlobalLimited(1))
+                        .or(Predicates.abilities(PartAbility.INPUT_ENERGY).setMinGlobalLimited(1))
+                        .or(Predicates.abilities(PartAbility.IMPORT_ITEMS).setMinGlobalLimited(1))
+                        .or(Predicates.abilities(PartAbility.EXPORT_ITEMS).setMinGlobalLimited(1));
+                return FactoryBlockPattern.start()
+                        .aisle("CAAAAAC", "CB###BC", "Q#####Q", "Q#####Q", "LB###BL", "DFBCBFD", "###D###")
+                        .aisle("ABBBBBA", "B#####B", "#######", "#######", "BC###CB", "FF###FF", "#DGDGD#")
+                        .aisle("ABFLFBA", "##DDD##", "#######", "#######", "#######", "B#####B", "#GGGGG#")
+                        .aisle("ABLCLBA", "##DCD##", "###P###", "#######", "#######", "C#####C", "DGGGGGD")
+                        .aisle("ABFLFBA", "##DDD##", "#######", "#######", "#######", "B#####B", "#GGGGG#")
+                        .aisle("ABBBBBA", "B#####B", "#######", "#######", "BC###CB", "FF###FF", "#DGDGD#")
+                        .aisle("CAASAAC", "CB###BC", "Q#####Q", "Q#####Q", "LB###BL", "DFBCBFD", "###D###")
+                        .where("S", Predicates.controller(Predicates.blocks(definition.get())))
+                        .where("A", Predicates.blocks(LIVING_ROCK_CASING.get()).or(hatches))
+                        .where("B", Predicates.blocks(BotaniaBlocks.livingrockBrick))
+                        .where("C", Predicates.blocks(BotaniaBlocks.livingrockBrickChiseled))
+                        .where("D", Predicates.blocks(BotaniaBlocks.livingrockBrickSlab))
+                        .where("Q", Predicates.blocks(BotaniaBlocks.lavenderQuartzPillar))
+                        .where("P", Predicates.blocks(BotaniaBlocks.manaPylon))
+                        .where("F", Predicates.blocks(BotaniaBlocks.livingwoodPatternFramed))
+                        .where("L", Predicates.blocks(BotaniaBlocks.livingwoodGlimmering))
+                        .where("G", Predicates.blocks(BotaniaBlocks.manaGlass))
+                        .where("#", Predicates.air())
+                        .build();
+            })
+            .workableCasingModel(CTNHMana.id("block/casings/living_rock_casing"),
+                    CTNHMana.id("block/overlay/manamachine"))
+            .register();
 
     public final static MultiblockMachineDefinition MANA_REACTOR = REGISTRATE
             .multiblock("mana_reactor", holder -> new ManaReactor(holder, 4))

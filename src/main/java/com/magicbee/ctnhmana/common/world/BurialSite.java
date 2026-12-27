@@ -6,7 +6,14 @@ import net.minecraft.world.level.block.Rotation;
 /** 每个 8×8 区块区域保留原有主遗址，并可在空地上增补一处燃烧坑。 */
 record BurialSite(int x, int z, Kind kind, int radiusX, int radiusZ, int depth, Rotation rotation) {
 
-    enum Kind { PIT, DEVICE, WATCHTOWER, TRENCH, IMPACT, PYLON }
+    enum Kind {
+        PIT,
+        DEVICE,
+        WATCHTOWER,
+        TRENCH,
+        IMPACT,
+        PYLON
+    }
 
     int clearance() {
         return switch (kind) {

@@ -7,6 +7,7 @@ import com.gregtechceu.gtceu.common.data.GTMaterials;
 
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.ItemLike;
 import net.minecraftforge.common.Tags;
@@ -50,6 +51,7 @@ public final class ElementRitualRecipes {
 
     // 旧仪式中的对称摆位已折算成件数。相同物品合并，实际堆叠上限由 EMI 和支架分别处理。
     private static class Materials {
+
         private final Map<Item, Integer> counts = new LinkedHashMap<>();
         private final List<Offering> alternatives = new ArrayList<>();
 
@@ -93,6 +95,11 @@ public final class ElementRitualRecipes {
     // 保留原测试配方的单一火元素费用，和奥利哈精魄为核心的正式仪式分开。
     public static final List<Ritual> ALL = List.of(
             bloodAltar(),
+            new Ritual("concerto_rose", new ItemStack(Items.POPPY), new Materials()
+                    .add(runeSpring, 32).add(MUSPELHEIM_RUNE.get(), 16).add(runeFire, 16)
+                    .add(manaDiamond).add(Items.NOTE_BLOCK).build(),
+                    Map.of(FIRE, 100_000, WIND, 30_000, EARTH, 30_000, SIN, 30_000),
+                    200, CMBlocks.CONCERTO_ROSE.asStack(), false),
             new Ritual("terra_broadsword", new ItemStack(terraSword), new Materials()
                     .add(ExtraBotanyItems.orichalcos, 4).add(BotaniaBlocks.terrasteelBlock, 4)
                     .add(ChemicalHelper.get(ingot, AlfSteel).getItem(), 2)
@@ -109,12 +116,14 @@ public final class ElementRitualRecipes {
             new Ritual("twist_rune", ENDSLATE.asStack(), new Materials()
                     .add(SPEED_RUNE_2_ITEM.get(), 4).add(SPEED_RUNE_ITEM.get(), 4)
                     .add(SACRIFICE_RUNE_ITEM.get(), 4).add(SACRIFICE_RUNE_2_ITEM.get(), 4)
-                    .add(ChemicalHelper.get(block, PRIMOVOLITHEST).getItem(), 4).add(Zenith_essence.getBucket(), 3).build(),
+                    .add(ChemicalHelper.get(block, PRIMOVOLITHEST).getItem(), 4).add(Zenith_essence.getBucket(), 3)
+                    .build(),
                     split(500_000, SIN, FIRE, EARTH, WIND), 200, TWIST_RUNE.asStack(), false),
             new Ritual("sacrificial_dagger", new ItemStack(ChemicalHelper.get(gemChipped, GTMaterials.Glass).getItem()),
                     new Materials().add(enderDagger).add(ATHAME.get())
                             .add(ToolHelper.get(GTToolType.KNIFE, GTMaterials.RoseGold).getItem(), 2)
-                            .add(WILDEN_SPIKE.get()).add(DIAMOND_SWORD).add(runeGreed).add(runeWrath).add(redString).build(),
+                            .add(WILDEN_SPIKE.get()).add(DIAMOND_SWORD).add(runeGreed).add(runeWrath).add(redString)
+                            .build(),
                     split(1_000_000, SIN, FIRE, WIND, EARTH), 200, new ItemStack(SACRIFICIAL_DAGGER.get()), true),
             new Ritual("horizon_rune", BROKEN_RUNE.asStack(), new Materials()
                     .add(MUSPELHEIM_RUNE.get(), 2).add(NIFLHEIM_RUNE.get(), 2).add(runeLust, 2).add(runePride, 2)
@@ -145,7 +154,8 @@ public final class ElementRitualRecipes {
                 .add(ChemicalHelper.get(plate, GTMaterials.RedSteel).getItem())
                 .add(ChemicalHelper.get(plateDense, GTMaterials.Obsidian).getItem(), 5)
                 .add(redString).add(superLavaPendant).add(ExtraBotanyItems.shadowium).build(),
-                split(666_666, SIN, FIRE, EARTH, WATER), 1200, new ItemStack(BloodMagicBlocks.BLOOD_ALTAR.get()), false);
+                split(666_666, SIN, FIRE, EARTH, WATER), 1200, new ItemStack(BloodMagicBlocks.BLOOD_ALTAR.get()),
+                false);
     }
 
     // 原配方位于 Core 的 TwistedFusionRecipes，依赖的物品均可从 Mana 已有依赖直接引用。
@@ -153,7 +163,8 @@ public final class ElementRitualRecipes {
         return new Ritual("quasar_rune", new ItemStack(terraSword), new Materials()
                 .add(HORIZEN_RUNE.get(), 2).add(STARLIGHT_RUNE.get(), 2).add(TWIST_RUNE.get(), 2)
                 .add(PROLIFERATION_RUNE.get(), 2).add(OCItems.OMNI_CELL_COMPONENT_1M.get(), 3)
-                .add(OCItems.COMPLEX_OMNI_CELL_COMPONENT_1M.get(), 3).add(OCItems.QUANTUM_OMNI_CELL_COMPONENT_1K.get(), 3)
+                .add(OCItems.COMPLEX_OMNI_CELL_COMPONENT_1M.get(), 3)
+                .add(OCItems.QUANTUM_OMNI_CELL_COMPONENT_1K.get(), 3)
                 .add(CEItems.EU_CELL[ZPM].get(), 3).add(Zenith_essence.getBucket())
                 .add(MIDGARD_RUNE.get()).add(NIFLHEIM_RUNE.get()).add(ALFHEIM_RUNE.get())
                 .add(HELHEIM_RUNE.get()).add(VANAHEIM_RUNE.get()).add(JOETUNHEIM_RUNE.get())

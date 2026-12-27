@@ -1,0 +1,30 @@
+{
+  "parent": "ctnhmana:bee/root",
+  "display": {
+    "icon": {
+      "item": "ctnhmana:supreme_bee_cake"
+    },
+    "title": {
+      "translate": "advancements.ctnhmana.bee.return.title",
+      "fallback": "蜜蜂归来！"
+    },
+    "description": {
+      "translate": "advancements.ctnhmana.bee.return.description",
+      "fallback": "召唤出究极无敌魔力大悲Bee。"
+    },
+    "frame": "goal",
+    "hidden": true,
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "summon": {
+      "trigger": "minecraft:summoned_entity",
+      "conditions": {
+        "entity": {
+          "type": "ctnhmana:giant_bee"
+        }
+      }
+    }
+  }
+}

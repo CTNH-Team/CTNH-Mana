@@ -42,7 +42,8 @@ final class WorldTreeFeature extends Feature<NoneFeatureConfiguration> {
         int x = context.origin().getX() & ~15;
         int z = context.origin().getZ() & ~15;
         if (x >= EXTENT || x < -EXTENT || z >= EXTENT || z < -EXTENT ||
-                !context.level().getLevel().dimension().equals(Alfheim.LEVEL)) return false;
+                !context.level().getLevel().dimension().equals(Alfheim.LEVEL))
+            return false;
         return new Slice(x, z).generate(context.level());
     }
 
@@ -166,7 +167,8 @@ final class WorldTreeFeature extends Feature<NoneFeatureConfiguration> {
             var extra = BurialSite.extraPit(level.getSeed(), minX, minZ, site);
             int dx = bx - ax;
             int dz = bz - az;
-            var state = wood(branch.condition(), false, Math.abs(dx) > Math.abs(dz) ? Direction.Axis.X : Direction.Axis.Z);
+            var state = wood(branch.condition(), false,
+                    Math.abs(dx) > Math.abs(dz) ? Direction.Axis.X : Direction.Axis.Z);
             var pos = new BlockPos.MutableBlockPos();
             for (int x = x0; x <= x1; x++) {
                 for (int z = z0; z <= z1; z++) {
@@ -181,7 +183,8 @@ final class WorldTreeFeature extends Feature<NoneFeatureConfiguration> {
                     while (ground > 1) {
                         var block = level.getBlockState(pos.set(x, ground, z));
                         if (!block.isAir() && !block.is(BlockTags.LOGS) && !block.is(BlockTags.LEAVES) &&
-                                !block.canBeReplaced()) break;
+                                !block.canBeReplaced())
+                            break;
                         ground--;
                     }
                     int half = Mth.floor(Math.sqrt(section));
@@ -284,9 +287,11 @@ final class WorldTreeFeature extends Feature<NoneFeatureConfiguration> {
                     // 叶簇重叠时从天空向下找外露叶面，枝干上的旧坑仍以枝条自身高度为准。
                     int top = pit.canopy() ? HEIGHT - 1 : Math.min(HEIGHT - 2, Mth.floor(center.y) + 14);
                     while (top >= center.y - 2 && (layers[top] == null || layers[top][column] == null ||
-                            layers[top][column].isAir())) top--;
+                            layers[top][column].isAir()))
+                        top--;
                     if (top < center.y - 2 || treeAt(column, top + 1)) continue;
-                    if (!treeAt(column, top) || pit.canopy() && layers[top][column].hasProperty(RotatedPillarBlock.AXIS)) {
+                    if (!treeAt(column, top) ||
+                            pit.canopy() && layers[top][column].hasProperty(RotatedPillarBlock.AXIS)) {
                         continue;
                     }
                     // 顺着表面挖出碗状凹陷，薄枝与原有烧蚀孔边缘至少保留一层支撑。

@@ -23,7 +23,8 @@ public class ItemTags {
         });
         create(provider, CMTags.ELEMENT_WATER, runeWater, runeSpring, runeWinter, runeSloth, runeMana,
                 STARLIGHT_RUNE.get(), QUASAR_RUNE.get(), PROLIFERATION_RUNE.get(),
-                VANAHEIM_RUNE.get(), ALFHEIM_RUNE.get(), JOETUNHEIM_RUNE.get(), NIFLHEIM_RUNE.get(), HELHEIM_RUNE.get());
+                VANAHEIM_RUNE.get(), ALFHEIM_RUNE.get(), JOETUNHEIM_RUNE.get(), NIFLHEIM_RUNE.get(),
+                HELHEIM_RUNE.get());
         create(provider, CMTags.ELEMENT_FIRE, runeFire, runeSummer, runeWrath, runeMana, HORIZEN_RUNE.get(),
                 STARLIGHT_RUNE.get(), TWIST_RUNE.get(), QUASAR_RUNE.get(),
                 ASGARD_RUNE.get(), MUSPELHEIM_RUNE.get(), NIDAVELLIR_RUNE.get());

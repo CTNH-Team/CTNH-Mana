@@ -46,4 +46,5 @@ public class CMMobEffects {
             "wither_cloud", WitherCloudEffect::new);
     public static final RegistryObject<RealityDissociationEffect> REALITY_DISSOCIATION = MOB_EFFECTS.register(
             "reality_dissociation", RealityDissociationEffect::new);
+    public static final RegistryObject<CollapseEffect> COLLAPSE = MOB_EFFECTS.register("collapse", CollapseEffect::new);
 }

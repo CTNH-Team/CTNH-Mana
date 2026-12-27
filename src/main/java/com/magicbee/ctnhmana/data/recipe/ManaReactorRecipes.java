@@ -17,6 +17,7 @@ import com.magicbee.ctnhmana.api.recipe.condition.ZenithCondition;
 import com.magicbee.ctnhmana.registry.CMBlocks;
 import com.magicbee.ctnhmana.registry.CMMultiblockMachines;
 import com.magicbee.ctnhmana.registry.multiblock.Botania;
+import com.simibubi.create.AllFluids;
 import vazkii.botania.common.item.BotaniaItems;
 import vazkii.botania.common.lib.BotaniaTags;
 import wayoftime.bloodmagic.common.fluid.BloodMagicFluids;
@@ -40,6 +41,20 @@ import static vazkii.botania.common.item.BotaniaItems.*;
 public class ManaReactorRecipes {
 
     public static void init(Consumer<FinishedRecipe> provider) {
+        MANA_REACTOR_RECIPES.recipeBuilder("supreme_bee_cake")
+                .inputItems(MANA_HONEY_BOTTLE, 3)
+                .inputItems(FADED_DOUGH, 64)
+                .inputItems(CMBlocks.ELVEN_BERRIES.asItem(), 64)
+                .inputItems(CMBlocks.CAMOUFLAGE_CACTUS.asItem(), 64)
+                .inputItems(CMBlocks.IRIDESCENT_CLUSTER.asItem(), 64)
+                .inputItems(Items.EGG, 64)
+                .inputItems(Items.CAKE)
+                .inputFluids(FluidIngredient.of(AllFluids.HONEY.getSource(), 10000))
+                .outputItems(SUPREME_BEE_CAKE)
+                .EUt(V[IV])
+                .duration(1000 * 20)
+                .save(provider);
+
         MANA_REACTOR_RECIPES.recipeBuilder("sacred_instrument")
                 .addCondition(new ZenithCondition(true, "GT", 2))
                 .inputItems(INSTRUMENT_FRAGMENT, 4)

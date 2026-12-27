@@ -13,8 +13,9 @@ import org.spongepowered.asm.mixin.injection.At;
 public abstract class SkyDestroyerExhaustionMixin {
 
     // 仅修改采掘方块产生的消耗，不影响跑跳、战斗或自然回血。
-    @WrapOperation(method = "playerDestroy", at = @At(value = "INVOKE",
-            target = "Lnet/minecraft/world/entity/player/Player;causeFoodExhaustion(F)V"))
+    @WrapOperation(method = "playerDestroy",
+                   at = @At(value = "INVOKE",
+                            target = "Lnet/minecraft/world/entity/player/Player;causeFoodExhaustion(F)V"))
     private void ctnhmana$miningExhaustion(Player player, float amount, Operation<Void> original) {
         var stack = player.getMainHandItem();
         if (stack.getItem() instanceof SkyDestroyerItem) {

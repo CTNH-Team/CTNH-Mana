@@ -32,6 +32,7 @@ public class SkyDestroyerItem extends PickaxeItem {
     private static final int REPAIR_COST = 10;
 
     public enum Rank {
+
         D(0, 0, 0, ChatFormatting.GRAY),
         C(10_000, 1, 25, ChatFormatting.GREEN),
         B(1_000_000, 2, 50, ChatFormatting.AQUA),
@@ -166,7 +167,8 @@ public class SkyDestroyerItem extends PickaxeItem {
     // 使用原版耐久附魔判定，但在耐久归零后保留镐和永久等级。
     private static void wear(ItemStack stack, LivingEntity entity, int amount) {
         if (entity.level().isClientSide || !stack.isDamageableItem() ||
-                entity instanceof Player player && player.isCreative()) return;
+                entity instanceof Player player && player.isCreative())
+            return;
         int remaining = stack.getMaxDamage() - stack.getDamageValue();
         if (remaining > 0) stack.hurt(Math.min(amount, remaining), entity.getRandom(),
                 entity instanceof ServerPlayer server ? server : null);

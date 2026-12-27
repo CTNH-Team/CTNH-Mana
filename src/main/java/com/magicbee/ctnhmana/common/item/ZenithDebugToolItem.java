@@ -176,7 +176,8 @@ public class ZenithDebugToolItem extends Item implements HeldItemUIFactory.IHeld
                 new ColorRectTexture(0xFF382250), new ColorBorderTexture(1, 0xFFBB75ED),
                 new TextTexture(() -> Component.translatableWithFallback(toggleRuin.key(), "切换毁灭季").getString())),
                 click -> {
-                    if (click.isRemote || !(player instanceof ServerPlayer server) || !holder.getHeld().is(this)) return;
+                    if (click.isRemote || !(player instanceof ServerPlayer server) || !holder.getHeld().is(this))
+                        return;
                     var level = server.serverLevel().getServer().getLevel(Alfheim.LEVEL);
                     if (level == null) return;
                     boolean entering = !DestructionSeason.isActive(level);
