@@ -100,7 +100,7 @@ public final class ArcaneWandUi {
         panel(5, 5, 106, 198);
         label(9, 11, 98, GOLD, () -> skillsText.translate().getString());
         for (var skill : ArcaneSkill.ALL) {
-            var button = new ButtonWidget(11, 27, 94, 12, new GuiTextureGroup(
+            var button = new ButtonWidget(11, 27, 94, 11, new GuiTextureGroup(
                     new ColorRectTexture(skill.active ? 0xFF23223F : 0xFF10353A),
                     new TextTexture(() -> (draft.contains(skill) ? "§6◆ " : "") +
                             skill.label(holder.getHeld()).getString())),
@@ -227,8 +227,8 @@ public final class ArcaneWandUi {
                 button.setVisible(visible);
                 if (visible) {
                     button.setHoverTooltips(skill.details(holder.getHeld()));
-                    // 十二行技能与下方的装备提示分开。
-                    button.setSelfPosition(11, 24 + unlocked.size() * 13);
+                    // 为 IV 级技能保留空间，末行不能盖住下方的装备提示。
+                    button.setSelfPosition(11, 24 + unlocked.size() * 11);
                     unlocked.add(skill);
                 }
             }

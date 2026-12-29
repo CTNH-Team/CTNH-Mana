@@ -41,6 +41,7 @@ import com.magicbee.ctnhmana.common.machine.SubspaceTunnelMachine;
 import com.magicbee.ctnhmana.common.machine.miner.DisplacementMiner;
 import com.magicbee.ctnhmana.common.multiblock.loom.ElementEnergyHatch;
 import com.magicbee.ctnhmana.common.multiblock.loom.SpiritCatalystHatch;
+import com.magicbee.ctnhmana.common.parts.AbundanceHatch;
 import com.magicbee.ctnhmana.common.parts.CMPartsAbility;
 import com.magicbee.ctnhmana.common.parts.CentralControlBus;
 import com.magicbee.ctnhmana.common.parts.ExtendedCentralControlBus;
@@ -80,14 +81,14 @@ public class CMMachines {
     @CN("§7工作时消耗 §f%s EU/t§7，每秒挖掘 §f%s §7个矿石")
     @EN("§7Uses §f%s EU/t§7 while working, mining §f%s§7 ores per second")
     public static Lang displacementSpeed;
-    @CN("§b工作范围：§f7×7×7 §7· 双倍掉落，无精准采集")
-    @EN("§bWorking area: §f7×7×7 §7· Double drops, no Silk Touch")
+    @CN("§b工作范围：§f7×20×7 §7· 双倍掉落，无精准采集")
+    @EN("§bWorking area: §f7×20×7 §7· Double drops, no Silk Touch")
     public static Lang displacementMining;
     @CN("§d魔力消耗：§f16 §7点/秒，每次偏移额外消耗 §f1,000 §7点")
     @EN("§dMana cost: §f16 §7per second, plus §f1,000 §7per displacement")
     public static Lang displacementCost;
-    @CN("§7插入配对的量子缠绕奇点后，自动连接 AE 网络并从中抽取电力")
-    @EN("§7Insert a paired Quantum Entangled Singularity to automatically connect to an ME network and draw EU.")
+    @CN("§7插入已绑定的超链接卡，自动连接 ME 无线访问点并从网络抽取 EU")
+    @EN("§7Insert a linked Hyperlink Card to connect to an ME Wireless Access Point and draw EU.")
     public static Lang displacementLink;
     @CN("§7开启自动偏移后，联网时若该区域没有矿石，机器会自动随机偏移")
     @EN("§7Enable auto shift to randomly relocate when connected and the area runs out of ores.")
@@ -511,6 +512,17 @@ public class CMMachines {
             .abilities(CMPartsAbility.ELEMENT_ENERGY)
             .model(GTMachineModels.createOverlayCasingMachineModel(CTNHMana.id("block/casings/living_rock_casing"),
                     CTNHMana.id("block/machine/part/element_energy_hatch")))
+            .register();
+
+    public static final MachineDefinition ABUNDANCE_HATCH = REGISTRATE
+            .machine("abundance_hatch", AbundanceHatch::new)
+            .cnLangValue("丰饶献祭仓")
+            .tier(LV)
+            .modelProperty(IS_FORMED, false)
+            .rotationState(RotationState.ALL)
+            .abilities(CMPartsAbility.ABUNDANCE)
+            .model(GTMachineModels.createOverlayCasingMachineModel(CTNHMana.id("block/casings/zenith_casing"),
+                    CTNHMana.id("block/machine/part/abundance_hatch")))
             .register();
 
     public static final MachineDefinition SPIRIT_CATALYST_HATCH = REGISTRATE

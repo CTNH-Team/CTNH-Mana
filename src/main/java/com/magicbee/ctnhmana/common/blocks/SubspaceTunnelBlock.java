@@ -34,8 +34,8 @@ public class SubspaceTunnelBlock extends MetaMachineBlock {
 
     public static final BooleanProperty OCCUPIED = BooleanProperty.create("occupied");
 
-    @CN("右键方块召唤亚空间应用隧道，持续 300 秒。提供 1000 AE/t 和 16 个频道，放入量子纠缠奇点连接 ME 量子桥")
-    @EN("Summon a Subspace ME Tunnel for 300 s on a block face. Supplies 1,000 AE/t and 16 channels. Insert a Quantum Entangled Singularity to link to an ME Quantum Bridge")
+    @CN("右键方块召唤亚空间应用隧道，持续 %s 秒并强加载所在区块。提供 1000 AE/t 和 16 个频道，插入已绑定的超链接卡连接 ME 无线访问点")
+    @EN("Summon a Subspace ME Tunnel for %s s and keep its chunk ticking. Supplies 1,000 AE/t and 16 channels. Insert a linked Hyperlink Card to connect to an ME Wireless Access Point")
     public static Lang summonInfo;
 
     public SubspaceTunnelBlock(Properties properties, MachineDefinition definition) {
@@ -49,12 +49,14 @@ public class SubspaceTunnelBlock extends MetaMachineBlock {
         builder.add(OCCUPIED);
     }
 
-    public static ArcaneSkill.Spell spell(@Nullable UseOnContext context) {
-        return new ArcaneSkill.Spell(15000, 1200 * 20, player -> context != null && summon(player, context),
-                () -> summonInfo.translate());
+    public static ArcaneSkill.Spell spell(@Nullable UseOnContext context, int tier) {
+        int seconds = tier >= 2 ? 400 : 300;
+        return new ArcaneSkill.Spell(15000, (tier >= 2 ? 1000 : 1200) * 20,
+                player -> context != null && summon(player, context, seconds * 20),
+                () -> summonInfo.translate(seconds));
     }
 
-    private static boolean summon(ServerPlayer player, UseOnContext context) {
+    private static boolean summon(ServerPlayer player, UseOnContext context, int duration) {
         var level = player.serverLevel();
         var face = context.getClickedFace();
         var pos = context.getClickedPos().relative(face);
@@ -73,7 +75,7 @@ public class SubspaceTunnelBlock extends MetaMachineBlock {
             snapshot.restore(true, true);
             return false;
         }
-        tunnel.summon(player);
+        tunnel.summon(player, duration);
         level.playSound(null, pos, SoundEvents.ENDERMAN_TELEPORT, SoundSource.BLOCKS, 0.8F, 0.75F);
         level.sendParticles(ParticleTypes.REVERSE_PORTAL, pos.getX() + 0.5, pos.getY() + 0.5,
                 pos.getZ() + 0.5, 48, 0.55, 0.55, 0.55, 0.04);

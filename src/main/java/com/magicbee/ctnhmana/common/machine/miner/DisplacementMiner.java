@@ -47,23 +47,25 @@ import net.minecraftforge.common.Tags;
 import net.minecraftforge.common.world.ForgeChunkManager;
 import net.minecraftforge.fluids.capability.IFluidHandler.FluidAction;
 
-import appeng.blockentity.qnb.QuantumBridgeBlockEntity;
+import com.magicbee.ctnhmana.common.item.equipment.HyperlinkCardItem;
 import com.ctnhlang.CN;
 import com.ctnhlang.EN;
 import com.magicbee.ctnhmana.CTNHMana;
+import com.magicbee.ctnhmana.data.HyperlinkDestinations;
+import com.magicbee.ctnhmana.common.machine.SubspaceTunnelMachine;
 import com.magicbee.ctnhmana.registry.CMMaterials;
 import tech.vixhentx.mcmod.ctnhlib.langprovider.Lang;
 import tech.vixhentx.mcmod.ctnhlib.utils.MachineUtils;
 
 import java.util.ArrayDeque;
-import java.util.ArrayList;
 import java.util.List;
 
-public class DisplacementMiner extends WorkableTieredMachine implements IFancyUIMachine {
+public class DisplacementMiner extends WorkableTieredMachine implements IFancyUIMachine, HyperlinkDestinations.Destination {
 
     public static final int AMPS = 4;
     public static final long EUT = AMPS * GTValues.V[GTValues.LuV];
     public static final int ORES_PER_SECOND = 7;
+    private static final int SCAN_HEIGHT = 20;
     private static final int MANA_CAPACITY = 16000;
     private static final int SHIFT_COST = 1000;
 
@@ -106,8 +108,8 @@ public class DisplacementMiner extends WorkableTieredMachine implements IFancyUI
     @CN("正在寻找落点")
     @EN("Finding site")
     public static Lang searching;
-    @CN("量子缠绕奇点")
-    @EN("Quantum Entangled Singularity")
+    @CN("已绑定的超链接卡")
+    @EN("Linked Hyperlink Card")
     public static Lang singularityHint;
 
     @Persisted
@@ -117,7 +119,7 @@ public class DisplacementMiner extends WorkableTieredMachine implements IFancyUI
     final NotifiableFluidTank tank = attachTrait(new NotifiableFluidTank(this, 1, 16000, IO.NONE, IO.IN)
             .setFilter(stack -> stack.isFluidEqual(CMMaterials.Mana.getFluid(1))));
     @Persisted
-    final CustomItemStackHandler singularity = singleSlot();
+    final CustomItemStackHandler singularity = singleSlot(); // 保留旧存档键，旧奇点可取出。
     @Persisted
     private final CustomItemStackHandler battery = singleSlot();
     @Persisted
@@ -138,6 +140,15 @@ public class DisplacementMiner extends WorkableTieredMachine implements IFancyUI
     int spiralIndex;
     @Persisted
     int spiralRotation;
+    // 只记录已成功迁移的落点。单独保存数量，避免把合法坐标 (0, 0, 0) 当成空位。
+    @Persisted
+    long[] recentLandings = new long[MinerDisplacement.HISTORY_SIZE];
+    @Persisted
+    int landingCount;
+    @Persisted
+    int[] deferredSteps = new int[MinerDisplacement.HISTORY_SIZE * 8];
+    @Persisted
+    int deferredCount;
 
     private final MinerLink link = new MinerLink(this);
     private final RecipeHandlerGroup outputs = new RecipeHandlerGroup();
@@ -155,11 +166,12 @@ public class DisplacementMiner extends WorkableTieredMachine implements IFancyUI
         // ME 优先接收产物，未使用网络时可在 GT 面板自行打开相邻自动输出。
         autoOutput.setAutoOutputItems(false);
         attachPersistentTrait("auto_output", autoOutput);
-        singularity.setFilter(QuantumBridgeBlockEntity::isValidEntangledSingularity);
+        singularity.setFilter(HyperlinkCardItem::isBound);
         battery.setFilter(stack -> GTCapabilityHelper.getElectricItem(stack) != null);
         filter.setFilter(stack -> stack.is(GTItems.ITEM_FILTER.asItem()) || stack.is(GTItems.TAG_FILTER.asItem()));
         filter.setOnContentsChanged(this::resetScan);
         singularity.setOnContentsChanged(() -> {
+            HyperlinkDestinations.update(this);
             link.disconnect();
             markDirty();
         });
@@ -238,7 +250,11 @@ public class DisplacementMiner extends WorkableTieredMachine implements IFancyUI
         var marker = filter.getStackInSlot(0);
         var matcher = marker.isEmpty() ? null : ItemFilter.loadFilter(marker);
         var center = getPos();
-        for (var pos : BlockPos.betweenClosed(center.offset(-3, -3, -3), center.offset(3, 3, 3))) {
+        // 含机器所在层，向下 10 格、向上 9 格。贴近世界上下界时平移扫描窗口，保持 20 层。
+        int bottom = Math.max(level.getMinBuildHeight(),
+                Math.min(center.getY() - SCAN_HEIGHT / 2, level.getMaxBuildHeight() - SCAN_HEIGHT));
+        var start = center.offset(-3, bottom - center.getY(), -3);
+        for (var pos : BlockPos.betweenClosed(start, start.offset(6, SCAN_HEIGHT - 1, 6))) {
             if (level.isOutsideBuildHeight(pos) || !level.getWorldBorder().isWithinBounds(pos)) continue;
             var block = level.getBlockState(pos);
             if (!block.is(Tags.Blocks.ORES) || block.hasBlockEntity() || block.getDestroySpeed(level, pos) < 0)
@@ -324,26 +340,44 @@ public class DisplacementMiner extends WorkableTieredMachine implements IFancyUI
     }
 
     /** 只有新落点提交成功后才扣除魔力，失败回滚使用的快照始终保留完整余额。 */
-    void arrived(ServerLevel level) {
+    void arrived() {
+        forced = true; // 迁移前已用新坐标申请了 ticking 票据。
         mana -= SHIFT_COST;
         shifts++;
+        System.arraycopy(recentLandings, 0, recentLandings, 1, recentLandings.length - 1);
+        recentLandings[0] = getPos().asLong();
+        landingCount = Math.min(landingCount + 1, recentLandings.length);
         resetScan();
-        force(level, true);
+    }
+
+    static boolean setTicket(ServerLevel level, BlockPos pos, boolean enable) {
+        return ForgeChunkManager.forceChunk(level, CTNHMana.MODID, pos, pos.getX() >> 4, pos.getZ() >> 4,
+                enable, true);
     }
 
     void force(ServerLevel level, boolean enable) {
         if (forced == enable) return;
-        var pos = getPos();
-        ForgeChunkManager.forceChunk(level, CTNHMana.MODID, pos, pos.getX() >> 4, pos.getZ() >> 4, enable, true);
-        forced = enable;
+        if (setTicket(level, getPos(), enable) || !enable) forced = enable;
+    }
+
+    void restoreTicketState(DisplacementMiner original) {
+        // 回滚时方块实体已重建，旧坐标的票据从未释放。
+        forced = original.forced;
     }
 
     public static void registerChunkValidation() {
         ForgeChunkManager.setForcedChunkLoadingCallback(CTNHMana.MODID, (level, helper) -> {
-            for (var pos : new ArrayList<>(helper.getBlockTickets().keySet())) {
-                if (!(MetaMachine.getMachine(level, pos) instanceof DisplacementMiner machine) ||
-                        !machine.isWorkingEnabled())
+            for (var entry : helper.getBlockTickets().entrySet()) {
+                var pos = entry.getKey();
+                var holder = MetaMachine.getMachine(level, pos);
+                // 同一模组共用验证回调。隧道需要持续运行，过期后自行拆除并释放票据。
+                if (holder instanceof SubspaceTunnelMachine) continue;
+                if (!(holder instanceof DisplacementMiner machine) || !machine.isWorkingEnabled()) {
                     helper.removeAllTickets(pos);
+                    continue;
+                }
+                // Forge 重复添加同一票据返回 false，重启时直接接管已保存的 ticking 票据。
+                machine.forced = entry.getValue().getSecond().contains(net.minecraft.world.level.ChunkPos.asLong(pos));
             }
         });
     }
@@ -361,7 +395,19 @@ public class DisplacementMiner extends WorkableTieredMachine implements IFancyUI
     }
 
     @Override
+    public boolean hasLinkedCard() {
+        return HyperlinkCardItem.isBound(singularity.getStackInSlot(0));
+    }
+
+    @Override
+    public void onLoad() {
+        super.onLoad();
+        HyperlinkDestinations.update(this);
+    }
+
+    @Override
     public void onMachineRemoved() {
+        HyperlinkDestinations.remove(this);
         if (getLevel() instanceof ServerLevel level) force(level, false);
         clearInventory(output.storage);
         clearInventory(singularity);

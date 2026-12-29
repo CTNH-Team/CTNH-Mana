@@ -1,6 +1,5 @@
 package com.magicbee.ctnhmana.data.recipe;
 
-import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 import com.gregtechceu.gtceu.api.recipe.ingredient.fluid.FluidIngredient;
@@ -33,7 +32,6 @@ import static com.gregtechceu.gtceu.api.data.tag.TagPrefix.frameGt;
 import static com.gregtechceu.gtceu.common.data.GTItems.ULTRA_HIGH_POWER_INTEGRATED_CIRCUIT_WAFER;
 import static com.magicbee.ctnhmana.registry.CMItems.*;
 import static com.magicbee.ctnhmana.registry.CMMaterials.*;
-import static com.magicbee.ctnhmana.registry.CMRecipeTypes.BLOOD_ALTAR_RECIPES;
 
 public class ManaCircuitRecipes {
 
@@ -73,23 +71,21 @@ public class ManaCircuitRecipes {
                 .mana(250000)
                 .save(provider);
 
-        BLOOD_ALTAR_RECIPES.recipeBuilder("etching_circuit")// 符石电路基板
+        BloodAltarRecipeBuilder.industrialRecipe("etching_circuit",
+                new BloodAltarCondition(3, 100, 100 * 200, "etching"))// 符石电路基板
                 .inputItems(BloodMagicItems.BLANK_RUNE_ITEM.get(), 1)
                 .circuitMeta(1)
                 .outputItems(CMItems.RUNE_CIRCUIT_BOARD, 1)
                 .duration(200)
-                .EUt(GTValues.VA[GTValues.HV])
-                .addCondition(new BloodAltarCondition(3, 100, 100 * 200, "etching"))
                 .save(provider);
-        BLOOD_ALTAR_RECIPES.recipeBuilder("bloody_diode")// 血染逻辑二极管
+        BloodAltarRecipeBuilder.industrialRecipe("bloody_diode",
+                new BloodAltarCondition(2, 40, 450 * 40))// 血染逻辑二极管
                 .inputItems(ChemicalHelper.get(dust, CMMaterials.COAGULBLOODGOLD, 2))
                 .inputItems(ChemicalHelper.get(TagPrefix.wireFine, CMMaterials.HEMOPLATINUM, 12))
                 .inputFluids(GTMaterials.Polyethylene.getFluid(144))
                 .outputItems(BLOOD_DIODE, 6)
                 .circuitMeta(2)
                 .duration(450)
-                .EUt(GTValues.VA[GTValues.MV])
-                .addCondition(new BloodAltarCondition(2, 40, 450 * 40))
                 .save(provider);
         BloodAltarRecipeBuilder.builder("bloody_resistor")// 血染逻辑电阻
                 .input(GTItems.SMD_RESISTOR.asStack())
@@ -100,7 +96,8 @@ public class ManaCircuitRecipes {
                 .syphon(5000)
                 .drainRate(1000)
                 .save(provider);
-        BLOOD_ALTAR_RECIPES.recipeBuilder("bloody_capacitor")// 血染逻辑电容
+        BloodAltarRecipeBuilder.industrialRecipe("bloody_capacitor",
+                new BloodAltarCondition(2, 40, 450 * 40))// 血染逻辑电容
                 .inputItems(ChemicalHelper.get(TagPrefix.foil, GTMaterials.Electrum, 32))
                 .inputItems(ChemicalHelper.get(TagPrefix.foil, CMMaterials.COAGULBLOODGOLD, 8))
                 .inputItems(BloodMagicItems.REAGENT_LAVA)
@@ -108,10 +105,9 @@ public class ManaCircuitRecipes {
                 .outputItems(BLOOD_CAPACITOR, 6)
                 .circuitMeta(1)
                 .duration(450)
-                .EUt(GTValues.VA[GTValues.MV])
-                .addCondition(new BloodAltarCondition(2, 40, 450 * 40))
                 .save(provider);
-        BLOOD_ALTAR_RECIPES.recipeBuilder("bloody_transistor")// 鲜血结晶管
+        BloodAltarRecipeBuilder.industrialRecipe("bloody_transistor",
+                new BloodAltarCondition(2, 40, 450 * 40))// 鲜血结晶管
                 .inputItems(ChemicalHelper.get(TagPrefix.foil, CMMaterials.Aerialite, 16))
                 .inputItems(ChemicalHelper.get(TagPrefix.wireFine, GTMaterials.BlackSteel, 32))
                 .inputItems(BloodMagicItems.REAGENT_WATER)
@@ -119,10 +115,9 @@ public class ManaCircuitRecipes {
                 .outputItems(BLOOD_TRANSISTOR, 6)
                 .circuitMeta(1)
                 .duration(450)
-                .EUt(GTValues.VA[GTValues.MV])
-                .addCondition(new BloodAltarCondition(2, 40, 450 * 40))
                 .save(provider);
-        BLOOD_ALTAR_RECIPES.recipeBuilder("bloody_inductor")// 血级电感
+        BloodAltarRecipeBuilder.industrialRecipe("bloody_inductor",
+                new BloodAltarCondition(2, 40, 450 * 40))// 血级电感
                 .inputItems(ChemicalHelper.get(TagPrefix.ring, GTMaterials.NickelZincFerrite, 1))
                 .inputItems(ChemicalHelper.get(dust, GTMaterials.Sulfur, 4))
                 .inputItems(ChemicalHelper.get(TagPrefix.wireFine, GTMaterials.BlackSteel, 8))
@@ -131,8 +126,6 @@ public class ManaCircuitRecipes {
                 .outputItems(BLOOD_INDUCTOR, 6)
                 .circuitMeta(1)
                 .duration(450)
-                .EUt(GTValues.VA[GTValues.MV])
-                .addCondition(new BloodAltarCondition(2, 40, 450 * 40))
                 .save(provider);
         BloodAltarRecipeBuilder.builder("bloody_wafer")// 血染逻辑晶圆
                 .input(MANA_WAFER.asStack())
@@ -143,11 +136,10 @@ public class ManaCircuitRecipes {
                 .drainRate(10000)
                 .consumeRate(10000)
                 .save(provider);
-        BLOOD_ALTAR_RECIPES.recipeBuilder("bloody_wafer_2")// 血染逻辑晶圆
+        BloodAltarRecipeBuilder.industrialRecipe("bloody_wafer_2",
+                new BloodAltarCondition(2, 100, 100 * 50 * 20, "etching"))// 血染逻辑晶圆
                 .inputItems(GTItems.PHOSPHORUS_WAFER.asItem())
                 .outputItems(BLOODY_WAFER.asStack())
-                .addCondition(new BloodAltarCondition(2, 100, 100 * 50 * 20, "etching"))
-                .EUt(GTValues.VA[GTValues.HV])
                 .duration(50 * 20)
                 .circuitMeta(6)
                 .save(provider);
@@ -158,7 +150,8 @@ public class ManaCircuitRecipes {
                 .EUt(32)
                 .duration(444 * 20)
                 .save(provider);
-        BLOOD_ALTAR_RECIPES.recipeBuilder("bloody_circuit_1") // 血染电路板
+        BloodAltarRecipeBuilder.industrialRecipe("bloody_circuit_1",
+                new BloodAltarCondition(4, 1000, 1000 * 20 * 20, "suppression")) // 血染电路板
                 .inputItems(BLOOD_INDUCTOR, 6)
                 .inputItems(BLOOD_DIODE, 6)
                 .inputItems(BLOOD_CAPACITOR, 6)
@@ -169,9 +162,7 @@ public class ManaCircuitRecipes {
                 .inputItems(ChemicalHelper.get(frameGt, CMMaterials.HEMOPLATINUM))
                 .outputItems(BLOODY_NANO_PROCESSOR_MAINFRAME)
                 .inputFluids(FluidIngredient.of(BloodMagicFluids.LIFE_ESSENCE_FLUID.get(), 288))
-                .EUt(66)
                 .duration(20 * 20)
-                .addCondition(new BloodAltarCondition(4, 1000, 1000 * 20 * 20, "suppression"))
                 .save(provider);
 
         CMRecipeTypes.HELL_FORGE_RECIPES.recipeBuilder("will_resistor")// 意志阻遏电阻
@@ -183,14 +174,13 @@ public class ManaCircuitRecipes {
                 .EUt(6666)
                 .duration(66 * 6)
                 .save(provider);
-        CMRecipeTypes.BLOOD_ALTAR_RECIPES.recipeBuilder("will_transistor")// 晶化意志管
+        BloodAltarRecipeBuilder.industrialRecipe("will_transistor",
+                new BloodAltarCondition(4, 1000, 10000 * 20, "ephemeral"))// 晶化意志管
                 .outputItems(WILL_TRANSISTOR, 6)
                 .inputItems(GTItems.ADVANCED_SMD_TRANSISTOR, 6)
                 .inputItems(ChemicalHelper.get(TagPrefix.foil, CMMaterials.DEMON), 6)
                 .inputItems(BloodMagicItems.REINFORCED_SLATE)
                 .inputItems(BloodMagicItems.RAW_CRYSTAL, 1)
-                .addCondition(new BloodAltarCondition(4, 1000, 10000 * 20, "ephemeral"))
-                .EUt(6666)
                 .duration(10 * 20)
                 .save(provider);
         CMRecipeTypes.HELL_FORGE_RECIPES.recipeBuilder("will_inductor")// 意志悖论电感
@@ -270,7 +260,8 @@ public class ManaCircuitRecipes {
                 .EUt(6666)
                 .duration(66 * 20)
                 .save(provider);
-        BLOOD_ALTAR_RECIPES.recipeBuilder("bloody_circuit") // 血染电路板_soc制造
+        BloodAltarRecipeBuilder.industrialRecipe("bloody_circuit",
+                new BloodAltarCondition(6, 100, 100 * 20 * 20, "ephemeral")) // 血染电路板_soc制造
                 .inputItems(BLOOD_INDUCTOR, 6)
                 .inputItems(WILL_DIODE, 6)
                 .inputItems(BLOOD_CAPACITOR, 6)
@@ -281,9 +272,7 @@ public class ManaCircuitRecipes {
                 .inputFluids(FluidIngredient.of(BloodMagicFluids.DOUBT_FLUID.get(), 288 * 6))
                 .inputFluids(FluidIngredient.of(BloodMagicFluids.LIFE_ESSENCE_FLUID.get(), 288 * 6))
                 .outputItems(BLOODY_NANO_PROCESSOR_MAINFRAME, 6)
-                .EUt(8192 * 4)
                 .duration(12 * 20)
-                .addCondition(new BloodAltarCondition(6, 100, 100 * 20 * 20, "ephemeral"))
                 .save(provider);
         GTRecipeTypes.LARGE_CHEMICAL_RECIPES.recipeBuilder("umlhpic_wafer")// 魔力超高压集成电路晶圆
                 .inputItems(ULTRA_HIGH_POWER_INTEGRATED_CIRCUIT_WAFER, 32)
@@ -315,7 +304,7 @@ public class ManaCircuitRecipes {
                 .inputFluids(Ultra_Mana, 288)
                 .stationResearch(
                         b -> b.researchStack(UMLHPIC_WAFER.get().getDefaultInstance()).CWUt(32).EUt(VA[ZPM]))
-                .EUt(VA[GTValues.UV])
+                .EUt(VA[ZPM])
                 .duration(20)
                 .outputItems(MAGIC_QUANTUM_PROCESSOR_MAINFRAME)
                 .save(provider);

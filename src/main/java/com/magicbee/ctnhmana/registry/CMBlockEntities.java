@@ -2,7 +2,9 @@ package com.magicbee.ctnhmana.registry;
 
 import com.magicbee.ctnhmana.client.render.ElementRelayRenderer;
 import com.magicbee.ctnhmana.client.render.FlowerBoxRenderer;
+import com.magicbee.ctnhmana.client.render.InstrumentCrystalRenderer;
 import com.magicbee.ctnhmana.client.render.RuneStandRenderer;
+import com.magicbee.ctnhmana.common.blockentity.InstrumentCrystalBlockEntity;
 import com.magicbee.ctnhmana.common.blockentity.ElementRelayBlockEntity;
 import com.magicbee.ctnhmana.common.blockentity.ElvenPlateBlockEntity;
 import com.magicbee.ctnhmana.common.blockentity.FlowerBoxBlockEntity;
@@ -28,6 +30,12 @@ public class CMBlockEntities {
     public static final BlockEntityEntry<PixieHomeBlockEntity> PIXIE_HOME = REGISTRATE
             .blockEntity("pixie_home", PixieHomeBlockEntity::new)
             .validBlocks(CMBlocks.PIXIE_HOME, CMBlocks.SAND_PIXIE_HOME)
+            .register();
+
+    public static final BlockEntityEntry<InstrumentCrystalBlockEntity> INSTRUMENT_CRYSTAL = REGISTRATE
+            .blockEntity("instrument_crystal", InstrumentCrystalBlockEntity::new)
+            .validBlock(CMBlocks.INSTRUMENT_CRYSTAL)
+            .renderer(() -> InstrumentCrystalRenderer::new)
             .register();
 
     public static final BlockEntityEntry<ElementRelayBlockEntity> ELEMENT_RELAY = REGISTRATE

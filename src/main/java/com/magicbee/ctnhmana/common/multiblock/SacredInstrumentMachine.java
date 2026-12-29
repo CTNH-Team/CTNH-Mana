@@ -38,18 +38,21 @@ public class SacredInstrumentMachine extends BaseManaMultiBlockMachine implement
     private static final int FALL_OFF = 7;
     public static final int PERIOD = 6 * 20;
     private static final AuraType TYPE = AuraType.INSTRUMENT_OF_DESIRE;
-    private static final List<Pulse> PULSES = buildPulses();
+    // 扩散与客户端预览共享不可变的水平列清单，避免边界取整不一致。
+    public static final List<Pulse> PULSES = buildPulses();
 
     @CN({
             "扩散繁荣与渴求",
             "需要 GT II 级「器具扩散者」及一个魔力凝聚仓",
+            "在祭坛中央的§5天顶之眼§r上放置§e器具水晶§r，水晶四周留空",
             "每秒消耗 32 魔力能量，每 6 秒向水平半径 6 格内扩散器具光环",
             "中心注入 66 点强度，每远离一格减少 7 点",
             "运行时主方块所在列的器具光环达到 II 级，为半径 6 格内的机器提供超净间和虚境环境"
     })
     @EN({
-            "扩散繁荣与渴求",
+            "Spread prosperity and desire",
             "Requires GT II Instrument Diffuser and one Mana Condenser hatch",
+            "Place the §eInstrument Crystal§r atop the central §5Zenith Eye§r and leave the surrounding eight spaces clear",
             "Consumes 32 mana per second and spreads the aura every 6 seconds within a horizontal radius of 6",
             "Adds 66 strength at the controller, falling by 7 per block",
             "While running in a tier II or higher Instrument aura, supplies a cleanroom and Shroud within 6 blocks"
@@ -64,7 +67,15 @@ public class SacredInstrumentMachine extends BaseManaMultiBlockMachine implement
     @EN("Providing a cleanroom and Shroud environment")
     public static Lang providingEnvironment;
 
-    private record Pulse(int x, int z, int strength) {}
+    @CN("扩散范围  §b水平半径 %s 格§r（%s 列）")
+    @EN("Range  §b%s blocks horizontally§r (%s columns)")
+    public static Lang diffusionRange;
+
+    @CN("扩散强度  §6中心 +%s§r，每格衰减 §e%s§r")
+    @EN("Pulse  §6+%s at center§r, §e−%s§r per block")
+    public static Lang diffusionStrength;
+
+    public record Pulse(int x, int z, int strength) {}
 
     private static List<Pulse> buildPulses() {
         List<Pulse> pulses = new ArrayList<>();
@@ -230,6 +241,8 @@ public class SacredInstrumentMachine extends BaseManaMultiBlockMachine implement
     @Override
     protected void buildDisplayText(List<Component> textList) {
         super.buildDisplayText(textList);
+        textList.add(diffusionRange.translate(RADIUS, PULSES.size()));
+        textList.add(diffusionStrength.translate(BASE_STRENGTH, FALL_OFF));
         if (supplying) textList.add(providingEnvironment.translate());
     }
 }

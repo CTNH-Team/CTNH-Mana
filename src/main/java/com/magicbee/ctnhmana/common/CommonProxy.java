@@ -27,6 +27,7 @@ import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLLoadCompleteEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 
+import appeng.api.features.GridLinkables;
 import com.magicbee.ctnhmana.CMConfig;
 import com.magicbee.ctnhmana.CTNHMana;
 import com.magicbee.ctnhmana.client.ponder.CTNHManaPonderPlugin;
@@ -119,6 +120,7 @@ public class CommonProxy {
 
     @SubscribeEvent
     public void onCommonSetup(FMLCommonSetupEvent event) {
+        event.enqueueWork(() -> GridLinkables.register(CMItems.HYPERLINK_CARD.get(), CMItems.HYPERLINK_CARD.get()));
         event.enqueueWork(DisplacementMiner::registerChunkValidation);
         event.enqueueWork(() -> ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(
                 CMBlocks.FADED_MYSTICAL_FLOWER.getId(), CMBlocks.POTTED_FADED_MYSTICAL_FLOWER));

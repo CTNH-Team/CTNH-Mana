@@ -29,6 +29,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraftforge.common.world.ForgeChunkManager;
 
 import appeng.api.config.Actionable;
 import appeng.api.features.IPlayerRegistry;
@@ -37,20 +38,22 @@ import appeng.api.networking.GridHelper;
 import appeng.api.networking.IGridConnection;
 import appeng.api.networking.IGridNode;
 import appeng.api.networking.IManagedGridNode;
-import appeng.blockentity.qnb.QuantumBridgeBlockEntity;
+import com.magicbee.ctnhmana.common.item.equipment.HyperlinkCardItem;
 import com.ctnhlang.CN;
 import com.ctnhlang.EN;
+import com.magicbee.ctnhmana.CTNHMana;
 import com.magicbee.ctnhmana.common.blockentity.SubspaceTunnelBlockEntity;
 import com.magicbee.ctnhmana.common.blocks.SubspaceTunnelBlock;
 import com.magicbee.ctnhmana.common.entity.NullInterference;
+import com.magicbee.ctnhmana.data.HyperlinkDestinations;
 import org.jetbrains.annotations.Nullable;
 import tech.vixhentx.mcmod.ctnhlib.langprovider.Lang;
 
 import java.util.EnumSet;
 
-public class SubspaceTunnelMachine extends MetaMachine implements IMachineLife, IUIMachine, IInteractedMachine {
+public class SubspaceTunnelMachine extends MetaMachine implements IMachineLife, IUIMachine, IInteractedMachine,
+        HyperlinkDestinations.Destination {
 
-    private static final int LIFETIME = 300 * 20;
     private static final int POWER = 1000;
 
     @CN("剩余 %s 秒")
@@ -59,21 +62,22 @@ public class SubspaceTunnelMachine extends MetaMachine implements IMachineLife, 
     @CN("1000 AE/t · 16 频道")
     @EN("1,000 AE/t · 16 channels")
     public static Lang supply;
-    @CN("量子纠缠奇点")
-    @EN("Quantum Entangled Singularity")
+    @CN("已绑定的超链接卡")
+    @EN("Linked Hyperlink Card")
     public static Lang singularity;
-    @CN("等待奇点")
-    @EN("Awaiting singularity")
+    @CN("等待超链接卡")
+    @EN("Insert a Hyperlink Card")
     public static Lang emptySlot;
     @CN("未连接")
     @EN("Offline")
     public static Lang disconnected;
-    @CN("量子桥已连接")
-    @EN("Bridge linked")
+    @CN("访问点已连接")
+    @EN("Access point linked")
     public static Lang linked;
 
     @Persisted
     private long expires;
+    private boolean ticketRequested;
     @Persisted
     private final CustomItemStackHandler slot = new CustomItemStackHandler() {
 
@@ -87,18 +91,25 @@ public class SubspaceTunnelMachine extends MetaMachine implements IMachineLife, 
 
     public SubspaceTunnelMachine(IMachineBlockEntity holder) {
         super(holder);
-        slot.setFilter(stack -> QuantumBridgeBlockEntity.isValidEntangledSingularity(stack) &&
-                stack.getTag().getLong(QuantumBridgeBlockEntity.TAG_FREQUENCY) != 0);
+        slot.setFilter(HyperlinkCardItem::isBound);
         slot.setOnContentsChanged(() -> {
+            HyperlinkDestinations.update(this);
             markDirty();
             reconnect();
         });
     }
 
-    public void summon(ServerPlayer player) {
+    public void summon(ServerPlayer player, int duration) {
         setOwnerUUID(player.getUUID());
-        expires = player.serverLevel().getGameTime() + LIFETIME;
+        expires = player.serverLevel().getGameTime() + duration;
+        forceChunk(player.serverLevel(), true);
         markDirty();
+    }
+
+    private void forceChunk(ServerLevel level, boolean enable) {
+        var pos = getPos();
+        ForgeChunkManager.forceChunk(level, CTNHMana.MODID, pos, pos.getX() >> 4, pos.getZ() >> 4, enable, true);
+        ticketRequested = enable;
     }
 
     @Override
@@ -155,8 +166,15 @@ public class SubspaceTunnelMachine extends MetaMachine implements IMachineLife, 
     }
 
     @Override
+    public boolean hasLinkedCard() {
+        return getLevel() instanceof ServerLevel level && level.getGameTime() < expires &&
+                getOwnerUUID() != null && HyperlinkCardItem.isBound(slot.getStackInSlot(0));
+    }
+
+    @Override
     public void onLoad() {
         super.onLoad();
+        HyperlinkDestinations.update(this);
         if (getLevel() instanceof ServerLevel) subscribeServerTick(this::tickTunnel);
     }
 
@@ -177,6 +195,8 @@ public class SubspaceTunnelMachine extends MetaMachine implements IMachineLife, 
             server.removeBlock(worldPosition, false);
             return;
         }
+        // 旧存档首次运行时补票，避免在区块反序列化期间再次同步请求该区块。
+        if (!ticketRequested) forceChunk(server, true);
         // 在首次服务端 tick 创建节点，避免区块尚未加载完成就触发邻接检查。
         if (managed == null) {
             managed = GridHelper
@@ -195,12 +215,12 @@ public class SubspaceTunnelMachine extends MetaMachine implements IMachineLife, 
         });
     }
 
-    /** 本地线缆始终由世界节点管理。取出奇点时只拆除本机创建的远程连接。 */
+    /** 本地线缆始终由世界节点管理。取出卡片时只拆除本机创建的远程连接。 */
     private void reconnect() {
         if (!(getLevel() instanceof ServerLevel server) || managed == null || !managed.isReady()) return;
         var node = managed.getNode();
         var remote = NullInterference.active(server, getPos()) ? null :
-                ((SubspaceTunnelBlockEntity) getHolder()).findBridge(server, slot.getStackInSlot(0));
+                HyperlinkCardItem.resolve(server, slot.getStackInSlot(0));
         if (bridge != null) {
             if (node.getConnections().contains(bridge)) {
                 if (bridge.getOtherSide(node) == remote) return;
@@ -208,7 +228,7 @@ public class SubspaceTunnelMachine extends MetaMachine implements IMachineLife, 
             }
             bridge = null;
         }
-        if (remote == null) return;
+        if (remote == null || !remote.isActive()) return;
         for (var connection : node.getConnections()) {
             if (connection.getOtherSide(node) == remote) return;
         }
@@ -221,10 +241,12 @@ public class SubspaceTunnelMachine extends MetaMachine implements IMachineLife, 
         bridge = null;
     }
 
-    /** 到期与拆除共用归还逻辑。卸载只断网，奇点仍留在存档中。 */
+    /** 到期与拆除共用归还逻辑。卸载只断网，卡片仍留在存档中。 */
     @Override
     public void onMachineRemoved() {
         if (!(getLevel() instanceof ServerLevel server)) return;
+        HyperlinkDestinations.remove(this);
+        forceChunk(server, false);
         var owner = getOwnerUUID();
         disconnect();
         var stack = slot.extractItem(0, 1, false);

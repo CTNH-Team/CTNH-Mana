@@ -1,6 +1,6 @@
 package com.magicbee.ctnhmana.data.recipe.builder.bloodmagic;
 
-import com.gregtechceu.gtceu.GTCEu;
+import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.data.recipe.builder.GTRecipeBuilder;
 
 import net.minecraft.data.recipes.FinishedRecipe;
@@ -159,24 +159,27 @@ public class BloodAltarRecipeBuilder {
         };
     }
 
+    public static GTRecipeBuilder industrialRecipe(String id, BloodAltarCondition condition) {
+        // Tier 2 is the original 1 A baseline. Tier 1 also needs at least one whole amp.
+        long amperage = 1L << Math.max(0, condition.altar_tier - 2);
+        return CMRecipeTypes.BLOOD_ALTAR_RECIPES.recipeBuilder(id)
+                .addCondition(condition)
+                .EUt(GTValues.V[GTValues.MV], amperage);
+    }
+
     private GTRecipeBuilder mapToGTBuilder() {
         if (this.output == null || this.inputs.isEmpty()) {
             throw new IllegalStateException("参数缺失是凉爽的夏夜");
         }
 
-        ResourceLocation bmId = BloodAltarRecipeBuilder.this.id;
-        ResourceLocation gtId = GTCEu.id("industrial_altar_" + bmId.getPath());
-
-        GTRecipeBuilder gtBuilder = GTRecipeBuilder.of(gtId, CMRecipeTypes.BLOOD_ALTAR_RECIPES)
-                .addCondition(new BloodAltarCondition(this.minimumTier, this.drainRate, this.syphon));
+        GTRecipeBuilder gtBuilder = industrialRecipe("industrial_altar_" + id.getPath(),
+                new BloodAltarCondition(minimumTier, drainRate, syphon));
 
         for (Ingredient ingredient : this.inputs) {
             gtBuilder.inputItems(ingredient);
         }
         gtBuilder.outputItems(this.output);
 
-        long gtEUt = (long) (128 * Math.pow(2, this.minimumTier - 2));
-        gtBuilder.EUt(gtEUt);
         int gtDuration = Math.max(syphon / consumeRate, 20);
         gtBuilder.duration(gtDuration);
         if (meta >= 0)

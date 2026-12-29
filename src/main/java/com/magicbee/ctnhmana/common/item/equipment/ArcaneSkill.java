@@ -10,6 +10,7 @@ import com.ctnhlang.CN;
 import com.ctnhlang.EN;
 import com.ctnhlang.Key;
 import com.magicbee.ctnhmana.common.blocks.SubspaceTunnelBlock;
+import com.magicbee.ctnhmana.data.HyperlinkDestinations;
 import com.magicbee.ctnhmana.data.ManaData;
 import org.jetbrains.annotations.Nullable;
 import tech.vixhentx.mcmod.ctnhlib.langprovider.Lang;
@@ -37,7 +38,49 @@ public enum ArcaneSkill {
     DECONSTRUCTION_BEAM("deconstruction_beam", new Spell(1000, 20 * 20,
             DeconstructionBeam::cast, DeconstructionBeam::description)),
     DEEP_COMPRESSION("deep_compression_i", DeepCompression.preview()),
-    SUMMON_TUNNEL("summon_tunnel_i", SubspaceTunnelBlock.spell(null));
+    SUMMON_TUNNEL("summon_tunnel_i", SubspaceTunnelBlock.spell(null, 1)),
+    FADED_ALCHEMY("faded_alchemy", new Spell(1200, 40 * 20, ArcaneEffects::fadedAlchemy,
+            ArcaneSkill::alchemyDescription)),
+    SHROUD_VOYAGE("shroud_voyage_i", new Spell(5000, 10 * 20, HyperlinkDestinations::navigate,
+            ArcaneSkill::voyageDescription));
+
+    @CN("虚境航行 I")
+    @EN("Shroud Voyage I")
+    public static Lang voyageText;
+    @CN("跨维度随机传送到装有已绑定超链接卡的机器旁，包括其他玩家的机器。没有安全落点时不消耗能量")
+    @EN("Travel across dimensions to a random machine with a linked Hyperlink Card, including other players' machines. No cost if no safe landing is found")
+    public static Lang voyageInfo;
+
+    private static Component voyageDescription() {
+        return voyageInfo.translate();
+    }
+
+    @CN("褪色者的炼金术")
+    @EN("Alchemy of the Faded")
+    public static Lang alchemyText;
+    @CN("对当前区块内其他生物造成 50 点虚境伤害。击杀非虚境生物时，每 20 点生命上限随机掉落 1 个铂系金属锭，至少 1 个")
+    @EN("Deal 50 Shroud damage to other creatures in this chunk. Non-Shroud kills drop one random platinum-group ingot per 20 max health, minimum one")
+    public static Lang alchemyInfo;
+
+    private static Component alchemyDescription() {
+        return alchemyInfo.translate();
+    }
+
+    @CN("迅捷施法 II")
+    @EN("Swift Casting II")
+    public static Lang swiftTwoText;
+    @CN("器具传道者 III")
+    @EN("Instrument Preacher III")
+    public static Lang preacherThreeText;
+    @CN("反熵能量 III")
+    @EN("Anti-Entropy III")
+    public static Lang entropyThreeText;
+    @CN("虚境门扉开启时，每秒恢复最高共鸣等级 × 3 点虚境能量")
+    @EN("While the Shroud gate is open, restore three times the highest resonance level per second")
+    public static Lang entropyThreeInfo;
+    @CN("应用隧道召唤 II")
+    @EN("Summon ME Tunnel II")
+    public static Lang summonTunnelTwoText;
 
     @CN("应用隧道召唤 I")
     @EN("Summon ME Tunnel I")
@@ -77,6 +120,9 @@ public enum ArcaneSkill {
     @CN("需要器具共鸣 III 级")
     @EN("Requires Instrument resonance III")
     public static Lang gtThreeRequired;
+    @CN("需要器具共鸣 IV 级")
+    @EN("Requires Instrument resonance IV")
+    public static Lang gtFourRequired;
 
     @CN("领域展开 I")
     @EN("Domain Expansion I")
@@ -213,26 +259,32 @@ public enum ArcaneSkill {
             case MINING_STORM -> tier == 3 ? stormThreeText : second ? stormTwoText : miningStormText;
             case PSIONIC_PULL -> tier == 3 ? pullThreeText : second ? pullTwoText : psionicPullText;
             case ABUNDANCE -> abundanceText;
-            case ANTI_ENTROPY -> second ? entropyTwoText : antiEntropyText;
+            case ANTI_ENTROPY -> tier == 3 ? entropyThreeText : second ? entropyTwoText : antiEntropyText;
             case DOMAIN -> second ? domainTwoText : domainText;
             case RESONATE -> second ? resonateTwoText : resonateText;
             case CHARGE -> chargeText;
-            case SWIFT -> swiftText;
-            case PREACHER -> second ? preacherTwoText : preacherText;
+            case SWIFT -> second ? swiftTwoText : swiftText;
+            case PREACHER -> tier == 3 ? preacherThreeText : second ? preacherTwoText : preacherText;
             case DEEP_COMPRESSION -> compressionText;
-            case SUMMON_TUNNEL -> summonTunnelText;
+            case SUMMON_TUNNEL -> second ? summonTunnelTwoText : summonTunnelText;
+            case FADED_ALCHEMY -> alchemyText;
+            case SHROUD_VOYAGE -> voyageText;
             case DECONSTRUCTION_BEAM -> beamText;
         };
         return label.translate();
     }
 
-    private Component passiveInfo(boolean second) {
+    static int preacherStrength(int tier) {
+        return tier == 3 ? 200 : tier == 2 ? 100 : 50;
+    }
+
+    private Component passiveInfo(int tier) {
         return switch (this) {
             case ABUNDANCE -> abundanceInfoText.translate();
-            case ANTI_ENTROPY -> (second ? entropyTwoInfo : antiEntropyInfoText).translate();
+            case ANTI_ENTROPY -> (tier == 3 ? entropyThreeInfo : tier == 2 ? entropyTwoInfo : antiEntropyInfoText).translate();
             case CHARGE -> chargeInfo.translate();
-            case SWIFT -> swiftInfo.translate("10%");
-            case PREACHER -> preacherInfo.translate(second ? 100 : 50, second ? "12%" : "10%");
+            case SWIFT -> swiftInfo.translate(tier == 2 ? "20%" : "10%");
+            case PREACHER -> preacherInfo.translate(preacherStrength(tier), tier >= 2 ? "12%" : "10%");
             default -> throw new IllegalStateException("Active spells have no passive description");
         };
     }
@@ -244,13 +296,25 @@ public enum ArcaneSkill {
         return null;
     }
 
-    public Lang requirement() {
+    /** 面板提示与服务端解锁校验共用同一份等级表。 */
+    private int requiredTier() {
         return switch (this) {
-            case MINING_STORM, PSIONIC_PULL, ABUNDANCE -> gtRequiredText;
-            case ANTI_ENTROPY -> anyRequiredText;
-            case SWIFT -> anyTwoRequired;
-            case DOMAIN, RESONATE, CHARGE, PREACHER -> gtTwoRequired;
-            case DECONSTRUCTION_BEAM, DEEP_COMPRESSION, SUMMON_TUNNEL -> gtThreeRequired;
+            case MINING_STORM, PSIONIC_PULL, ABUNDANCE, ANTI_ENTROPY -> 1;
+            case DOMAIN, RESONATE, CHARGE, PREACHER, SWIFT -> 2;
+            case DECONSTRUCTION_BEAM, DEEP_COMPRESSION, SUMMON_TUNNEL -> 3;
+            case FADED_ALCHEMY, SHROUD_VOYAGE -> 4;
+        };
+    }
+
+    public Lang requirement() {
+        if (this == ANTI_ENTROPY) return anyRequiredText;
+        if (this == SWIFT) return anyTwoRequired;
+        return switch (requiredTier()) {
+            case 1 -> gtRequiredText;
+            case 2 -> gtTwoRequired;
+            case 3 -> gtThreeRequired;
+            case 4 -> gtFourRequired;
+            default -> throw new IllegalStateException("Unsupported spell tier for " + id);
         };
     }
 
@@ -268,12 +332,8 @@ public enum ArcaneSkill {
     }
 
     public boolean unlocked(ManaData data) {
-        int required = switch (this) {
-            case MINING_STORM, PSIONIC_PULL, ABUNDANCE, ANTI_ENTROPY -> 1;
-            case DECONSTRUCTION_BEAM, DEEP_COMPRESSION, SUMMON_TUNNEL -> 3;
-            default -> 2;
-        };
-        return resonance(data) >= required;
+        int required = requiredTier();
+        return required == 4 ? data.hasIndustrialBroadcaster() : resonance(data) >= required;
     }
 
     public Spell spell(int tier) {
@@ -284,6 +344,7 @@ public enum ArcaneSkill {
             case PSIONIC_PULL -> tier == 3 ? PULL_THREE : PULL_TWO;
             case DOMAIN -> DOMAIN_TWO;
             case RESONATE -> RESONATE_TWO;
+            case SUMMON_TUNNEL -> SubspaceTunnelBlock.spell(null, tier);
             default -> spell;
         };
     }
@@ -291,12 +352,14 @@ public enum ArcaneSkill {
     public Component[] details(ItemStack stack) {
         int tier = ArcaneWandItem.skillTier(stack, this);
         Lang requirement = tier == 1 ? requirement() : switch (this) {
-            case ANTI_ENTROPY -> anyTwoRequired;
+            case ANTI_ENTROPY -> tier == 3 ? gtFourRequired : anyTwoRequired;
+            case PREACHER -> tier == 3 ? gtFourRequired : gtThreeRequired;
+            case SWIFT, SUMMON_TUNNEL -> gtFourRequired;
             case MINING_STORM, PSIONIC_PULL -> tier == 3 ? gtThreeRequired : gtTwoRequired;
             default -> gtThreeRequired;
         };
         var required = requirement.translate();
-        if (!active) return new Component[] { passiveInfo(tier >= 2), required };
+        if (!active) return new Component[] { passiveInfo(tier), required };
         var spell = spell(tier);
         return new Component[] {
                 spell.description.get(),

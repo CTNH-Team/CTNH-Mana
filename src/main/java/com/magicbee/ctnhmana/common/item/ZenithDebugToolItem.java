@@ -73,8 +73,8 @@ public class ZenithDebugToolItem extends Item implements HeldItemUIFactory.IHeld
     @CN("切换毁灭季")
     @EN("Toggle ruin")
     public static Lang toggleRuin;
-    @CN("超主等级 · 当前维度共享")
-    @EN("Overlord levels · This dimension")
+    @CN("超主等级 · 全维度共享")
+    @EN("Overlord levels · All dimensions")
     public static Lang paths;
     @CN("已开启")
     @EN("Open")
@@ -135,7 +135,7 @@ public class ZenithDebugToolItem extends Item implements HeldItemUIFactory.IHeld
                 }).setHoverTexture(new ColorBorderTexture(2, 0xFFFFD681)));
         ui.widget(new ImageWidget(12, 40, 246, 1, new ColorRectTexture(0xFFB69251)));
         ui.widget(new ImageWidget(12, 44, 246, 12,
-                new TextTexture(() -> Component.translatableWithFallback(paths.key(), "超主等级 · 当前维度共享").getString())
+                new TextTexture(() -> Component.translatableWithFallback(paths.key(), "超主等级 · 全维度共享").getString())
                         .setColor(0xFFFFD681)));
         for (int i = 0; i < ManaData.PATHS.size(); i++) {
             String type = ManaData.PATHS.get(i);
@@ -145,7 +145,7 @@ public class ZenithDebugToolItem extends Item implements HeldItemUIFactory.IHeld
                 if (!(player.level() instanceof ServerLevel level)) return;
                 var data = ManaData.getOrCreate(level);
                 int tier = data.get().getOrDefault(type, 0);
-                lines.add(Component.literal(type + "   ").append(state(data.isZenithOpen() && tier > 0))
+                lines.add(Component.literal(type + "   ").append(state(tier > 0))
                         .append("   " + tier + " · ").append(ZenithCondition.contactName(tier)));
             }).setMaxWidthLimit(188));
             ui.widget(levelButton(205, y, type, -1, player, holder));
@@ -194,7 +194,7 @@ public class ZenithDebugToolItem extends Item implements HeldItemUIFactory.IHeld
                 new TextTexture(delta > 0 ? "+" : "-")), click -> {
                     if (click.isRemote || !(player instanceof ServerPlayer server) || !holder.getHeld().is(this))
                         return;
-                    // 调试只改当前维度的指定路线，不执行升华流程。
+                    // 只改指定路线的全维度等级，不执行升华流程。
                     var data = ManaData.getOrCreate(server.serverLevel());
                     int old = data.get().getOrDefault(type, 0);
                     int tier = Math.max(0, Math.min(5, old + delta));

@@ -9,6 +9,7 @@ import com.gregtechceu.gtceu.api.machine.IMachineBlockEntity;
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
 import com.gregtechceu.gtceu.api.machine.SimpleGeneratorMachine;
 import com.gregtechceu.gtceu.api.machine.TieredEnergyMachine;
+import com.gregtechceu.gtceu.api.machine.feature.IMachineLife;
 import com.gregtechceu.gtceu.api.machine.feature.ITieredMachine;
 import com.gregtechceu.gtceu.api.machine.feature.multiblock.IMultiPart;
 import com.gregtechceu.gtceu.api.misc.EnergyContainerList;
@@ -24,6 +25,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.phys.AABB;
 
@@ -31,6 +34,11 @@ import com.ctnhlang.CN;
 import com.ctnhlang.EN;
 import com.magicbee.ctnhmana.common.entity.DeltaSpark;
 import com.magicbee.ctnhmana.common.entity.OmegaSpark;
+import com.magicbee.ctnhmana.common.item.equipment.HyperlinkCardItem;
+import com.magicbee.ctnhmana.common.item.rune.SpireUpgradeRuneItem;
+import com.magicbee.ctnhmana.common.machine.HyperlinkConnection;
+import com.magicbee.ctnhmana.data.HyperlinkDestinations;
+import com.magicbee.ctnhmana.data.ManaData;
 import com.magicbee.ctnhmana.registry.CMEntities;
 import org.jetbrains.annotations.Nullable;
 import tech.vixhentx.mcmod.ctnhlib.langprovider.Lang;
@@ -41,11 +49,73 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-public class ZenithSpire extends MysticSpire {
+public class ZenithSpire extends MysticSpire implements IMachineLife, HyperlinkDestinations.Destination {
+
+    @CN({ "超链接卡：尖塔 → AE 网络", "超链接卡：AE 网络 → 尖塔", "中转模式：不与 AE 网络交换 EU", "超链接卡：网络离线" })
+    @EN({ "Hyperlink Card: Spire → ME", "Hyperlink Card: ME → Spire", "Relay: no EU exchange with ME", "Hyperlink Card: ME offline" })
+    public static Lang[] hyperlinkText;
+
+    private final HyperlinkConnection hyperlink = new HyperlinkConnection(this);
 
     public ZenithSpire(IMachineBlockEntity holder, Object... args) {
         super(holder, args);
         this.sparkpos = MachineUtils.getOffset(this, 0, 53, 9);
+        machineStorage.setFilter(stack -> stack.getItem() instanceof SpireUpgradeRuneItem ||
+                (HyperlinkCardItem.isBound(stack) && hyperlinkCard().isEmpty() && (isRemote() ||
+                        getLevel() instanceof ServerLevel level && ManaData.getOrCreate(level).hasIndustrialBroadcaster())));
+        machineStorage.addChangedListener(() -> {
+            HyperlinkDestinations.update(this);
+            if (hyperlinkCard().isEmpty()) hyperlink.disconnect();
+        });
+    }
+
+    @Override
+    public boolean hasLinkedCard() {
+        return HyperlinkCardItem.isBound(hyperlinkCard());
+    }
+
+    private ItemStack hyperlinkCard() {
+        for (int i = 0; i < machineStorage.getSlots(); i++) {
+            var stack = machineStorage.getStackInSlot(i);
+            if (stack.getItem() instanceof HyperlinkCardItem) return stack;
+        }
+        return ItemStack.EMPTY;
+    }
+
+    @Override
+    public void onUnload() {
+        hyperlink.disconnect();
+        super.onUnload();
+    }
+
+    @Override
+    public void onMachineRemoved() {
+        HyperlinkDestinations.remove(this);
+        hyperlink.disconnect();
+        clearInventory(machineStorage.storage);
+    }
+
+    private void exchangeNetworkEu() {
+        // 沿用尖塔模式编号：0 聚焦输出，1 火花扩散和 2 凝聚扩散输入，3 中转不交换。
+        var card = hyperlinkCard();
+        if (!isFormed() || MODE < 0 || MODE > 2 || card.isEmpty() ||
+                !(getLevel() instanceof ServerLevel level) || !ManaData.getOrCreate(level).hasIndustrialBroadcaster()) {
+            hyperlink.disconnect();
+            return;
+        }
+        if (getOffsetTimer() % 20 == 0) hyperlink.connect(level, card);
+        if (!hyperlink.online() || euSpeed <= 0) return;
+        boolean export = MODE == 0;
+        BigInteger stored = getStoredEuBig();
+        BigInteger available = export ? stored : getEuCapacityBig().subtract(stored);
+        if (available.signum() <= 0) return;
+        // 先按大整数余量限流，最后才转为 AE 单次请求量。网络部分接受时只结算实际成交量。
+        long limit = available.min(BigInteger.valueOf(euSpeed)).longValueExact();
+        long moved = hyperlink.transferEu(limit, export);
+        if (moved > 0) {
+            setStoredEuBig(stored.add(BigInteger.valueOf(export ? -moved : moved)));
+            markDirty();
+        }
     }
 
     // Zenith spire controller's own energy container.
@@ -107,6 +177,7 @@ public class ZenithSpire extends MysticSpire {
 
     @Override
     public void onStructureInvalid() {
+        hyperlink.disconnect();
         if (selfStructuralEnergyChamberPos != null) {
             selfStructuralEnergyChamberPos.clear();
         }
@@ -169,6 +240,7 @@ public class ZenithSpire extends MysticSpire {
     public void onLoad() {
         super.onLoad();
         migrateLegacyZenithEuPersistence();
+        HyperlinkDestinations.update(this);
     }
 
     @Override
@@ -186,6 +258,7 @@ public class ZenithSpire extends MysticSpire {
         }
         if (z.compareTo(cap) < 0 && this.MODE == 0) sendEUToSpire();
         if (z.signum() > 0 && this.MODE != 3) sendEUToContainer();
+        exchangeNetworkEu();
     }
 
     @Override
@@ -454,6 +527,10 @@ public class ZenithSpire extends MysticSpire {
                     FormattingUtil.formatNumbers(getStoredEuBig()),
                     FormattingUtil.formatNumbers(getEuCapacityBig())));
             textList.add(omegaSpireStateLang[2].translate(this.euSpeed, displayAmp, GTValues.VNF[ti]));
+            if (!hyperlinkCard().isEmpty()) {
+                int status = MODE == 3 ? 2 : !hyperlink.online() ? 3 : MODE == 0 ? 0 : 1;
+                textList.add(hyperlinkText[status].translate());
+            }
         }
     }
 
@@ -476,7 +553,8 @@ public class ZenithSpire extends MysticSpire {
             "天顶尖塔将电力(EU)当作魔力束流进行传输,其初始电压等级,容量,速度与能源舱室相同,尖塔的强化同样强化这些数据",
             "在聚焦模式下,天顶尖塔将自动吸收范围内的动力仓来为其供能，天顶尖塔同样会将电力传输至其绑定的其他尖塔",
             "在非中转和聚焦模式下,天顶尖塔将自动广播到范围内的所有能源存储者(小机器,能源仓,激光仓,变电仓)",
-            "在中转模式下，天顶尖塔将只做中转"
+            "在中转模式下，天顶尖塔将只做中转",
+            "器具 IV · 在强化槽装入已绑定的超链接卡后，扩散时从 AE 网络抽取 EU，聚焦时向网络送出 EU，中转时不交换 EU。"
     })
 
     @EN({
@@ -486,7 +564,8 @@ public class ZenithSpire extends MysticSpire {
             "天顶尖塔将电力(EU)当作魔力束流进行传输,其初始电压等级,容量,速度与能源舱室相同,尖塔的强化同样强化这些数据",
             "在聚焦模式下,天顶尖塔将自动吸收范围内的动力仓来为其供能，天顶尖塔同样会将电力传输至其绑定的其他尖塔",
             "在非中转和聚焦模式下,天顶尖塔将自动广播到范围内的所有能源存储者(小机器,能源仓,激光仓,变电仓)",
-            "在中转模式下，天顶尖塔将只做中转"
+            "在中转模式下，天顶尖塔将只做中转",
+            "Instrument IV · With a linked Hyperlink Card, both diffusion modes draw EU from ME, focus supplies ME, and relay transfers no EU to or from ME."
     })
     public static Lang[] omegaSpireLang;
 }

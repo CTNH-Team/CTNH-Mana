@@ -57,6 +57,9 @@ public class ArcaneWandItem extends Item implements HeldItemUIFactory.IHeldItemU
     @CN("超越法杖改进")
     @EN("Transcendent Wand Upgrade")
     public static Lang upgradeTitle;
+    @CN("超法杖改造")
+    @EN("Super Wand Retrofit")
+    public static Lang superUpgradeTitle;
     @Key("ctnhmana.arcane_wand.unbound")
     @CN("尚未绑定")
     @EN("Unbound")
@@ -106,6 +109,8 @@ public class ArcaneWandItem extends Item implements HeldItemUIFactory.IHeldItemU
     private static final String EDITABLE = "WandEditable";
     private static final String GT_TWO = "WandGtTwo";
     private static final String GT_THREE = "WandGtThree";
+    private static final String GT_FOUR = "WandGtFour";
+    private static final String SUPER_UPGRADED = "WandSuperUpgraded";
     private static final String ANY_TWO = "WandAnyTwo";
 
     public ArcaneWandItem(Properties properties) {
@@ -118,9 +123,11 @@ public class ArcaneWandItem extends Item implements HeldItemUIFactory.IHeldItemU
         var tag = stack.getOrCreateTag();
         boolean gtTwo = data.getShroudContactLevel() >= 2;
         boolean anyTwo = gtTwo || ArcaneSkill.highestResonance(data) >= 2;
-        if (!upgraded(stack) && gtTwo) tag.putBoolean(UPGRADED, true);
-        // 槽位改进永久保留，法术等级随当前维度的共鸣变化。
+        applyUpgrades(stack, data);
+        // 槽位改进永久保留，法术等级随全局共鸣变化。
         boolean gtThree = data.getShroudContactLevel() >= 3;
+        boolean gtFour = data.hasIndustrialBroadcaster();
+        if (tag.getBoolean(GT_FOUR) != gtFour) tag.putBoolean(GT_FOUR, gtFour);
         if (tag.getBoolean(GT_THREE) != gtThree) tag.putBoolean(GT_THREE, gtThree);
         if (tag.getBoolean(GT_TWO) != gtTwo) tag.putBoolean(GT_TWO, gtTwo);
         if (tag.getBoolean(ANY_TWO) != anyTwo) tag.putBoolean(ANY_TWO, anyTwo);
@@ -135,10 +142,13 @@ public class ArcaneWandItem extends Item implements HeldItemUIFactory.IHeldItemU
         var tag = stack.getTag();
         if (tag == null) return 1;
         boolean third = tag.getBoolean(GT_THREE);
+        boolean fourth = tag.getBoolean(GT_FOUR);
         return switch (skill) {
             case MINING_STORM, PSIONIC_PULL -> third ? 3 : tag.getBoolean(GT_TWO) ? 2 : 1;
-            case DOMAIN, RESONATE, PREACHER -> third ? 2 : 1;
-            case ANTI_ENTROPY -> tag.getBoolean(ANY_TWO) ? 2 : 1;
+            case DOMAIN, RESONATE -> third ? 2 : 1;
+            case PREACHER -> fourth ? 3 : third ? 2 : 1;
+            case ANTI_ENTROPY -> fourth ? 3 : tag.getBoolean(ANY_TWO) ? 2 : 1;
+            case SWIFT, SUMMON_TUNNEL -> fourth ? 2 : 1;
             default -> 1;
         };
     }
@@ -151,12 +161,25 @@ public class ArcaneWandItem extends Item implements HeldItemUIFactory.IHeldItemU
         return stack.hasTag() && stack.getTag().getBoolean(UPGRADED);
     }
 
+    /** 也用于仓内法杖。仓室模拟投入时只在副本上计算，避免试插改变物品。 */
+    public static void applyUpgrades(ItemStack stack, ManaData data) {
+        if (!(stack.getItem() instanceof ArcaneWandItem)) return;
+        if (data.getShroudContactLevel() >= 2 && !upgraded(stack)) stack.getOrCreateTag().putBoolean(UPGRADED, true);
+        if (data.getShroudContactLevel() >= 4 && !superUpgraded(stack))
+            stack.getOrCreateTag().putBoolean(SUPER_UPGRADED, true);
+    }
+
+    private static boolean superUpgraded(ItemStack stack) {
+        return stack.hasTag() && stack.getTag().getBoolean(SUPER_UPGRADED);
+    }
+
     public static int capacity(ItemStack stack) {
-        return BASE_CAPACITY + (upgraded(stack) ? 10_000 : 0);
+        return BASE_CAPACITY + (upgraded(stack) ? 10_000 : 0) + (superUpgraded(stack) ? 50_000 : 0);
     }
 
     public static int slots(ItemStack stack, boolean active) {
-        return (active ? ArcaneSkill.ACTIVE_SLOTS : ArcaneSkill.PASSIVE_SLOTS) + (upgraded(stack) ? 1 : 0);
+        return (active ? ArcaneSkill.ACTIVE_SLOTS : ArcaneSkill.PASSIVE_SLOTS)
+                + (upgraded(stack) ? 1 : 0) + (superUpgraded(stack) ? 1 : 0);
     }
 
     @Override
@@ -175,6 +198,12 @@ public class ArcaneWandItem extends Item implements HeldItemUIFactory.IHeldItemU
     }
 
     /** 兼容创造栏、指令和机器产出的无标签物品，读取提示时不修改客户端 NBT。 */
+    public static void recharge(ItemStack stack, int amount) {
+        if (amount > 0 && stack.getItem() instanceof ArcaneWandItem) {
+            stack.getOrCreateTag().putInt(ENERGY, Math.min(capacity(stack), energy(stack) + amount));
+        }
+    }
+
     public static int energy(ItemStack stack) {
         var tag = stack.getTag();
         if (tag == null || !tag.contains(ENERGY, Tag.TAG_INT)) return BASE_CAPACITY;
@@ -333,7 +362,7 @@ public class ArcaneWandItem extends Item implements HeldItemUIFactory.IHeldItemU
         if (player.tickCount % 120 == 0 && skills.contains(ArcaneSkill.PREACHER) &&
                 ArcaneSkill.PREACHER.unlocked(data)) {
             PsionicAuraManager.get(world).injectSquare(player.blockPosition(), 1, AuraType.INSTRUMENT_OF_DESIRE,
-                    data.getShroudContactLevel() >= 3 ? 100 : 50);
+                    ArcaneSkill.preacherStrength(skillTier(stack, ArcaneSkill.PREACHER)));
         }
         if (player.tickCount % 200 == 0 && skills.contains(ArcaneSkill.CHARGE) && ArcaneSkill.CHARGE.unlocked(data) &&
                 energy(stack) >= 100 && ArcaneEffects.chargeBatteries(player)) {
@@ -341,7 +370,7 @@ public class ArcaneWandItem extends Item implements HeldItemUIFactory.IHeldItemU
         }
         if (skills.contains(ArcaneSkill.ANTI_ENTROPY) && data.isZenithOpen() && energy(stack) < capacity(stack)) {
             int resonance = ArcaneSkill.ANTI_ENTROPY.resonance(data);
-            int amount = resonance >= 2 ? resonance * 2 : resonance;
+            int amount = resonance * skillTier(stack, ArcaneSkill.ANTI_ENTROPY);
             if (amount > 0) stack.getOrCreateTag().putInt(ENERGY, Math.min(capacity(stack), energy(stack) + amount));
         }
     }
@@ -403,7 +432,7 @@ public class ArcaneWandItem extends Item implements HeldItemUIFactory.IHeldItemU
         }
         var spell = switch (skill) {
             case DEEP_COMPRESSION -> DeepCompression.prepare(player, context);
-            case SUMMON_TUNNEL -> SubspaceTunnelBlock.spell(context);
+            case SUMMON_TUNNEL -> SubspaceTunnelBlock.spell(context, skillTier(stack, skill));
             default -> skill.spell(skillTier(stack, skill));
         };
         if (spell == null) {
@@ -423,7 +452,7 @@ public class ArcaneWandItem extends Item implements HeldItemUIFactory.IHeldItemU
         stack.getOrCreateTag().putInt(ENERGY, balance);
         boolean swift = equipped(stack).contains(ArcaneSkill.SWIFT) &&
                 ArcaneSkill.SWIFT.unlocked(ManaData.getOrCreate(level));
-        int cooldown = swift ? spell.cooldown() * 9 / 10 : spell.cooldown();
+        int cooldown = swift ? spell.cooldown() * (10 - skillTier(stack, ArcaneSkill.SWIFT)) / 10 : spell.cooldown();
         data.startCooldown(player.getUUID(), skill.id, now + cooldown);
         player.displayClientMessage(castText.translate(skill.label(stack), balance), true);
     }
@@ -431,7 +460,8 @@ public class ArcaneWandItem extends Item implements HeldItemUIFactory.IHeldItemU
     @Override
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> lines, TooltipFlag flag) {
         lines.add(energyText.translate(energy(stack), capacity(stack)).withStyle(ChatFormatting.LIGHT_PURPLE));
-        if (upgraded(stack)) lines.add(upgradeTitle.translate().withStyle(ChatFormatting.AQUA));
+        if (superUpgraded(stack)) lines.add(superUpgradeTitle.translate().withStyle(ChatFormatting.GOLD));
+        else if (upgraded(stack)) lines.add(upgradeTitle.translate().withStyle(ChatFormatting.AQUA));
         var tag = stack.getTag();
         lines.add(tag != null && tag.hasUUID(OWNER) ? boundText.translate(tag.getString(OWNER_NAME)) :
                 unboundText.translate());

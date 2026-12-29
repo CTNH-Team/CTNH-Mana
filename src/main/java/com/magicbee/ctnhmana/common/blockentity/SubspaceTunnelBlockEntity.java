@@ -9,12 +9,11 @@ import net.minecraft.world.level.block.state.BlockState;
 
 import appeng.api.networking.IGridNode;
 import appeng.api.networking.IInWorldGridNodeHost;
-import com.magicbee.ctnhmana.common.machine.QuantumEndpoint;
 import com.magicbee.ctnhmana.common.machine.SubspaceTunnelMachine;
 import org.jetbrains.annotations.Nullable;
 
 /** AE2 从方块实体查找线缆连接点，实际节点由 GT 机器管理。 */
-public class SubspaceTunnelBlockEntity extends MetaMachineBlockEntity implements IInWorldGridNodeHost, QuantumEndpoint {
+public class SubspaceTunnelBlockEntity extends MetaMachineBlockEntity implements IInWorldGridNodeHost {
 
     public static final int CHANNELS = 16;
 

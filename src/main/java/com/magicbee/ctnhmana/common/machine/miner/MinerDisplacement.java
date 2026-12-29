@@ -20,6 +20,7 @@ import net.minecraftforge.common.util.FakePlayer;
 import net.minecraftforge.common.util.FakePlayerFactory;
 import net.minecraftforge.event.level.BlockEvent;
 
+import com.magicbee.ctnhmana.data.HyperlinkDestinations;
 import com.magicbee.ctnhmana.networking.packets.DisplacementPacket;
 import com.mojang.authlib.GameProfile;
 import org.jetbrains.annotations.Nullable;
@@ -28,18 +29,74 @@ import static com.lowdragmc.lowdraglib.networking.LDLNetworking.NETWORK;
 
 final class MinerDisplacement {
 
+    static final int HISTORY_SIZE = 5;
+    private static final int MAX_RETRIES = 10;
+    private static final int MIN_DISTANCE = 10;
     private static final int FLAGS = Block.UPDATE_CLIENTS | Block.UPDATE_SUPPRESS_DROPS;
 
     private MinerDisplacement() {}
 
-    /** 水平螺旋每步 7 格。随机选择起始朝向和旋向，纵向每步随机升降，仍能覆盖相邻矿区。 */
+    /** 原始候选加至多十次重选。只为选中的一列检查地形，避免重选额外加载区块。 */
     static @Nullable BlockPos next(DisplacementMiner machine, ServerLevel level) {
         var random = level.getRandom();
         if (machine.spiralIndex == 0) {
             machine.spiralOrigin = machine.getPos().asLong();
             machine.spiralRotation = random.nextInt(8);
         }
-        int index = ++machine.spiralIndex;
+        var column = chooseColumn(machine);
+        if (column == null) return null;
+        int y = machine.getPos().getY();
+        int sign = random.nextBoolean() ? 1 : -1;
+        int distance = random.nextInt(3) + 1;
+        for (int i = 0; i < 6; i++) {
+            int offset = (distance - 1 + i / 2) % 3 + 1;
+            var pos = new BlockPos(column.getX(), y + (i % 2 == 0 ? sign : -sign) * offset, column.getZ());
+            if (pos.getY() < level.getMinBuildHeight() + 3 || pos.getY() >= level.getMaxBuildHeight() - 3 ||
+                    !level.getWorldBorder().isWithinBounds(pos))
+                continue;
+            var state = level.getBlockState(pos);
+            if (state.hasBlockEntity() || !state.getFluidState().isEmpty() || state.getDestroySpeed(level, pos) < 0 ||
+                    state.is(Tags.Blocks.ORES))
+                continue;
+            if (!state.isAir() && !state.is(BlockTags.BASE_STONE_OVERWORLD) && !state.is(BlockTags.BASE_STONE_NETHER) &&
+                    !state.is(Blocks.END_STONE) && !state.is(Blocks.DIRT) && !state.is(Blocks.GRAVEL))
+                continue;
+            if (mayBreak(machine, level, pos) && level.getBlockState(pos) == state) return pos;
+        }
+        return null;
+    }
+
+    private static @Nullable BlockPos chooseColumn(DisplacementMiner machine) {
+        // 7 格网格上，每个落点仅挡住周围 8 个相邻格。暂缓的步号不重复，轮流复查。
+        int[] pending = machine.deferredSteps;
+        int revisit = Math.min(machine.deferredCount, MAX_RETRIES);
+        for (int i = 0; i <= MAX_RETRIES; i++) {
+            int step;
+            if (i < revisit || machine.deferredCount == pending.length) {
+                step = pending[0];
+                System.arraycopy(pending, 1, pending, 0, --machine.deferredCount);
+            } else {
+                step = ++machine.spiralIndex;
+            }
+            var column = spiralColumn(machine, step);
+            if (!nearLanding(machine, column)) return column;
+            pending[machine.deferredCount++] = step;
+        }
+        return null;
+    }
+
+    private static boolean nearLanding(DisplacementMiner machine, BlockPos column) {
+        // 纵向抖动只有 1～3 格，用水平距离避免仅靠改变高度绕过避让。
+        for (int i = 0; i < machine.landingCount; i++) {
+            long pos = machine.recentLandings[i];
+            long dx = column.getX() - BlockPos.getX(pos);
+            long dz = column.getZ() - BlockPos.getZ(pos);
+            if (dx * dx + dz * dz < MIN_DISTANCE * MIN_DISTANCE) return true;
+        }
+        return false;
+    }
+
+    private static BlockPos spiralColumn(DisplacementMiner machine, int index) {
         int ring = (int) Math.ceil((Math.sqrt(1.0 + index) - 1) / 2);
         int width = 2 * ring;
         int step = index - (width - 1) * (width - 1);
@@ -64,27 +121,7 @@ final class MinerDisplacement {
             dz = oldX;
         }
         var origin = BlockPos.of(machine.spiralOrigin);
-        int y = machine.getPos().getY();
-        int sign = random.nextBoolean() ? 1 : -1;
-        int distance = random.nextInt(3) + 1;
-        // 限制每次寻找的候选数量，不为寻找矿脉连续生成新区块。
-        for (int i = 0; i < 6; i++) {
-            int offset = (distance - 1 + i / 2) % 3 + 1;
-            var pos = new BlockPos(origin.getX() + dx * 7, y + (i % 2 == 0 ? sign : -sign) * offset,
-                    origin.getZ() + dz * 7);
-            if (pos.getY() < level.getMinBuildHeight() + 3 || pos.getY() >= level.getMaxBuildHeight() - 3 ||
-                    !level.getWorldBorder().isWithinBounds(pos))
-                continue;
-            var state = level.getBlockState(pos);
-            if (state.hasBlockEntity() || !state.getFluidState().isEmpty() || state.getDestroySpeed(level, pos) < 0 ||
-                    state.is(Tags.Blocks.ORES))
-                continue;
-            if (!state.isAir() && !state.is(BlockTags.BASE_STONE_OVERWORLD) && !state.is(BlockTags.BASE_STONE_NETHER) &&
-                    !state.is(Blocks.END_STONE) && !state.is(Blocks.DIRT) && !state.is(Blocks.GRAVEL))
-                continue;
-            if (mayBreak(machine, level, pos) && level.getBlockState(pos) == state) return pos;
-        }
-        return null;
+        return origin.offset(dx * 7, 0, dz * 7);
     }
 
     static boolean mayBreak(DisplacementMiner machine, ServerLevel level, BlockPos pos) {
@@ -107,10 +144,15 @@ final class MinerDisplacement {
         var facing = machine.getFrontFacing();
         BlockState casing = machine.getBlockState();
         var saved = machine.getHolder().self().saveWithoutMetadata();
-        var snapshot = BlockSnapshot.create(level.dimension(), level, to);
-        if (!level.setBlock(to, casing, FLAGS)) return false;
+        // Forge 以方块坐标作为票据所有者，同区块迁移也必须先取得新票据。
+        if (!DisplacementMiner.setTicket(level, to, true)) return false;
         boolean committed = false;
+        BlockSnapshot snapshot = null;
+        boolean placed = false;
         try {
+            snapshot = BlockSnapshot.create(level.dimension(), level, to);
+            placed = level.setBlock(to, casing, FLAGS);
+            if (!placed) return false;
             if (MinecraftForge.EVENT_BUS.post(new BlockEvent.EntityPlaceEvent(snapshot, level.getBlockState(to.below()),
                     actor(machine, level))))
                 return false;
@@ -119,7 +161,6 @@ final class MinerDisplacement {
             next.markDirty();
             if (MetaMachine.getMachine(level, from) != machine || level.getBlockState(from) != casing) return false;
             // 与移动结构一样先卸下方块实体。原位置的 onRemove 不应把已迁移的物品再掉一次。
-            machine.force(level, false);
             level.removeBlockEntity(from);
             if (!level.setBlock(from, Blocks.AIR.defaultBlockState(), FLAGS)) {
                 if (level.getBlockState(from) == casing && casing.getBlock() instanceof EntityBlock block) {
@@ -127,17 +168,32 @@ final class MinerDisplacement {
                     if (restored != null) {
                         restored.load(saved);
                         level.setBlockEntity(restored);
+                        if (MetaMachine.getMachine(level, from) instanceof DisplacementMiner original) {
+                            original.restoreTicketState(machine);
+                        }
                         restored.setChanged();
                     }
                 }
                 return false;
             }
             committed = true;
-            next.arrived(level);
+            // 移动不会走原机器的拆除回调，提交成功后再替换航点。
+            HyperlinkDestinations.remove(level, from);
+            HyperlinkDestinations.update(next);
+            next.arrived();
         } finally {
-            if (!committed) {
-                level.removeBlockEntity(to);
-                snapshot.restore(true, false);
+            if (committed) {
+                machine.force(level, false);
+            } else {
+                try {
+                    if (placed) {
+                        HyperlinkDestinations.remove(level, to);
+                        level.removeBlockEntity(to);
+                        snapshot.restore(true, false);
+                    }
+                } finally {
+                    DisplacementMiner.setTicket(level, to, false);
+                }
             }
         }
         level.updateNeighborsAt(from, casing.getBlock());

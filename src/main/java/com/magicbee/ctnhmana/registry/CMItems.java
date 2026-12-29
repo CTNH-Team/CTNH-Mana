@@ -46,8 +46,10 @@ import com.magicbee.ctnhmana.common.item.dungeon.PerfectMineKeyItem;
 import com.magicbee.ctnhmana.common.item.equipment.ArcaneWandItem;
 import com.magicbee.ctnhmana.common.item.equipment.CompressionOrbItem;
 import com.magicbee.ctnhmana.common.item.equipment.KoishiEyeItem;
+import com.magicbee.ctnhmana.common.item.equipment.MagicCoordinateRelocatorItem;
 import com.magicbee.ctnhmana.common.item.equipment.PrescientEyeItem;
 import com.magicbee.ctnhmana.common.item.equipment.SaberWandItem;
+import com.magicbee.ctnhmana.common.item.equipment.HyperlinkCardItem;
 import com.magicbee.ctnhmana.common.item.equipment.ShroudTerminalItem;
 import com.magicbee.ctnhmana.common.item.equipment.SkyDestroyerItem;
 import com.magicbee.ctnhmana.common.item.equipment.TaintedBloodWeepingEye;
@@ -184,6 +186,12 @@ public class CMItems {
                 .item("spirit_realm_fragment", SpiritRealmFragmentItem::new)
                 .cnlang("灵界碎片")
                 .lang("Spirit Realm Fragment")
+                .register();
+        ABUNDANT_DESIRE_PLAN = REGISTRATE
+                .item("abundant_desire_plan", Item::new)
+                .cnlang("规划图纸：丰饶的渴求")
+                .lang("Project Plan: Desire for Abundance")
+                .properties(p -> p.stacksTo(1).rarity(Rarity.EPIC))
                 .register();
         INSTRUMENT_FRAGMENT = REGISTRATE
                 .item("instrument_fragment", SpiritRealmFragmentItem::new)
@@ -453,6 +461,15 @@ public class CMItems {
                 .lang("Compression Orb")
                 .properties(properties -> properties.stacksTo(1).rarity(Rarity.RARE))
                 .model((ctx, provider) -> {})
+                .register();
+        MAGIC_COORDINATE_RELOCATOR = REGISTRATE
+                .item("magic_coordinate_relocator", MagicCoordinateRelocatorItem::new)
+                .cnlang("魔法坐标重定位器").lang("Magic Coordinate Relocator")
+                .register();
+        HYPERLINK_CARD = REGISTRATE
+                .item("hyperlink_card", HyperlinkCardItem::new)
+                .cnlang("超链接卡").lang("Hyperlink Card")
+                .properties(p -> p.rarity(Rarity.RARE))
                 .register();
         SHROUD_TERMINAL = REGISTRATE
                 .item("shroud_terminal", ShroudTerminalItem::new)
@@ -780,8 +797,11 @@ public class CMItems {
     public static ItemEntry<TerraBroadswordItem> TERRA_BROADSWORD;
     public static ItemEntry<SaberWandItem> SABER_WAND;
     public static ItemEntry<ArcaneWandItem> ARCANE_WAND;
+    public static ItemEntry<MagicCoordinateRelocatorItem> MAGIC_COORDINATE_RELOCATOR;
+    public static ItemEntry<HyperlinkCardItem> HYPERLINK_CARD;
     public static ItemEntry<ShroudTerminalItem> SHROUD_TERMINAL;
     public static ItemEntry<SpiritRealmFragmentItem> SPIRIT_REALM_FRAGMENT;
+    public static ItemEntry<Item> ABUNDANT_DESIRE_PLAN;
     public static ItemEntry<SpiritRealmFragmentItem> INSTRUMENT_FRAGMENT;
     public static ItemEntry<CompressionOrbItem> COMPRESSION_ORB;
     public static ItemEntry<CaduceusItem> CADUCEUS;

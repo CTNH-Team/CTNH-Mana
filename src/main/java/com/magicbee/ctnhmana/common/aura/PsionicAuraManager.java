@@ -59,8 +59,11 @@ public final class PsionicAuraManager extends SavedData {
         unlocked.get(AuraType.INSTRUMENT_OF_DESIRE).add(AuraTier.I);
     }
 
-    /** 器具扩散者额外开放 II 级，保留独立解锁标记，其他档位不随 GT 等级变化。 */
+    /** 器具共鸣额外开放 II、III 级，独立解锁标记仍然有效。 */
     public boolean isUnlocked(AuraType type, AuraTier tier) {
+        if (type == AuraType.INSTRUMENT_OF_DESIRE && tier == AuraTier.III && manaData.getShroudContactLevel() >= 3) {
+            return true;
+        }
         if (type == AuraType.INSTRUMENT_OF_DESIRE && tier == AuraTier.II && manaData.hasInstrumentDiffuser()) {
             return true;
         }
@@ -165,12 +168,21 @@ public final class PsionicAuraManager extends SavedData {
         public static final int TIER_ONE_GOAL = 10_000;
         public static final int TIER_TWO_GOAL = 5_000;
         public static final int MACHINE_GOAL = 100;
+
+        public boolean satisfied() {
+            return tierOne >= TIER_ONE_GOAL && tierTwo >= TIER_TWO_GOAL && machines >= MACHINE_GOAL;
+        }
     }
 
     /** 同维度的矩阵共用一秒内的统计。覆盖量取区块直方图，机器只查已加载光环区块中的方块实体。 */
     public AscensionSurvey ascensionSurvey() {
         long now = level.getGameTime();
         if (survey != null && now - lastSurvey < 20) return survey;
+        return refreshAscensionSurvey();
+    }
+
+    /** 提交升阶时跳过 UI 的一秒缓存，重新核实当前仍然有效的光环和机器。 */
+    public AscensionSurvey refreshAscensionSurvey() {
         var type = AuraType.INSTRUMENT_OF_DESIRE;
         int one = 0;
         int two = 0;
@@ -201,7 +213,7 @@ public final class PsionicAuraManager extends SavedData {
                 if (aura != null && aura.type() == type && ++machines >= AscensionSurvey.MACHINE_GOAL) break;
             }
         }
-        lastSurvey = now;
+        lastSurvey = level.getGameTime();
         survey = new AscensionSurvey(Math.min(one, AscensionSurvey.TIER_ONE_GOAL),
                 Math.min(two, AscensionSurvey.TIER_TWO_GOAL), machines);
         return survey;

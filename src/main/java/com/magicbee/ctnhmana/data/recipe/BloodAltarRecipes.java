@@ -25,7 +25,6 @@ import static com.gregtechceu.gtceu.common.data.GTMaterials.*;
 import static com.hollingsworth.arsnouveau.setup.registry.ItemsRegistry.*;
 import static com.magicbee.ctnhmana.registry.CMItems.*;
 import static com.magicbee.ctnhmana.registry.CMMaterials.*;
-import static com.magicbee.ctnhmana.registry.CMRecipeTypes.*;
 import static net.minecraft.world.item.Items.*;
 import static vazkii.botania.common.item.BotaniaItems.*;
 import static wayoftime.bloodmagic.common.item.BloodMagicItems.*;
@@ -338,7 +337,8 @@ public class BloodAltarRecipes {
                 .consumeRate(100)
                 .drainRate(20)
                 .save(provider);
-        BLOOD_ALTAR_RECIPES.recipeBuilder("jade_etching")
+        BloodAltarRecipeBuilder.industrialRecipe("jade_etching",
+                new BloodAltarCondition(1, 100, 100 * 100 * 20))
                 .inputItems(ChemicalHelper.get(gemExquisite, Topaz), 2)
                 .inputItems(new ItemStack(lensNormal))
                 .inputItems(ChemicalHelper.get(lens, NetherStar))
@@ -348,11 +348,10 @@ public class BloodAltarRecipes {
                 .inputFluids(FluidIngredient.of(BloodMagicFluids.LIFE_ESSENCE_FLUID.get(), 1000))
                 .inputFluids(SulfuricAcid, 1000)
                 .outputItems(ETCHING_JADE)
-                .addCondition(new BloodAltarCondition(1, 100, 100 * 100 * 20))
-                .EUt(32)
                 .duration(100 * 20)
                 .save(provider);
-        BLOOD_ALTAR_RECIPES.recipeBuilder("jade_kaguya") // oh my kaguya
+        BloodAltarRecipeBuilder.industrialRecipe("jade_kaguya",
+                new BloodAltarCondition(4, 1000, 1000 * 100 * 20)) // oh my kaguya
                 .inputItems(ChemicalHelper.get(gemExquisite, Ruby), 2)
                 .inputItems(BloodMagicBlocks.SPEED_RUNE.get().asItem())
                 .inputItems(BloodMagicBlocks.SPEED_RUNE_2.get().asItem())
@@ -361,19 +360,16 @@ public class BloodAltarRecipes {
                 .inputFluids(FluidIngredient.of(BloodMagicFluids.LIFE_ESSENCE_FLUID.get(), 1000))
                 .inputFluids(DistilledWater, 6666)
                 .outputItems(EPHEMERAL_JADE)
-                .addCondition(new BloodAltarCondition(4, 1000, 1000 * 100 * 20))
-                .EUt(1200)
                 .duration(100 * 20)
                 .save(provider);
-        BLOOD_ALTAR_RECIPES.recipeBuilder("jade_antiblood") // oh my kaguya
+        BloodAltarRecipeBuilder.industrialRecipe("jade_antiblood",
+                new BloodAltarCondition(1, 1000, 1000 * 100 * 20)) // oh my kaguya
                 .inputItems(ChemicalHelper.get(gemExquisite, Sapphire), 2)
                 .inputItems(SUPPRESSION_SIGIL, 4)
                 .inputItems(REAGENT_SUPPRESSION, 4)
                 .inputFluids(FluidIngredient.of(BloodMagicFluids.LIFE_ESSENCE_FLUID.get(), 1000))
                 .inputFluids(PCBCoolant, 6666)
                 .outputItems(SUPPRESSION_JADE)
-                .addCondition(new BloodAltarCondition(1, 1000, 1000 * 100 * 20))
-                .EUt(32)
                 .duration(100 * 20)
                 .save(provider);
     }

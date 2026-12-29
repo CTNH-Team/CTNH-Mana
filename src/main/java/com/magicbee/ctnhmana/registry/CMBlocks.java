@@ -89,6 +89,7 @@ import com.magicbee.ctnhmana.common.blocks.GlowingWorldLeavesBlock;
 import com.magicbee.ctnhmana.common.blocks.IridescentClusterBlock;
 import com.magicbee.ctnhmana.common.blocks.ManaHiveBlock;
 import com.magicbee.ctnhmana.common.blocks.PixieHomeBlock;
+import com.magicbee.ctnhmana.common.blocks.InstrumentCrystalBlock;
 import com.magicbee.ctnhmana.common.blocks.PsionicPowerTriggerBlock;
 import com.magicbee.ctnhmana.common.blocks.RitualCrownBlock;
 import com.magicbee.ctnhmana.common.blocks.RuneBlock;
@@ -1162,6 +1163,15 @@ public class CMBlocks {
             .loot((provider, block) -> {})
             .tag(BlockTags.MINEABLE_WITH_PICKAXE)
             .register();
+
+    public static final BlockEntry<InstrumentCrystalBlock> INSTRUMENT_CRYSTAL = REGISTRATE
+            .block("instrument_crystal", InstrumentCrystalBlock::new)
+            .cnlang("器具水晶").lang("Instrument Crystal")
+            .initialProperties(() -> Blocks.AMETHYST_BLOCK)
+            .properties(p -> p.noOcclusion().lightLevel(s -> s.getValue(InstrumentCrystalBlock.LIGHT)))
+            .blockstate((ctx, prov) -> {})
+            .tag(BlockTags.MINEABLE_WITH_PICKAXE)
+            .item(BlockItem::new).model((ctx, prov) -> {}).build().register();
 
     public static final BlockEntry<ElementRelayBlock> ELEMENT_RELAY = REGISTRATE
             .block("element_relay", ElementRelayBlock::new)

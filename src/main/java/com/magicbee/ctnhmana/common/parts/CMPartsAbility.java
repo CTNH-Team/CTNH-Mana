@@ -5,6 +5,7 @@ import com.gregtechceu.gtceu.api.machine.multiblock.PartAbility;
 public class CMPartsAbility {
 
     public static final PartAbility ELEMENT_ENERGY = new PartAbility("ctnhmana_element_energy");
+    public static final PartAbility ABUNDANCE = new PartAbility("ctnhmana_abundance");
     public static final PartAbility SPIRIT_CATALYST = new PartAbility("ctnhmana_spirit_catalyst");
 
     public static final PartAbility MANAHATCH = new PartAbility("manahatch");

@@ -172,7 +172,7 @@ public class ManaReactorRecipes {
                 .chancedOutput(ingot, AlfSteel, 6000, 15)
                 .duration(800)
                 .circuitMeta(1)
-                .EUt(1680)
+                .EUt(420, 4)
                 .save(provider);
         MANA_REACTOR_RECIPES.recipeBuilder("alfsteel3")
                 .addCondition(new ZenithCondition(false))
@@ -185,7 +185,7 @@ public class ManaReactorRecipes {
                 .outputItems(ingot, AlfSteel)
                 .duration(800)
                 .circuitMeta(1)
-                .EUt(1680)
+                .EUt(420, 4)
                 .save(provider);
         MANA_REACTOR_RECIPES.recipeBuilder("terra_catalyst")
                 .addCondition(new ZenithCondition(false))
@@ -283,7 +283,7 @@ public class ManaReactorRecipes {
                 .outputItems(MANA_MACERATOR)
                 .duration(400)
                 .circuitMeta(1)
-                .EUt(480)
+                .EUt(VA[MV])
                 .save(provider);
         MANA_REACTOR_RECIPES.recipeBuilder("elfglass1")
                 .addCondition(new ZenithCondition(false))

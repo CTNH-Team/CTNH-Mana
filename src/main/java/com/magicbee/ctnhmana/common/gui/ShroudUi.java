@@ -16,6 +16,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
@@ -28,6 +29,8 @@ import com.magicbee.ctnhmana.common.aura.PsionicAuraManager;
 import com.magicbee.ctnhmana.common.aura.PsionicAuraManager.AscensionSurvey;
 import com.magicbee.ctnhmana.common.item.equipment.ArcaneWandItem;
 import com.magicbee.ctnhmana.common.multiblock.ZenithMatrixMachine;
+import com.magicbee.ctnhmana.data.AbundanceProject;
+import com.magicbee.ctnhmana.data.ManaData;
 import com.magicbee.ctnhmana.registry.CMGuiTextures;
 import tech.vixhentx.mcmod.ctnhlib.langprovider.Lang;
 
@@ -115,12 +118,24 @@ public class ShroudUi implements IFancyUIProvider {
     @CN("灵能光环中的机器")
     @EN("Machines in aura")
     public static Lang auraMachines;
-    @CN("特殊项目：???")
-    @EN("Special project: ???")
+    @CN("特殊项目：丰饶的渴求")
+    @EN("Project: Desire for Abundance")
     public static Lang specialProject;
-    @CN("升华锁定 · 特殊项目未开放")
-    @EN("Locked · Special project unavailable")
-    public static Lang projectLocked;
+    @CN("准备执行特殊项目")
+    @EN("Prepare special project")
+    public static Lang prepareProject;
+    @CN("在天顶矩阵的丰饶献祭仓献祭至少 20 种锭，共 200 万个，每种最多 10 万个。")
+    @EN("Offer 2,000,000 ingots of at least 20 types in the Zenith Matrix. Limit 100,000 per type.")
+    public static Lang projectHint;
+    @CN("确认升华至 GT III")
+    @EN("Confirm GT III")
+    public static Lang confirmThird;
+    @CN("已升华至 GT III")
+    @EN("Ascended to GT III")
+    public static Lang thirdComplete;
+    @CN("请满足上方升华条件")
+    @EN("Meet the requirements above")
+    public static Lang thirdMissing;
 
     @CN("虚境的奥秘尚待探索")
     @EN("The mysteries of the Shroud await exploration")
@@ -302,6 +317,41 @@ public class ShroudUi implements IFancyUIProvider {
             "The perfect medium. Absolute prosperity. Treasure it, even at the cost of countless materials."
     })
     public static Lang[] ultimateManaMetal;
+
+    @CN({ "消耗性欲望", "魔力机器额外耗电 +30%%。", "器具光环中的其他机器耗电 +20%%。", "永远无法填满此等欲望。" })
+    @EN({ "Consuming Desire", "Mana machines consume 30%% more power.",
+            "Other machines in the Instrument aura consume 20%% more power.", "No bounty can sate such desire." })
+    public static Lang[] consumingDesire;
+
+    @CN({ "产业广播者", "天顶尖塔的任意强化槽可放入一张已绑定的超链接卡。", "扩散时从 AE 网络抽取 EU，聚焦时向网络送出 EU，中转时不交换 EU。",
+            "解锁更多奥术精灵法杖的法术类型。", "我们的光环无处不在，我们的机器无处不在，", "我们对产业的渴求永不满足。" })
+    @EN({ "Industrial Broadcaster", "Insert one linked Hyperlink Card in any Zenith Spire upgrade slot",
+            "to draw EU in diffusion modes or supply EU in focus mode. Relay skips ME exchange.", "Unlocks more spell types for the Arcane Elven Wand.",
+            "Our auras are everywhere. Our machines are everywhere.", "Our hunger for industry knows no end." })
+    public static Lang[] industrialBroadcaster;
+
+    @CN({ "神圣工业化", "解锁器具圣械的神圣加速功能。", "在 III 级器具光环中，装备流水线视野的魔力机器",
+            "魔力批处理上限 +333。", "见证如此之神圣。" })
+    @EN({ "Sacred Industrialization", "Unlocks divine acceleration for the Sacred Instrument.",
+            "In a tier III Instrument aura, mana machines with Assembly Line Vision",
+            "gain +333 maximum mana batch size.", "Witness such divinity." })
+    public static Lang[] sacredIndustrialization;
+
+    @CN({ "超法杖改造", "奥术精灵法杖虚境能量上限 +50,000。", "被动槽位 +1，主动槽位 +1。", "我们便是行走的传教者。" })
+    @EN({ "Super Wand Retrofit", "Arcane Elven Wands gain 50,000 Shroud energy capacity.",
+            "+1 passive slot and +1 active slot.", "We are the wandering preachers." })
+    public static Lang[] superWandRetrofit;
+
+    private static List<Component> gtFourthTierEffect(int column) {
+        Lang[] lines = switch (column) {
+            case 0 -> consumingDesire;
+            case 1 -> industrialBroadcaster;
+            case 2 -> sacredIndustrialization;
+            case 3 -> superWandRetrofit;
+            default -> throw new IllegalArgumentException("Unknown GT tier IV effect: " + column);
+        };
+        return effectLines(lines, lines[0], 1, column == 1 ? 2 : 1);
+    }
 
     private static List<Component> gtThirdTierEffect(int column) {
         Lang[] lines = switch (column) {
@@ -536,6 +586,7 @@ public class ShroudUi implements IFancyUIProvider {
                 if (level == 1) icon.setHoverTooltips(gtEffect(n));
                 else if (level == 2) icon.setHoverTooltips(gtSecondTierEffect(n));
                 else if (level == 3) icon.setHoverTooltips(gtThirdTierEffect(n));
+                else if (level == 4) icon.setHoverTooltips(gtFourthTierEffect(n));
                 else icon.setHoverTooltips(pending.translate());
                 page.addWidget(icon);
             }
@@ -614,11 +665,13 @@ public class ShroudUi implements IFancyUIProvider {
         });
     }
 
-    /** 只在预览 III 级期间请求统计，未开放的特殊项目没有提交按钮。 */
+    /** 仅在预览 III 级时同步统计，完整献祭明细只发送给正在查看献祭仓的玩家。 */
     private final class ThirdTierPanel extends WidgetGroup {
 
         private static final int SURVEY = 100;
         private int ticks;
+        private boolean started;
+        private int offered;
         private AscensionSurvey progress = new AscensionSurvey(0, 0, 0);
 
         private ThirdTierPanel(int w, int h, float font) {
@@ -632,7 +685,7 @@ public class ShroudUi implements IFancyUIProvider {
                     () -> Component.translatableWithFallback(auraMachines.key(), "灵能光环中的机器").getString(),
                     () -> progress.machines(), AscensionSurvey.MACHINE_GOAL);
             label(this, w / 2, h * 56 / 100, w - 8, font * 0.8f, 0xFFD6A6FF,
-                    () -> Component.translatableWithFallback(specialProject.key(), "特殊项目：???").getString());
+                    () -> specialProject.translate().getString());
 
             var rune = ZenithMatrixMachine.thirdTierMaterial();
             int size = Math.max(10, Math.min(w / 9, h / 10));
@@ -642,8 +695,26 @@ public class ShroudUi implements IFancyUIProvider {
             label(this, w * 57 / 100, h * 83 / 100, w * 2 / 3, font * 0.8f, SILVER,
                     () -> rune.getDescription().getString() + "  " +
                             counter(machine.submittedAmount(rune), ZenithMatrixMachine.ASCENSION_AMOUNT));
-            label(this, w / 2, h * 94 / 100, w - 8, Math.min(font * 0.8f, w / 16f), GOLD,
-                    () -> Component.translatableWithFallback(projectLocked.key(), "升华锁定 · 特殊项目未开放").getString());
+            addWidget(new ButtonWidget(w / 12, h * 89 / 100, w * 5 / 6, h / 10, new GuiTextureGroup(
+                    new ColorRectTexture(0xFF16403B), new ColorBorderTexture(1, GOLD),
+                    new TextTexture(this::actionText).setColor(GOLD).scale(font / 9f)), click -> {
+                        if (!click.isRemote && selected == 3 && getGui().entityPlayer instanceof ServerPlayer player &&
+                                (!started || offered == AbundanceProject.GOAL)) {
+                            machine.abundanceAction(player, started);
+                        }
+                    }).setHoverTexture(new ColorBorderTexture(2, GOLD)).setHoverTooltips(projectHint.translate()));
+        }
+
+        private String actionText() {
+            if (machine.getContactLevel() >= 3) return thirdComplete.translate().getString();
+            if (!machine.isFormed()) return needMatrix.translate().getString();
+            if (machine.getContactLevel() != 2) return "§7GT II → III";
+            if (!started) return prepareProject.translate().getString();
+            if (offered < AbundanceProject.GOAL) return counter(offered, AbundanceProject.GOAL);
+            if (!progress.satisfied() ||
+                    machine.submittedAmount(ZenithMatrixMachine.thirdTierMaterial()) < ZenithMatrixMachine.ASCENSION_AMOUNT)
+                return thirdMissing.translate().getString();
+            return confirmThird.translate().getString();
         }
 
         private String columnLabel(String tier) {
@@ -666,12 +737,17 @@ public class ShroudUi implements IFancyUIProvider {
             super.detectAndSendChanges();
             if (selected != 3 || ticks++ % 20 != 0 || !(machine.getLevel() instanceof ServerLevel level)) return;
             var current = PsionicAuraManager.get(level).ascensionSurvey();
-            if (current.equals(progress)) return;
+            var project = ManaData.getOrCreate(level).abundance;
+            if (current.equals(progress) && started == project.started() && offered == project.total()) return;
             progress = current;
+            started = project.started();
+            offered = project.total();
             writeUpdateInfo(SURVEY, buffer -> {
                 buffer.writeVarInt(current.tierOne());
                 buffer.writeVarInt(current.tierTwo());
                 buffer.writeVarInt(current.machines());
+                buffer.writeBoolean(started);
+                buffer.writeVarInt(offered);
             });
         }
 
@@ -679,6 +755,8 @@ public class ShroudUi implements IFancyUIProvider {
         public void readUpdateInfo(int id, FriendlyByteBuf buffer) {
             if (id == SURVEY) {
                 progress = new AscensionSurvey(buffer.readVarInt(), buffer.readVarInt(), buffer.readVarInt());
+                started = buffer.readBoolean();
+                offered = buffer.readVarInt();
             } else {
                 super.readUpdateInfo(id, buffer);
             }

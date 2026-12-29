@@ -350,7 +350,7 @@ public class ManaMachineRecipes {
                 .outputItems(NICOLL_DYSON_BEAMS)
                 .stationResearch(
                         b -> b.researchStack(ZENITH_STAR.get().getDefaultInstance()).CWUt(32).EUt(VA[ZPM]))
-                .EUt(524288)
+                .EUt(V[ZPM])
                 .duration(1000)
                 .save(provider);
         TerraPlateRecipeBuilder.builder("mysticspire")// 神秘尖塔
@@ -398,7 +398,7 @@ public class ManaMachineRecipes {
                 .inputFluids(FluidIngredient.of(BloodMagicFluids.DOUBT_FLUID.get(), 6666))
                 .inputFluids(SodiumPotassium, 66666)
                 .outputItems(ETERNAL_WELL_OF_SUFFER.asStack())
-                .EUt(32768)
+                .EUt(V[IV])
                 .duration(1000)
                 .save(provider);
         GTRecipeTypes.ASSEMBLER_RECIPES.recipeBuilder("redstone_signal_broadcast_hatch")// 红石信号广播仓
