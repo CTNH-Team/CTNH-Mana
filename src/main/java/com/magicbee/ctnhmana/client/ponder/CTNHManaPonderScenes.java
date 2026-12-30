@@ -5,19 +5,26 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 
 import com.magicbee.ctnhmana.CTNHMana;
+import com.magicbee.ctnhmana.client.ponder.mana.ArcaneReactorScenes;
+import com.magicbee.ctnhmana.client.ponder.mana.DemonWillScenes;
 import com.magicbee.ctnhmana.client.ponder.mana.DoubtFluid;
+import com.magicbee.ctnhmana.client.ponder.mana.DysonBeamScenes;
 import com.magicbee.ctnhmana.client.ponder.mana.ElementRitualScenes;
+import com.magicbee.ctnhmana.client.ponder.mana.HellforgeScenes;
 import com.magicbee.ctnhmana.client.ponder.mana.IndustrialAltar;
 import com.magicbee.ctnhmana.client.ponder.mana.MagicRituals;
 import com.magicbee.ctnhmana.client.ponder.mana.MysticSpire;
+import com.magicbee.ctnhmana.client.ponder.mana.QuasarEyeScenes;
+import com.magicbee.ctnhmana.client.ponder.mana.RitualArrayScenes;
 import com.magicbee.ctnhmana.client.ponder.mana.RunicLoomScene;
 import com.magicbee.ctnhmana.client.ponder.mana.TerraPlate;
 import com.magicbee.ctnhmana.registry.CMBlocks;
-import com.magicbee.ctnhmana.registry.CMMultiblockMachines;
 import com.magicbee.ctnhmana.registry.CMItems;
 import com.magicbee.ctnhmana.registry.CMMachines;
 import com.magicbee.ctnhmana.registry.CMMultiblockMachines;
+import com.magicbee.ctnhmana.registry.multiblock.BloodMagic;
 import com.magicbee.ctnhmana.registry.multiblock.Botania;
+import com.magicbee.ctnhmana.registry.multiblock.Misc;
 import vazkii.botania.common.block.BotaniaBlocks;
 import wayoftime.bloodmagic.common.item.BloodMagicItems;
 
@@ -55,6 +62,35 @@ public final class CTNHManaPonderScenes {
 
         helper.forComponents(CMMultiblockMachines.INDUSTRIAL_ALTAR.getId())
                 .addStoryBoard("industrial_altar/common", IndustrialAltar::Common, CTNHManaPonderTags.Mana);
+
+        helper.forComponents(CMMultiblockMachines.HELLFORGE.getId())
+                .addStoryBoard("hellforge/hellforge_will", HellforgeScenes::will, CTNHManaPonderTags.Mana);
+        helper.forComponents(CMMultiblockMachines.HELLFORGE.getId(),
+                CMMultiblockMachines.ETERNAL_WELL_OF_SUFFER.getId())
+                .addStoryBoard("hellforge/hellforge_link", HellforgeScenes::link, CTNHManaPonderTags.Mana);
+
+        helper.forComponents(BloodMagic.DEMON_WILL_GENERATOR.getId())
+                .addStoryBoard("demon_will/placement", DemonWillScenes::placement, CTNHManaPonderTags.Mana)
+                .addStoryBoard("demon_will/generation", DemonWillScenes::generation, CTNHManaPonderTags.Mana)
+                .addStoryBoard("demon_will/upgrades", DemonWillScenes::upgrades, CTNHManaPonderTags.Mana);
+
+        helper.forComponents(CMMultiblockMachines.RITUAL_MECHANICAL_ARRAY.getId())
+                .addStoryBoard("ritual_array/operation", RitualArrayScenes::operation, CTNHManaPonderTags.Mana);
+
+        helper.forComponents(Misc.NICOLL_DYSON_BEAMS.getId())
+                .addStoryBoard("dyson_beam/charging", DysonBeamScenes::charging, CTNHManaPonderTags.Mana)
+                .addStoryBoard("dyson_beam/runes", DysonBeamScenes::runes, CTNHManaPonderTags.Mana)
+                .addStoryBoard("dyson_beam/overload", DysonBeamScenes::overload, CTNHManaPonderTags.Mana);
+
+        helper.forComponents(Misc.EYE_OF_QUASAR.getId())
+                .addStoryBoard("quasar_eye/fueling", QuasarEyeScenes::fueling, CTNHManaPonderTags.Mana)
+                .addStoryBoard("quasar_eye/creation", QuasarEyeScenes::creation, CTNHManaPonderTags.Mana);
+
+        helper.forComponents(CMMultiblockMachines.AHCC.getId())
+                .addStoryBoard("ahcc/startup", ArcaneReactorScenes::startup, CTNHManaPonderTags.Mana)
+                .addStoryBoard("ahcc/cycle", ArcaneReactorScenes::cycle, CTNHManaPonderTags.Mana)
+                .addStoryBoard("ahcc/stability", ArcaneReactorScenes::stability, CTNHManaPonderTags.Mana)
+                .addStoryBoard("ahcc/channels", ArcaneReactorScenes::channels, CTNHManaPonderTags.Mana);
 
         helper.forComponents(BuiltInRegistries.BLOCK.getKey(BotaniaBlocks.felPumpkin))
                 .addStoryBoard("blaze/common", MagicRituals::Blaze, CTNHManaPonderTags.Mana);
