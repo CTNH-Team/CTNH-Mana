@@ -6,6 +6,7 @@ import com.gregtechceu.gtceu.common.data.GTMachines;
 import net.createmod.ponder.api.PonderPalette;
 import net.createmod.ponder.api.scene.SceneBuilder;
 import net.createmod.ponder.api.scene.SceneBuildingUtil;
+import net.createmod.ponder.api.scene.Selection;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.Block;
@@ -107,9 +108,9 @@ public final class DemonWillScenes {
                 .pointAt(Vec3.atCenterOf(INPUT)).attachKeyFrame();
         scene.idle(155);
 
-        grid(scene, 760);
-        chunk(scene, util, HIGH, PonderPalette.OUTPUT, 760);
-        chunk(scene, util, LOW, PonderPalette.INPUT, 760);
+        grid(scene, 1450);
+        chunk(scene, util, HIGH, PonderPalette.OUTPUT, 1450);
+        chunk(scene, util, LOW, PonderPalette.INPUT, 1450);
         scene.showText(130, "These bars show the same type of Will in two chunks. At 60 and 10, the difference is 50.",
                 "两根色柱表示两个区块中同一种意志的浓度。高侧 60，低侧 10，差值为 50。")
                 .pointAt(top(HIGH, 30)).attachKeyFrame();
@@ -117,43 +118,73 @@ public final class DemonWillScenes {
         scene.idle(15);
         bar(scene, util, HIGH, 1, 30, Blocks.ORANGE_STAINED_GLASS);
         scene.idle(125);
-        scene.showText(155, "Without a core, add the differences for all Will types. Skip types below 5 on both sides.",
-                "不装核心时，各类意志的浓度差取绝对值后相加。两侧浓度都低于 5 的类型不计。")
+        scene.showText(155,
+                "Without a core, add the absolute gaps for all five types. Skip types below 5 on both sides.",
+                "不装核心时，分别算出五种意志的浓度差，取绝对值再相加。两侧都低于 5 的种类不计。")
                 .pointAt(top(LOW, 5)).attachKeyFrame();
         scene.idle(165);
-        scene.showText(145, "The sum must exceed 5 before runes can help. A larger gap yields more power.",
-                "总差值必须大于 5，符文加成才会生效并产生电力。差值越大，发电量越高。")
+        scene.showText(145, "A cycle lasts 66 ticks by default. The raw gap must exceed 5 before rune bonuses apply.",
+                "基础发电周期为 66 tick。五种意志的总差值要大于 5，符文加成才生效。")
                 .pointAt(Vec3.atCenterOf(OUTPUT)).attachKeyFrame();
         MachineEdits.setWorkingModel(scene, CONTROLLER, true);
         scene.effects().indicateSuccess(OUTPUT);
         scene.idle(155);
 
         scene.showText(155,
-                "The high side loses 16 percent of the gap. Half reaches the low side. Here, 8 leave and 4 arrive.",
-                "每轮高侧扣掉差值的百分之十六，低侧只收到其中一半。这里高侧减少 8，低侧增加 4。")
+                "Measure first, then transfer. The high side loses 16 percent of the gap (8); the low side gains 8 percent (4).",
+                "先算差值，再逐种迁移。高侧扣除差值的百分之十六，低侧得到差值的百分之八。这里扣 8、补 4。")
                 .pointAt(top(HIGH, 26)).attachKeyFrame();
-        scene.world().hideSection(util.select().fromTo(26, 27, 6, 28, 30, 8), Direction.DOWN);
+        scene.world().hideSection(barLayers(util, HIGH, 27, 30), Direction.DOWN);
         PonderParticleUtil.sparkManaFlow(scene.effects(), top(HIGH, 26), top(LOW, 7), 0xFFA640, 4, 75);
         scene.idle(30);
         bar(scene, util, LOW, 6, 7, Blocks.LIGHT_BLUE_STAINED_GLASS);
         scene.idle(135);
-        scene.showText(135, "Now 52 and 14 are only 38 apart. Replenish the high side to sustain output.",
-                "两侧变成 52 和 14，差值缩到 38。持续给高侧补充意志，才能维持发电量。")
+        scene.showText(145,
+                "That leaves 52 and 14, a gap of 38. Equal levels mean no transfer; each type is filled to at most 200.",
+                "两侧剩下 52 和 14，差值缩到 38。浓度相等时不迁移；迁移最多把低侧每种意志补到 200。")
                 .pointAt(top(HIGH, 26)).attachKeyFrame();
-        scene.idle(60);
-        bar(scene, util, HIGH, 27, 30, Blocks.ORANGE_STAINED_GLASS);
-        scene.idle(85);
-        scene.showText(140, "In normal mode, a balanced mix of Will types in each chunk improves efficiency.",
-                "普通模式还会考虑两侧的意志多样性。每个区块内各类意志的占比越均衡，效率越高。")
-                .pointAt(Vec3.atCenterOf(CONTROLLER)).attachKeyFrame();
-        int[] colors = { 0xFF705C, 0x52DE9F, 0xAC84FA, 0xFFA640 };
-        for (var anchor : new BlockPos[] { HIGH, LOW }) {
-            for (int type = 0; type < colors.length; type++) {
-                var start = ground(anchor).add(type % 2 * 4 - 2, 0, type / 2 * 4 - 2);
-                PonderParticleUtil.sparkManaFlow(scene.effects(), start, start.add(0, 10, 0), colors[type], 2, 100);
-            }
+        scene.idle(155);
+        scene.showText(165,
+                "Diversity uses the mix in each chunk after transfer. Multiply the two scores. Equal amounts across chunks give no gap.",
+                "迁移后，按每个区块内五种意志的占比分别计算系数，再相乘得到多样性。两侧每种浓度都相等时，总差值为 0。")
+                .pointAt(top(LOW, 7)).attachKeyFrame();
+        Block[] types = { Blocks.RED_STAINED_GLASS, Blocks.LIME_STAINED_GLASS,
+                Blocks.PURPLE_STAINED_GLASS, Blocks.YELLOW_STAINED_GLASS };
+        int[] offsets = { -6, -3, 1, 3 };
+        var highBars = barLayers(util, HIGH, 1, 26);
+        for (int index = 0; index < types.length; index++) {
+            int deltaX = offsets[index];
+            int deltaZ = offsets[types.length - 1 - index];
+            var high = HIGH.offset(deltaX, 0, deltaZ);
+            highBars = highBars.add(barLayers(util, high, 1, 26));
+            bar(scene, util, high, 1, 26, types[index]);
+            bar(scene, util, LOW.offset(deltaX, 0, deltaZ), 1, 7, types[index]);
+            scene.idle(12);
         }
-        scene.idle(150);
+        scene.idle(127);
+        scene.showText(170,
+                "For effective gap X, gross EU/t = 128 × diversity × X × ln(X + 1) × boost. Hold Ctrl over the generator item for details.",
+                "有效差值记作 X。毛发电量为 128 × 多样性 × X × ln(X + 1) × 强化倍率 EU/t。鼠标指向发电机物品，按住 Ctrl 查看数据。")
+                .pointAt(Vec3.atCenterOf(OUTPUT)).attachKeyFrame();
+        scene.idle(180);
+        scene.world().hideSection(barLayers(util, HIGH, 5, 26), Direction.DOWN);
+        scene.world().hideSection(barLayers(util, LOW, 2, 7), Direction.DOWN);
+        scene.idle(20);
+        scene.showText(165,
+                "Keep the high side supplied. At 8 and 2 the gap is 6, but the higher level is below 10. Transfer clears this type on both sides.",
+                "记得给高侧补充意志。中间两柱只剩 8 和 2，差值虽有 6，但高侧不足 10，迁移时两侧都会失去这种意志。")
+                .colored(PonderPalette.RED).pointAt(top(HIGH, 4)).attachKeyFrame();
+        scene.idle(95);
+        scene.world().hideSection(barLayers(util, HIGH, 1, 4), Direction.DOWN);
+        scene.world().hideSection(barLayers(util, LOW, 1, 1), Direction.DOWN);
+        scene.idle(80);
+        scene.showText(130,
+                "If any type reaches 9,999 or more during transfer, the high chunk loses ALL Will types.",
+                "也别灌得太满。迁移时只要一种意志的浓度达到 9999，高侧区块的全部意志都会清空。")
+                .colored(PonderPalette.RED).pointAt(ground(HIGH)).attachKeyFrame();
+        scene.idle(75);
+        scene.world().hideSection(highBars, Direction.DOWN);
+        scene.idle(65);
         scene.markAsFinished();
     }
 
@@ -177,8 +208,8 @@ public final class DemonWillScenes {
         scene.showUI(CONTROLLER_UI).at(CONTROLLER).outlineSlot(0)
                 .slot(0).withItem(CMItems.VENGEFUL_CORE.asStack(), 20).show(160);
         scene.showText(160,
-                "Replace the orb with a Vengeful Core to use only Vengeful Will. Its effective difference doubles.",
-                "把同一格里的宝珠换成复仇核心，就只计算复仇意志，且有效差值翻倍。")
+                "Replace the orb with a Vengeful Core. Only Vengeful Will counts and moves. Double the gap after rune bonuses.",
+                "同一格换上复仇核心，便只计算和迁移复仇意志。先算符文加成，再把有效差值翻倍。")
                 .pointAt(Vec3.atCenterOf(CONTROLLER)).attachKeyFrame();
         scene.idle(175);
         scene.showText(135,
@@ -198,44 +229,46 @@ public final class DemonWillScenes {
                 .substract(util.select().fromTo(15, 35, 15, 19, 37, 19)), Direction.DOWN);
         scene.world().moveSection(rings, new Vec3(0, -32, 0), 35);
         scene.idle(45);
-        scene.showText(130, "These two upper rings hold 72 runes. Replace blank runes here. Tier II runes count twice.",
-                "这里把上方两圈符文移到近处展示。共 72 个位置可替换空白符文，二阶符文按两级计算。")
+        scene.showText(150,
+                "The two rings shown here have 72 slots. Tier II runes count twice. Hover over the generator and hold Shift for rune effects.",
+                "上方两圈共 72 个符文位，这里移近展示。二阶符文算两级。鼠标指向发电机物品，按住 Shift 查看符文效果。")
                 .pointAt(Vec3.atCenterOf(new BlockPos(17, 3, 8))).attachKeyFrame();
-        scene.idle(140);
+        scene.idle(160);
         rune(scene, util, 15, BloodMagicBlocks.SACRIFICE_RUNE.get());
-        scene.showText(145,
-                "One Sacrifice or Self-Sacrifice level raises the boost to 2.1× and the cost to 1,200 mB per second.",
-                "装一级牺牲或自我牺牲符文，强化倍率升到 2.1 倍，困惑液消耗也升到每秒 1,200 mB。")
+        scene.showText(155,
+                "Sacrifice and Self-Sacrifice levels stack. Each adds 0.1 to the boost and costs 200 mB/s more. One level gives 2.1× for 1,200 mB/s.",
+                "牺牲和自我牺牲符文的等级相加。每级使强化倍率增加 0.1，每秒多耗 200 mB 困惑液。一级时消耗 1,200 mB/s，倍率为 2.1。")
                 .pointAt(Vec3.atCenterOf(new BlockPos(15, 3, 8))).attachKeyFrame();
-        scene.idle(155);
+        scene.idle(165);
         rune(scene, util, 16, BloodMagicBlocks.CAPACITY_RUNE.get());
         scene.showText(150,
-                "Each Capacity level adds 1 to the gap. Each Augmented Capacity level then adds five percent of that sum.",
-                "每级增容符文先给差值加 1。超容符文再按加完后的数值，每级增加百分之五。")
+                "Once the raw gap exceeds 5, each Capacity level adds 1. Each Augmented Capacity level then adds five percent of that sum.",
+                "原始差值大于 5 时，先按增容符文等级，每级加 1。超容符文再以这个结果为基数，每级增加百分之五。")
                 .pointAt(Vec3.atCenterOf(new BlockPos(16, 3, 8))).attachKeyFrame();
         scene.idle(40);
         rune(scene, util, 17, BloodMagicBlocks.AUGMENTED_CAPACITY_RUNE.get());
         scene.idle(120);
         rune(scene, util, 18, BloodMagicBlocks.ORB_RUNE.get());
-        scene.showText(135,
-                "With a linked orb, each Orb Rune level converts 0.1 percent of gross output to LP, up to 1 percent.",
-                "链接宝珠后，每级宝珠符文将毛发电量的千分之一转为 LP，最多转化百分之一。")
+        scene.showText(155,
+                "With a linked orb, each Orb Rune level diverts one thousandth of gross EU/t, up to one percent. The diverted EU/t is credited as LP once per cycle.",
+                "链接宝珠后，每级宝珠符文将毛发电量的千分之一转为 LP，上限为百分之一。每轮结算一次 LP，数值按扣除的 EU/t 计算。")
                 .pointAt(Vec3.atCenterOf(new BlockPos(18, 3, 8))).attachKeyFrame();
-        scene.idle(145);
+        scene.idle(165);
         rune(scene, util, 19, BloodMagicBlocks.DISPLACEMENT_RUNE.get());
         scene.showText(140,
-                "Displacement converts Raw Will in each chunk into all four types, up to 2 of each per level per cycle.",
-                "转位符文把两侧的空白意志分成四种属性意志。每轮、每侧、每级最多各转出 2 点。")
+                "In each chunk, Displacement trades 4 Raw Will for 1 of each typed Will. Each level converts up to two batches, capped at 200 per type.",
+                "转位符文在两侧分别转化：每 4 点空白意志换四种属性意志各 1 点。每级最多转两组，每种最多补至 200。")
                 .pointAt(Vec3.atCenterOf(new BlockPos(19, 3, 8))).attachKeyFrame();
         scene.idle(150);
         rune(scene, util, 14, 9, BloodMagicBlocks.SPEED_RUNE_2.get());
-        scene.showText(145, "Speed Runes extend the cycle by 10 percent per level. This tier II rune adds 20 percent.",
-                "速度符文每级延长一成发电时间。装上这枚二阶速度符文，每轮发电时间就会延长两成。")
+        scene.showText(145,
+                "Speed Runes extend the cycle by 10 percent per level without changing EU/t. This tier II rune adds 20 percent.",
+                "速度符文每级延长一成发电时间，不改变 EU/t。这枚二阶符文让每轮发电时间延长两成。")
                 .pointAt(Vec3.atCenterOf(new BlockPos(14, 3, 9))).attachKeyFrame();
         scene.idle(155);
         rune(scene, util, 13, 9, BloodMagicBlocks.CHARGING_RUNE.get());
-        scene.showText(110, "Charging Runes appear in the controller's tally but currently have no effect.",
-                "控制器会统计充能符文的等级，但它目前没有实际效果。")
+        scene.showText(110, "Neither Charging nor Acceleration Runes improve this generator.",
+                "别把速度符文和加速符文弄混。加速符文与充能符文都不提供加成。")
                 .pointAt(Vec3.atCenterOf(new BlockPos(13, 3, 9))).attachKeyFrame();
         scene.idle(120);
         scene.markAsFinished();
@@ -263,11 +296,15 @@ public final class DemonWillScenes {
         scene.overlay().showOutline(color, anchor, util.select().fromTo(minX, 0, minZ, minX + 15, 0, minZ + 15), ticks);
     }
 
-    private static void bar(CTNHManaPonderSceneBuilder scene, SceneBuildingUtil util, BlockPos anchor,
-                            int from, int to, Block glass) {
+    private static Selection barLayers(SceneBuildingUtil util, BlockPos anchor, int from, int to) {
         int centerX = anchor.getX();
         int centerZ = anchor.getZ();
-        var layers = util.select().fromTo(centerX - 1, from, centerZ - 1, centerX + 1, to, centerZ + 1);
+        return util.select().fromTo(centerX - 1, from, centerZ - 1, centerX + 1, to, centerZ + 1);
+    }
+
+    private static void bar(CTNHManaPonderSceneBuilder scene, SceneBuildingUtil util, BlockPos anchor,
+                            int from, int to, Block glass) {
+        var layers = barLayers(util, anchor, from, to);
         scene.world().setBlocks(layers, glass.defaultBlockState(), false);
         scene.world().showSection(layers, Direction.UP);
     }
