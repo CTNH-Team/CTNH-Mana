@@ -41,6 +41,10 @@
       "required": false
     },
     {
+      "id": "ctnhmana:clockwork_dandelion",
+      "required": false
+    },
+    {
       "id": "ctnhmana:semper_augustus",
       "required": false
     },

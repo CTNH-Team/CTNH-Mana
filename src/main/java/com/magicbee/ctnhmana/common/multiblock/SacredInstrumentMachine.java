@@ -42,20 +42,16 @@ public class SacredInstrumentMachine extends BaseManaMultiBlockMachine implement
     public static final List<Pulse> PULSES = buildPulses();
 
     @CN({
-            "扩散繁荣与渴求",
-            "需要 GT II 级「器具扩散者」及一个魔力凝聚仓",
-            "在祭坛中央的§5天顶之眼§r上放置§e器具水晶§r，水晶四周留空",
+            "§6扩散繁荣与渴求§r",
+            "至少需要II级器具共鸣等级才可以工作",
             "每秒消耗 32 魔力能量，每 6 秒向水平半径 6 格内扩散器具光环",
-            "中心注入 66 点强度，每远离一格减少 7 点",
             "运行时主方块所在列的器具光环达到 II 级，为半径 6 格内的机器提供超净间和虚境环境"
     })
     @EN({
-            "Spread prosperity and desire",
-            "Requires GT II Instrument Diffuser and one Mana Condenser hatch",
-            "Place the §eInstrument Crystal§r atop the central §5Zenith Eye§r and leave the surrounding eight spaces clear",
-            "Consumes 32 mana per second and spreads the aura every 6 seconds within a horizontal radius of 6",
-            "Adds 66 strength at the controller, falling by 7 per block",
-            "While running in a tier II or higher Instrument aura, supplies a cleanroom and Shroud within 6 blocks"
+            "扩散繁荣与渴求",
+            "至少需要II级器具共鸣等级才可以工作",
+            "每秒消耗 32 魔力能量，每 6 秒向水平半径 6 格内扩散器具光环",
+            "运行时主方块所在列的器具光环达到 II 级，为半径 6 格内的机器提供超净间和虚境环境"
     })
     public static Lang[] instrumentTips;
 

@@ -75,6 +75,8 @@ public final class FlowerElements {
                 .put(bloodEnchantress.asItem(), List.of(WATER, SIN))
                 .put(CMBlocks.BLOOD_ANTIARIS.get().asItem(), List.of(WATER, SIN))
                 .put(CMBlocks.BLACKVEIN_MARIGOLD.get().asItem(), List.of(FIRE, EARTH))
+                .put(CMBlocks.CLOCKWORK_DANDELION.get().asItem(), List.of(EARTH, WIND))
+                .put(CMBlocks.CRYSTAL_EPIPHYLLUM.get().asItem(), List.of(WATER, WIND))
                 .put(CMBlocks.ANATTA_LOTUS.get().asItem(), List.of(FIRE, SIN))
                 .put(CMBlocks.PARAROSIA.get().asItem(), List.of(WIND, SIN))
                 .put(CMBlocks.SEMPER_AUGUSTUS.get().asItem(), List.of(EARTH, SIN))

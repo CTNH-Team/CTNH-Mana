@@ -90,6 +90,31 @@ public class CMMaterials {
         TagPrefix.block.setIgnoredBlock(Dragonstone, () -> BotaniaBlocks.dragonstoneBlock);
     }
 
+    public static final Material ManaCrystalMatrix = REGISTRATE.material(CTNHMana.id("mana_crystal_matrix"))
+            .cnlang("蕴魔晶体基质")
+            .liquid()
+            .color(0xC4A7FF)
+            .buildAndRegister();
+    public static final Material SaturatedCrystalMatrix = REGISTRATE.material(CTNHMana.id("saturated_crystal_matrix"))
+            .cnlang("饱和晶体基质")
+            .liquid()
+            .color(0xEFF7FF)
+            .buildAndRegister();
+    public static final Material GlimmeringSpring = REGISTRATE.material(CTNHMana.id("glimmering_spring"))
+            .cnlang("闪光之泉")
+            .liquid()
+            .color(0x67E9F5)
+            .buildAndRegister();
+    public static final Material CursedSpring = REGISTRATE.material(CTNHMana.id("cursed_spring"))
+            .cnlang("咒光之泉")
+            .liquid()
+            .color(0xBE53E5)
+            .buildAndRegister();
+    public static final Material VoidSubstrate = REGISTRATE.material(CTNHMana.id("void_substrate"))
+            .cnlang("空无基质")
+            .liquid()
+            .color(0x30293F)
+            .buildAndRegister();
     public static final Material ElvenSyrup = REGISTRATE.material(CTNHMana.id("elven_syrup"))
             .cnlang("精灵糖浆")
             .liquid()

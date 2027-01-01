@@ -116,6 +116,12 @@ public class ChineseLangHandler {
             "§6工业时代的炼金术师"
     })
     public static Lang[] blackVeinFlowerLang;
+    @CN({ "§aCTNH产魔花", "§9美丽而易碎" })
+    @EN({ "§aCTNH Generating Flower", "§9Beautiful and fragile" })
+    public static Lang[] crystalEpiphyllumLang;
+    @CN({ "§aCTNH产魔花", "随啮合而飘荡的惯性" })
+    @EN({ "§aCTNH Generating Flower", "Inertia adrift as the gears mesh" })
+    public static Lang[] clockworkDandelionLang;
     @CN({
             "§aCTNH产魔花",
             "§c永远高贵，永远不衰"

@@ -4,6 +4,8 @@
   "compatibilityLevel": "JAVA_17",
   "refmap": "mixins.ctnhmana.refmap.json",
   "mixins": [
+    "gtceu.BedrockFluidVeinMixin",
+    "gtceu.FluidDrillLogicMixin",
     "botania.BoxedFlowerMixin",
     "minecraft.FlowerDecayMixin",
     "create.ArmBlockEntityAccessor",

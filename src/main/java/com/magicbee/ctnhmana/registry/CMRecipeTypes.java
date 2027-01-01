@@ -78,8 +78,8 @@ public class CMRecipeTypes {
             .setUiBuilder((recipe, widgetGroup) -> widgetGroup.setBackground(CMGuiTextures.BM_BACKGROUND));
     public static final GTRecipeType WISHING_RECIPES = REGISTRATE
             .recipeType(CTNHMana.id("genshin_wishing"), GTRecipeTypes.MULTIBLOCK)
-            .cnlang("§c许§6☆§e愿§a☆§9池§d☆§c幸§6☆§e运§a☆§9抽§d☆§c奖").setMaxIOSize(1, 18, 0, 0)
-            .setEUIO(IO.IN)
+            .cnlang("许愿池").setMaxIOSize(2, 60, 0, 0)
+            .setXEIVisible(false)
             .setMaxTooltips(5)
             .setSlotOverlay(false, false, GuiTextures.SOLIDIFIER_OVERLAY)
             .setProgressBar(GuiTextures.PROGRESS_BAR_ARROW_MULTIPLE, ProgressTexture.FillDirection.LEFT_TO_RIGHT)

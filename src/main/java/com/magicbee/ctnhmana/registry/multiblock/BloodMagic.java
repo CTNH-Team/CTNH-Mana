@@ -28,7 +28,8 @@ import static com.gregtechceu.gtceu.common.data.GTBlocks.CASING_STEEL_SOLID;
 import static com.gregtechceu.gtceu.common.data.GTBlocks.LAMPS;
 import static com.gregtechceu.gtceu.common.data.models.GTMachineModels.createWorkableCasingMachineModel;
 import static com.magicbee.ctnhmana.CTNHMana.REGISTRATE;
-import static com.magicbee.ctnhmana.common.multiblock.DemonWillMachine.SHIFT_TOOLTIPS;
+import static com.magicbee.ctnhmana.common.multiblock.DemonWillMachine.DATA_TOOLTIPS;
+import static com.magicbee.ctnhmana.common.multiblock.DemonWillMachine.RUNE_TOOLTIPS;
 import static com.magicbee.ctnhmana.registry.CMBlocks.CASING_BLOOD;
 import static com.magicbee.ctnhmana.registry.CMBlocks.CASING_FORCE_FILED;
 
@@ -47,7 +48,10 @@ public class BloodMagic {
             .tooltipBuilder((stack, tooltip) -> {
                 if (GTUtil.isCtrlDown()) {
                     tooltip.add(Component.empty());
-                    CTNHManaUtils.itemTooltipsAdd(SHIFT_TOOLTIPS, tooltip);
+                    CTNHManaUtils.itemTooltipsAdd(DATA_TOOLTIPS, tooltip);
+                } else if (GTUtil.isShiftDown()) {
+                    tooltip.add(Component.empty());
+                    CTNHManaUtils.itemTooltipsAdd(RUNE_TOOLTIPS, tooltip);
                 }
             })
             .appearanceBlock(CASING_STEEL_SOLID)

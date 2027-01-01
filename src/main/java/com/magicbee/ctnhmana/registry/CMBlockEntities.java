@@ -4,17 +4,19 @@ import com.magicbee.ctnhmana.client.render.ElementRelayRenderer;
 import com.magicbee.ctnhmana.client.render.FlowerBoxRenderer;
 import com.magicbee.ctnhmana.client.render.InstrumentCrystalRenderer;
 import com.magicbee.ctnhmana.client.render.RuneStandRenderer;
-import com.magicbee.ctnhmana.common.blockentity.InstrumentCrystalBlockEntity;
 import com.magicbee.ctnhmana.common.blockentity.ElementRelayBlockEntity;
 import com.magicbee.ctnhmana.common.blockentity.ElvenPlateBlockEntity;
 import com.magicbee.ctnhmana.common.blockentity.FlowerBoxBlockEntity;
+import com.magicbee.ctnhmana.common.blockentity.InstrumentCrystalBlockEntity;
 import com.magicbee.ctnhmana.common.blockentity.PixieHomeBlockEntity;
 import com.magicbee.ctnhmana.common.blockentity.RuneStandBlockEntity;
 import com.magicbee.ctnhmana.common.blockentity.WitherAconiteTrapBlockEntity;
 import com.magicbee.ctnhmana.common.blockentity.flower.AnattaLotusBlockEntity;
 import com.magicbee.ctnhmana.common.blockentity.flower.BlackVeinMarigoldBlockEntity;
 import com.magicbee.ctnhmana.common.blockentity.flower.BloodAntiarisBlockEntity;
+import com.magicbee.ctnhmana.common.blockentity.flower.ClockworkDandelionBlockEntity;
 import com.magicbee.ctnhmana.common.blockentity.flower.ConcertoRoseBlockEntity;
+import com.magicbee.ctnhmana.common.blockentity.flower.CrystalEpiphyllumBlockEntity;
 import com.magicbee.ctnhmana.common.blockentity.flower.DemonFlytrapBlockEntity;
 import com.magicbee.ctnhmana.common.blockentity.flower.GenethistleBlockEntity;
 import com.magicbee.ctnhmana.common.blockentity.flower.ParaRosiaBlockEntity;
@@ -74,6 +76,14 @@ public class CMBlockEntities {
     public static BlockEntityEntry<BloodAntiarisBlockEntity> BLOOD_ANTIARIS = REGISTRATE
             .blockEntity("blood_antiaris", BloodAntiarisBlockEntity::new)
             .validBlocks(CMBlocks.BLOOD_ANTIARIS)
+            .register();
+    public static BlockEntityEntry<ClockworkDandelionBlockEntity> CLOCKWORK_DANDELION = REGISTRATE
+            .blockEntity("clockwork_dandelion", ClockworkDandelionBlockEntity::new)
+            .validBlocks(CMBlocks.CLOCKWORK_DANDELION)
+            .register();
+    public static BlockEntityEntry<CrystalEpiphyllumBlockEntity> CRYSTAL_EPIPHYLLUM = REGISTRATE
+            .blockEntity("crystal_epiphyllum", CrystalEpiphyllumBlockEntity::new)
+            .validBlocks(CMBlocks.CRYSTAL_EPIPHYLLUM)
             .register();
     public static BlockEntityEntry<BlackVeinMarigoldBlockEntity> BLACKVEIN_MARIGOLD = REGISTRATE
             .blockEntity("blackvein_marigold", BlackVeinMarigoldBlockEntity::new)

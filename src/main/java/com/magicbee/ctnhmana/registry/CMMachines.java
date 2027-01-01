@@ -75,8 +75,6 @@ public class CMMachines {
 
     public static void init() {}
 
-    @CN("§7我也不知道要写什么，先写着再说吧")
-    @EN("§7I have no idea what to write here, so this will do for now.")
     public static Lang displacementIntro;
     @CN("§7工作时消耗 §f%s EU/t§7，每秒挖掘 §f%s §7个矿石")
     @EN("§7Uses §f%s EU/t§7 while working, mining §f%s§7 ores per second")
@@ -93,7 +91,7 @@ public class CMMachines {
     @CN("§7开启自动偏移后，联网时若该区域没有矿石，机器会自动随机偏移")
     @EN("§7Enable auto shift to randomly relocate when connected and the area runs out of ores.")
     public static Lang displacementShift;
-    @CN("§d§o你抓不到我！")
+    @CN("§d§o哈,你抓不到我！")
     @EN("§d§oYou can't catch me!")
     public static Lang displacementTaunt;
 
@@ -120,7 +118,6 @@ public class CMMachines {
             .rotationState(RotationState.NON_Y_AXIS)
             .recipeType(CMRecipeTypes.DISPLACEMENT_MINING)
             .tooltipBuilder((stack, lines) -> {
-                lines.add(displacementIntro.translate());
                 lines.add(Component.translatable("gtceu.universal.tooltip.voltage_in",
                         FormattingUtil.formatNumbers(V[LuV]), VNF[LuV]));
                 lines.add(Component.translatable("gtceu.universal.tooltip.amperage_in", DisplacementMiner.AMPS));

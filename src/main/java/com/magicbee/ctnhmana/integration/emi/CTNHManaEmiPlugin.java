@@ -25,6 +25,7 @@ public class CTNHManaEmiPlugin implements EmiPlugin {
         FlowerBoxEmiRecipe.register(registry);
         ElementRitualEmiRecipe.register(registry);
         RuneWeavingEmiRecipe.register(registry);
+        WishEmiRecipe.register(registry);
         registry.addWorkstation(
                 GTRecipeEMICategory.CATEGORIES.apply(CMRecipeTypes.TwistCollapse.getCategory()),
                 EmiStack.of(AHCC.asStack()));

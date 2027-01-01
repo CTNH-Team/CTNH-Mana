@@ -86,10 +86,10 @@ import com.magicbee.ctnhmana.common.blocks.ForgottenLanternBlock;
 import com.magicbee.ctnhmana.common.blocks.FrameBlock;
 import com.magicbee.ctnhmana.common.blocks.GlimmerGrassBlock;
 import com.magicbee.ctnhmana.common.blocks.GlowingWorldLeavesBlock;
+import com.magicbee.ctnhmana.common.blocks.InstrumentCrystalBlock;
 import com.magicbee.ctnhmana.common.blocks.IridescentClusterBlock;
 import com.magicbee.ctnhmana.common.blocks.ManaHiveBlock;
 import com.magicbee.ctnhmana.common.blocks.PixieHomeBlock;
-import com.magicbee.ctnhmana.common.blocks.InstrumentCrystalBlock;
 import com.magicbee.ctnhmana.common.blocks.PsionicPowerTriggerBlock;
 import com.magicbee.ctnhmana.common.blocks.RitualCrownBlock;
 import com.magicbee.ctnhmana.common.blocks.RuneBlock;
@@ -1391,6 +1391,26 @@ public class CMBlocks {
             .blockstate((ctx, provider) -> crossModel(ctx, provider, CUTOUT_MIPPED))
             .item()
 
+            .model(GTModels::rubberTreeSaplingModel)
+            .build()
+            .register();
+    public static final BlockEntry<ForgeSpecialFlowerBlock> CLOCKWORK_DANDELION = REGISTRATE
+            .block("clockwork_dandelion", properties -> new ForgeSpecialFlowerBlock(MobEffects.MOVEMENT_SPEED, 20,
+                    BlockBehaviour.Properties.copy(Blocks.POPPY), () -> CMBlockEntities.CLOCKWORK_DANDELION.get()))
+            .cnlang("发条蒲公英").lang("Clockwork Dandelion")
+            .initialProperties(() -> Blocks.POPPY)
+            .blockstate((ctx, provider) -> crossModel(ctx, provider, CUTOUT_MIPPED))
+            .item((block, props) -> (BlockItem) new TooltipsBlockItem(block, props, clockworkDandelionLang))
+            .model(GTModels::rubberTreeSaplingModel)
+            .build()
+            .register();
+    public static final BlockEntry<ForgeSpecialFlowerBlock> CRYSTAL_EPIPHYLLUM = REGISTRATE
+            .block("crystal_epiphyllum", properties -> new ForgeSpecialFlowerBlock(MobEffects.GLOWING, 20,
+                    BlockBehaviour.Properties.copy(Blocks.POPPY), () -> CMBlockEntities.CRYSTAL_EPIPHYLLUM.get()))
+            .cnlang("蚀晶昙花").lang("Crystal Epiphyllum")
+            .initialProperties(() -> Blocks.POPPY)
+            .blockstate((ctx, provider) -> crossModel(ctx, provider, CUTOUT_MIPPED))
+            .item((block, props) -> (BlockItem) new TooltipsBlockItem(block, props, crystalEpiphyllumLang))
             .model(GTModels::rubberTreeSaplingModel)
             .build()
             .register();

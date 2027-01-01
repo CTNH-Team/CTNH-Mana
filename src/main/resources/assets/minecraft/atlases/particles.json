@@ -1,0 +1,9 @@
+{
+  "sources": [
+    {
+      "type": "single",
+      "resource": "ctnhmana:effect/crystal_epiphyllum_burst",
+      "sprite": "ctnhmana:crystal_epiphyllum_burst"
+    }
+  ]
+}

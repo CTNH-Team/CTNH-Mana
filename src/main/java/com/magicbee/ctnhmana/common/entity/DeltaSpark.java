@@ -29,6 +29,7 @@ import com.magicbee.ctnhmana.api.machine.trait.BTManaContainerTrait;
 import com.magicbee.ctnhmana.api.machine.trait.MysticSpireManaTrait;
 import com.magicbee.ctnhmana.api.networks.BotaniaEffectPacketExtend;
 import com.magicbee.ctnhmana.api.networks.BotaniaExtendEffectType;
+import com.magicbee.ctnhmana.common.blockentity.flower.CrystalEpiphyllumBlockEntity;
 import com.magicbee.ctnhmana.common.item.equipment.SaberWandItem;
 import com.magicbee.ctnhmana.common.multiblock.MysticSpire;
 import com.magicbee.ctnhmana.common.multiblock.SpireBigMath;
@@ -402,7 +403,7 @@ public class DeltaSpark extends SparkBaseEntity implements SparkEntity, ManaColl
                             }
                         }
                     }
-                    if (be instanceof GeneratingFlowerBlockEntity) {
+                    if (be instanceof GeneratingFlowerBlockEntity && !(be instanceof CrystalEpiphyllumBlockEntity)) {
                         BlockPos bePos = be.getBlockPos();
                         if (bePos.getY() >= centerPos.getY() - radius * 2 &&
                                 bePos.getY() <= centerPos.getY() + radius * 2 &&

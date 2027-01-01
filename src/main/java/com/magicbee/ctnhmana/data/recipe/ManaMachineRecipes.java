@@ -11,10 +11,12 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
+import appeng.core.definitions.AEItems;
 import com.magicbee.ctnhmana.data.recipe.builder.botania.TerraPlateRecipeBuilder;
 import com.magicbee.ctnhmana.registry.*;
 import com.magicbee.ctnhmana.registry.CMMachines;
 import dev.shadowsoffire.apotheosis.adventure.Adventure;
+import vazkii.botania.common.block.BotaniaFlowerBlocks;
 import wayoftime.bloodmagic.common.fluid.BloodMagicFluids;
 
 import java.util.Locale;
@@ -47,6 +49,26 @@ import static wayoftime.bloodmagic.common.item.BloodMagicItems.HELLFORGED_BLOCK;
 public class ManaMachineRecipes {
 
     public static void init(Consumer<FinishedRecipe> provider) {
+        GTRecipeTypes.ASSEMBLER_RECIPES.recipeBuilder("hyperlink_card")
+                .inputItems(AEItems.ADVANCED_CARD.asItem(), 2)
+                .inputItems(AEItems.SINGULARITY.asItem(), 2)
+                .circuitMeta(24)
+                .outputItems(HYPERLINK_CARD.asStack(2))
+                .EUt(VA[HV])
+                .duration(20 * 20)
+                .save(provider);
+
+        GTRecipeTypes.ASSEMBLER_RECIPES.recipeBuilder("genshin_wishing_will")
+                .inputItems(MAGIC_CORE.get())
+                .inputItems(BotaniaFlowerBlocks.pureDaisy.asItem())
+                .inputItems(livingrock.asItem())
+                .inputItems(Items.HONEY_BOTTLE)
+                .inputItems(WISH_BEE.get())
+                .outputItems(WISHINGWILLER)
+                .EUt(VA[LV])
+                .duration(20 * 20)
+                .save(provider);
+
         if (GaiaReactorRecipes.ENABLED) {
             GTRecipeTypes.ASSEMBLER_RECIPES.recipeBuilder("gaia_reactor")
                     .inputItems(gaiaIngot, 4)

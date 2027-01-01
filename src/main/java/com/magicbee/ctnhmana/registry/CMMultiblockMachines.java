@@ -475,13 +475,20 @@ public class CMMultiblockMachines {
             .workableCasingModel(CTNHMana.id("block/casings/soul_lock_blackcasing"),
                     CTNHMana.id("block/overlay/manamachine_bm"))
             .register();
+    @CN({ "在主控下方一排的三格活木原木处，至少安装一条§b输入总线§r和一条§6输出总线§r。",
+            "从输入总线消耗许愿蜂，奖励送入输出总线。§a无需供电§r，单抽和十连均耗时 10 秒。" })
+    @EN({ "Replace the three Livingwood logs below the controller with at least one input bus and one output bus.",
+            "Consumes Wish Bees from the input bus. Rewards go to the output bus. No EU required. Each batch takes 10 s." })
+    public static Lang[] wishingWellTips;
+
     public final static MultiblockMachineDefinition WISHINGWILLER = REGISTRATE
             .multiblock("genshin_wishing_will", WishingWill::new)
             .cnLangValue("§b许愿池")
-            .tooltips(addManaMachineTooltips(basemanamutiblockLang, 1))
+            .tooltips(wishingWellTips)
             .appearanceBlock(() -> BotaniaBlocks.livingrockPolished)
             .rotationState(RotationState.NON_Y_AXIS)
             .recipeType(CMRecipeTypes.WISHING_RECIPES)
+            .recipeModifier(WishingWill::recipeModifier, true)
             .pattern(definition -> FactoryBlockPattern.start()
                     .aisle("###AAAAA###", "###########", "###########", "###########", "###########", "###########",
                             "###########", "###########")
@@ -501,11 +508,14 @@ public class CMMultiblockMachines {
                             "##AGCCCGA##", "###AAAAA###")
                     .aisle("##BDDDDDB##", "##EBCCCBE##", "##EAAAAAE##", "##E#####E##", "##E#####E##", "##E#####E##",
                             "##AAAAAAA##", "###########")
-                    .aisle("###BCCCB###", "###AA@AA###", "###########", "###########", "###########", "###########",
+                    .aisle("###BMMMB###", "###AA@AA###", "###########", "###########", "###########", "###########",
                             "###########", "###########")
                     .aisle("###AAAAA###", "###########", "###########", "###########", "###########", "###########",
                             "###########", "###########")
                     .where("J", Predicates.blocks(LIVING_ROCK_CASING.get()))
+                    .where("M", Predicates.blocks(BotaniaBlocks.livingwoodLog)
+                            .or(Predicates.abilities(PartAbility.IMPORT_ITEMS).setMinGlobalLimited(1))
+                            .or(Predicates.abilities(PartAbility.EXPORT_ITEMS).setMinGlobalLimited(1)))
                     .where("C", Predicates.blocks(BotaniaBlocks.livingwoodLog))
                     .where("G", Predicates.blocks(Blocks.SEA_LANTERN))
                     .where("@", Predicates.controller(Predicates.blocks(definition.get())))

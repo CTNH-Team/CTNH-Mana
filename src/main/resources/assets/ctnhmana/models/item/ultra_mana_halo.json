@@ -1,0 +1,17 @@
+{
+  "textures": {
+    "halo": "gtceu:item/material_sets/ultramana/ingot_halo",
+    "particle": "#halo"
+  },
+  "elements": [
+    {
+      "from": [-4, -4, 8],
+      "to": [20, 20, 8],
+      "shade": false,
+      "faces": {
+        "north": { "uv": [16, 0, 0, 16], "texture": "#halo" },
+        "south": { "uv": [0, 0, 16, 16], "texture": "#halo" }
+      }
+    }
+  ]
+}

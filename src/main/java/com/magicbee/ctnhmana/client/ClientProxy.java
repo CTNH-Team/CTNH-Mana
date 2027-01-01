@@ -19,6 +19,7 @@ import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import com.magicbee.ctnhmana.CTNHMana;
 import com.magicbee.ctnhmana.client.ponder.CTNHManaPonderPlugin;
 import com.magicbee.ctnhmana.client.render.*;
+import com.magicbee.ctnhmana.client.render.particle.EpiphyllumBurstParticle;
 import com.magicbee.ctnhmana.client.render.particle.IconParticle;
 import com.magicbee.ctnhmana.common.CommonProxy;
 import com.magicbee.ctnhmana.common.item.equipment.SaberWandItem;
@@ -88,6 +89,8 @@ public class ClientProxy extends CommonProxy {
     @SubscribeEvent
     public void onRegisterParticleProviders(RegisterParticleProvidersEvent event) {
         event.registerSpriteSet(CMParticleTypes.INDEX_TARGET.get(), IconParticle.Provider::new);
+        event.registerSpriteSet(CMParticleTypes.CRYSTAL_EPIPHYLLUM_BURST.get(),
+                sprites -> (type, level, x, y, z, dx, dy, dz) -> new EpiphyllumBurstParticle(level, x, y, z, sprites));
     }
 
     @SubscribeEvent
@@ -119,7 +122,7 @@ public class ClientProxy extends CommonProxy {
             ItemBlockRenderTypes.setRenderLayer(entry.get(), RenderType.cutout());
         }
         for (var entry : java.util.List.of(CMBlocks.DREAM_LEAVES, CMBlocks.CONCERTO_ROSE, CMBlocks.DEMON_FLYTRAP,
-                CMBlocks.BLOOD_ANTIARIS,
+                CMBlocks.BLOOD_ANTIARIS, CMBlocks.CRYSTAL_EPIPHYLLUM, CMBlocks.CLOCKWORK_DANDELION,
                 CMBlocks.BLACKVEIN_MARIGOLD, CMBlocks.SEMPER_AUGUSTUS, CMBlocks.PARAROSIA, CMBlocks.ANATTA_LOTUS,
                 CMBlocks.GENETHISTLE, CMBlocks.Tulpenmanie, CMBlocks.WITHER_ACONITE_TRAP,
                 CMBlocks.ARCANE_SHIELDING_COATED_GLASS)) {

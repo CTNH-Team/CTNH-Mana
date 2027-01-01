@@ -14,6 +14,7 @@ import net.minecraftforge.common.Tags;
 import appeng.core.definitions.AEItems;
 import com.magicbee.ctnhmana.data.recipe.builder.botania.PetalRecipeBuilder;
 import com.magicbee.ctnhmana.registry.CMBlocks;
+import com.simibubi.create.AllBlocks;
 import vazkii.botania.common.block.BotaniaFlowerBlocks;
 import vazkii.botania.common.item.BotaniaItems;
 import wayoftime.bloodmagic.common.item.BloodMagicItems;
@@ -429,6 +430,14 @@ public class BotaniaRecipes {
                 .input(new ItemStack(BotaniaItems.gaiaIngot))
                 .output(new ItemStack(CMBlocks.SEMPER_AUGUSTUS.asItem(), 1))
                 .reagent(Tags.Items.SEEDS)
+                .save(provider);
+        PetalRecipeBuilder.builder("clockwork_dandelion")
+                .input(YELLOW, YELLOW, ORANGE, WHITE)
+                .input(AllBlocks.COGWHEEL.asStack())
+                .input(AllBlocks.LARGE_COGWHEEL.asStack())
+                .input(Items.DANDELION.getDefaultInstance())
+                .reagent(Tags.Items.SEEDS)
+                .output(CMBlocks.CLOCKWORK_DANDELION.asStack())
                 .save(provider);
         PetalRecipeBuilder.builder("black_vein")// 金盏花
                 .input(BLACK, BLACK, RED, WHITE)

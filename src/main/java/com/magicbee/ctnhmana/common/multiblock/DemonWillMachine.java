@@ -69,7 +69,7 @@ public class DemonWillMachine extends RecipeElectricMultiblockMachine {
             EnumDemonWillType.DESTRUCTIVE
     };
 
-    public static final int BASE_GENERATION_EU = 256;
+    public static final int BASE_GENERATION_EU = 128;
     public static final double ORB_LP_CAP_FRACTION = 0.01;
     public static final double ORB_LP_BASE_FRACTION = 0.001;
     public static final double ORB_LP_PER_RUNE_FRACTION = 0.001;
@@ -312,7 +312,7 @@ public class DemonWillMachine extends RecipeElectricMultiblockMachine {
 
     public double getRecipeDifference(double baseDifference) {
         if (baseDifference <= 5) return 0;
-        var runeAdjustedDifference = (baseDifference + Capacity_rune) * (1 + 0.1 * Augmented_rune);
+        var runeAdjustedDifference = (baseDifference + Capacity_rune) * (1 + 0.05 * Augmented_rune);
         if (type == EnumDemonWillType.DEFAULT) {
             return runeAdjustedDifference;
         }
@@ -360,24 +360,21 @@ public class DemonWillMachine extends RecipeElectricMultiblockMachine {
     public void calculateDiversity() {
         double total1 = 0;
         double total2 = 0;
-        double diversity1 = 1.2;
-        double diversity2 = 1.2;
+        // 五种意志均分时 1 - Σp² = 0.8，将单侧多样性映射到 0.2～1.2。
+        double diversity1 = total1 > 0 ? 1.45 : 0.2;
+        double diversity2 = total2 > 0 ? 1.45 : 0.2;
         for (EnumDemonWillType type1 : EnumDemonWillType.values()) {
             total1 += WorldDemonWillHandler.getCurrentWill(Objects.requireNonNull(getLevel()), pos1, type1);
             total2 += WorldDemonWillHandler.getCurrentWill(Objects.requireNonNull(getLevel()), pos2, type1);
         }
         for (EnumDemonWillType type1 : EnumDemonWillType.values()) {
-            if (total1 == 0) {
-                diversity1 = 0.2;
-            } else {
+            if (total1 > 0) {
                 var will = WorldDemonWillHandler.getCurrentWill(Objects.requireNonNull(getLevel()), pos1, type1);
-                diversity1 -= Math.pow(will / total1, 2);
+                diversity1 -= 1.25 * Math.pow(will / total1, 2);
             }
-            if (total2 == 0) {
-                diversity2 = 0.2;
-            } else {
+            if (total2 > 0) {
                 var will = WorldDemonWillHandler.getCurrentWill(Objects.requireNonNull(getLevel()), pos2, type1);
-                diversity2 -= Math.pow(will / total2, 2);
+                diversity2 -= 1.25 * Math.pow(will / total2, 2);
             }
         }
         diversity = diversity1 * diversity2;
@@ -439,7 +436,7 @@ public class DemonWillMachine extends RecipeElectricMultiblockMachine {
     }
 
     public double getBoostRate() {
-        return 2 + 0.2 * Sacrifice_rune;
+        return 2 + 0.1 * Sacrifice_rune;
     }
 
     /** Converts raw (DEFAULT) will into each typed will on both sampling chunks; once per tick. */
@@ -671,50 +668,82 @@ public class DemonWillMachine extends RecipeElectricMultiblockMachine {
     @CN({
             "驾驭恶魔之力",
             "允许使用激光仓、变电仓",
-            "利用机器两侧区块的恶魔意志浓度差发电；有效浓度差越大，发电量增长越快（含 ln 项）",
-            "警告：§4当两侧意志浓度差小于5时，将无视所有符文加成，直接将该意志浓度差计算为0§r",
-            "计算基于机器两侧恶魔合金所在区块的意志浓度，可以点击UI「显示锚定的恶魔合金」来高亮它们正下方的位点，定位对应的区块（注意：检测的是恶魔合金块所在位置的区块，请注意可能发生的结构跨多个区块问题）",
-            "两侧区块内各类恶魔意志的多样性会影响发电效率",
-            "控制器槽位可放入 §4血魔法宝珠§r（须已绑定）或意志核心；宝珠链接其主人的灵魂网络，核心开启专精（每秒 5% 概率消耗 1 个）",
-            "结构符文可替换（T2 符文=2 级）：\n§4牺牲/自我牺牲符文§r——每级使困惑强化模式的困惑液消耗量和发电量+20%§r\n§3速度符文§r——每级使配方时长+10%§r\n§e增容符文§r——每级使有效浓度差+1§r\n§c超容符文§r——每级使有效浓度差+10%§r\n§d宝珠符文§r——已链接灵魂网络时，将实际发电量的一部分转化为灵魂网络内的LP，转化率=0.1%*宝珠符文数\n§b转位符文§r——在配方开始前每周期将两侧区块空白意志转为复仇/腐蚀/坚韧/破坏各 §a等级*2§r 点\n§7充能符文§r——仅统计，暂无效果\n==============================",
-            "输入 §4困惑液§r 开启困惑强化；约每秒消耗 §a1000×(1+0.2×牺牲等级) mb§r",
-            "按住 Shift 查看详细公式；控制器界面显示各符文等级统计"
+            "取两侧恶魔合金所在区块的§4恶魔意志§r，按浓度差与多样性发电",
+            "点击「显示锚定的恶魔合金」可标记两侧区块",
+            "控制器可放入已绑定的§4血之宝珠§r或§4意志核心§r，输入§4困惑液§r开启强化",
+            "按住 §eCtrl§r 查看发电与迁移数据，按住 §eShift§r 查看符文效果"
     })
     @EN({
-            "Harness demon will",
-            "Supports laser and transformer hatches",
-            "Generates power from demon will difference between the two chunk sides; higher effective difference scales output faster (includes ln term)",
-            "Per will type: §4counts toward raw difference only if max(both sides) ≥ 5 and the sides differ; otherwise that type is 0§r",
-            "Uses will concentration in the chunks at the hellforged blocks on each side of the structure",
-            "Diversity of will types on both sides affects generation efficiency",
-            "Controller slot: §4blood orb§r (must be bound) or will core; orb links the owner's soul network, core enables specialty (5%/s chance to consume 1 per second)",
-            "Replaceable structure runes (tier II counts as 2 levels):\n§4Sacrifice / Self-Sacrifice§r — each level adds §a+20%§r doubt-fluid use and output while doubt boost is active\n§3Speed§r — each level adds §a+10%§r recipe duration\n§eCapacity§r — each level adds §a+1§r to effective concentration difference\n§cAugmented Capacity§r — each level adds §a+10%§r effective concentration difference\n§dOrb§r — when soul network is linked, converts §a1%§r of actual output into LP at §a0.1%×orb rune levels§r conversion rate\n§bDisplacement§r — each cycle before the recipe starts, converts raw will on both sides into §alevel×2§r of each typed will (Vengeful / Corrosive / Steadfast / Destructive)\n§7Charging§r — counted only, no effect yet\n==============================",
-            "Supply §4doubt fluid§r for doubt boost; consumes about §a1000×(1+0.2×sacrifice level) mB§r per second",
-            "Hold Shift for detailed formulas; controller UI shows rune level totals"
+            "Harness the power of demons",
+            "Accepts Laser and Substation Hatches",
+            "Generates EU from the difference and diversity of §4Demon Will§r in the two Demon Alloy chunks.",
+            "Select Show anchored demon alloy to locate both chunks.",
+            "Insert a bound §4Blood Orb§r or a §4Will Core§r in the controller. Supply §4Doubt§r to boost generation.",
+            "Hold §eCtrl§r for generation and transfer data or §eShift§r for rune effects."
     })
     public static Lang[] TOOLTIPS;
     @Key("ctnh.multiblock.demon_will_generator.shift_tooltip")
     @CN({
-            "真实浓度差（单类型）= 两侧不等且 max(两侧)≥5 时取 |差值|，否则为 0",
-            "有效浓度差 = (真实浓度差 + 增容等级) × (1 + 0.1×超容等级)；专精模式再 ×2",
-            "EU/t = 256 × 多样性 × 有效浓度差 × ln(有效浓度差+1) × [困惑强化倍率]",
-            "困惑强化倍率 = 2 + 0.2×牺牲等级（需持续输入困惑液）",
-            "多样性：两侧各按 1.2−Σ(占比²) 计算后相乘；无意志侧取 0.2；专精固定 0.8；两侧均衡时最高约 1.44",
-            "意志迁移：高侧扣除差值16%，低侧获得差值8%（净损耗8%）；任一侧该类型意志<10 时直接清干两侧该类型意志；任一侧该类型意志≥9999 时清空该侧全部意志",
-            "专精模式仅处理对应意志；默认模式累加所有类型的浓度差",
-            "已链接灵魂网络时：每周期 LP = 毛发电 × min(1%, 0.1%×宝珠等级)；实际 EU/t = 毛发电 × (1 − 转化比例)",
-            "转位：每侧区块消耗 4×min(等级×2, floor(空白/4)) 空白意志，四种类型意志各 +min(等级×2, floor(空白/4))"
+            "§4发电数据§r　基础周期 §e66 tick§r",
+            "真实浓度差 = 五种意志各自的两侧差值绝对值之和",
+            "两侧均低于 §e5§r 的意志不计入，总差值须大于 §e5§r 才能获得加成",
+            "有效浓度差 X = (真实浓度差 + 增容等级) × (1 + 0.05 × 超容等级)",
+            "发电量 = §e128§r × 多样性 × X × ln(X + 1) × 强化倍率 EU/t",
+            "§4困惑强化§r　倍率由 §e1§r 提至 §e2 + 0.1 × 牺牲等级§r",
+            "§4意志专精§r　仅计算、迁移对应意志，X §e×2§r，多样性固定为 §e0.8§r",
+            "运行时每秒有 §e5%§r 的概率消耗一枚意志核心",
+            "§4意志迁移§r　每轮先取浓度差，再逐种迁移",
+            "高侧扣除差值的 §c16%§r，低侧获得差值的 §a8%§r，每种最多补至 §e200§r",
+            "两侧浓度相同则不迁移；有差值且高侧低于 §e10§r 时，清空两侧该种意志",
+            "迁移时高侧浓度达到 §c9999§r，清空该侧全部意志",
+            "§4多样性§r　迁移后两侧分别计算，再取乘积",
+            "单侧系数 = 1.45 − 1.25 × Σ(各类意志占比²)，空区块取 §e0.2§r",
+            "两侧各有五种等量意志时，多样性最高 §a1.44§r"
     })
     @EN({
-            "Raw difference (per type) = |side1−side2| only if sides differ and max(both sides) ≥ 5; otherwise 0",
-            "Effective difference = raw difference × (1 + 0.1×capacity levels) × (1 + 0.1×augmented levels); ×2 in specialty mode",
-            "EU/t = 256 × diversity × effective difference × ln(effective difference+1) × [doubt boost]",
-            "Doubt boost = 2 + 0.2×sacrifice levels (requires continuous doubt fluid input)",
-            "Diversity: per side 1.2−Σ(ratio²), then multiply both sides; 0.2 if a side has no will; 0.8 in specialty; up to ~1.44 when both sides are balanced",
-            "Will migration: high side −16% of difference, low side +8% (net 8% loss); if either side <10 for that type, clear that will type on both sides; if either side ≥9999 for that type, clear ALL will on that side",
-            "Specialty mode processes one will type only; default mode sums concentration differences of all types",
-            "With linked soul network: LP per cycle = gross EU/t × min(1%, 0.1%×orb levels); actual EU/t = gross × (1 − conversion fraction)",
-            "Displacement: per side drains 4×min(level×2, floor(raw/4)) raw will; each typed will gains +min(level×2, floor(raw/4))"
+            "§4Generation§r　Base cycle §e66 ticks§r",
+            "Raw gap = sum of absolute differences across all five Will types.",
+            "Ignore types below §e5§r on both sides. Bonuses require a total gap above §e5§r.",
+            "Effective gap X = (raw gap + Capacity levels) × (1 + 0.05 × Augmented Capacity levels)",
+            "Output = §e128§r × diversity × X × ln(X + 1) × boost EU/t",
+            "§4Doubt§r raises the multiplier from §e1§r to §e2 + 0.1 × Sacrifice levels§r.",
+            "§4Specialization§r uses and transfers only the selected type. X §e×2§r, diversity §e0.8§r.",
+            "Each second of operation has a §e5%§r chance to consume one Will Core.",
+            "§4Will transfer§r　Measure the gap before each cycle's transfer.",
+            "High side loses §c16%§r of the gap. Low side gains §a8%§r, up to §e200§r per type.",
+            "Equal levels do not transfer. Unequal levels below §e10§r clear that type on both sides.",
+            "A transfer at §c9999§r or above clears all Will on the high side.",
+            "§4Diversity§r　Multiply both sides' scores after transfer.",
+            "Score per side = 1.45 − 1.25 × Σ(type share²). Empty chunks score §e0.2§r.",
+            "Five equal shares on each side give the maximum diversity of §a1.44§r."
     })
-    public static Lang[] SHIFT_TOOLTIPS;
+    public static Lang[] DATA_TOOLTIPS;
+    @Key("ctnh.multiblock.demon_will_generator.rune_tooltip")
+    @CN({
+            "§4结构符文§r　共 §e72§r 个位置，Ⅰ 阶计 1 级，Ⅱ 阶计 2 级",
+            "§4增容§r　每级真实浓度差 §a+1§r，先于超容结算",
+            "§4超容§r　每级使增容后的浓度差 §a+5%§r",
+            "§4牺牲、自我牺牲§r　等级合计，每级困惑强化倍率 §a+0.1§r",
+            "困惑液基础消耗 §e1,000 mB/s§r，每级额外消耗 §c200 mB/s§r",
+            "§4速度§r　每级发电周期 §a+10%§r，EU/t 不变",
+            "§4宝珠§r　链接灵魂网络后，每级将发电量的 §e0.1%§r 转为 LP，上限 §e1%§r",
+            "每周期按转出的 EU/t 结算一次 LP，实际输出扣除相应比例",
+            "§4转位§r　每侧每级最多消耗 §e8§r 点空白意志，四种属性意志各 §a+2§r",
+            "每 §e4§r 点空白意志转化一组，每种最多补至 §e200§r",
+            "§4充能、加速§r　对本机无加成"
+    })
+    @EN({
+            "§4Runes§r　§e72§r slots. Tier I counts as one level, tier II as two.",
+            "§4Capacity§r　§a+1§r to the gap per level before Augmented Capacity.",
+            "§4Augmented Capacity§r　§a+5%§r per level after Capacity.",
+            "§4Sacrifice and Self-Sacrifice§r　Each combined level adds §a0.1§r to the Doubt multiplier.",
+            "Doubt consumption starts at §e1,000 mB/s§r and increases by §c200 mB/s§r per level.",
+            "§4Speed§r　§a+10%§r cycle duration per level. EU/t stays the same.",
+            "§4Orb§r　A linked Soul Network converts §e0.1%§r of output per level to LP, up to §e1%§r.",
+            "The diverted EU/t is deducted from output and credited as LP once per cycle.",
+            "§4Displacement§r　Each level uses up to §e8§r raw Will per side for §a+2§r of each typed Will.",
+            "Converts in groups of §e4§r raw Will. Each type fills up to §e200§r.",
+            "§4Charging and Acceleration§r　No effect on this machine."
+    })
+    public static Lang[] RUNE_TOOLTIPS;
 }

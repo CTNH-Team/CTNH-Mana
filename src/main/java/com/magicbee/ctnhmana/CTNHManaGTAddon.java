@@ -9,6 +9,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 
 import com.google.gson.JsonObject;
+import com.magicbee.ctnhmana.common.world.AlfheimFluidVeins;
 import com.magicbee.ctnhmana.common.world.LivingrockLayer;
 import com.magicbee.ctnhmana.data.recipe.*;
 import com.magicbee.ctnhmana.registry.*;
@@ -59,6 +60,11 @@ public class CTNHManaGTAddon implements IGTAddon {
     }
 
     @Override
+    public void registerFluidVeins() {
+        AlfheimFluidVeins.register();
+    }
+
+    @Override
     public void registerElements() {
         CMElements.init();
     }
@@ -80,6 +86,7 @@ public class CTNHManaGTAddon implements IGTAddon {
         BotaniaRecipes.init(provider);
         MachineRecipes.init(provider);
         ManaRecipes.init(provider);
+        MagicCrystalRecipes.init(provider);
         BeamsRecipes.init(provider);
         RuneAltarRecipes.init(provider);
         TerraPlateRecipes.init(provider);

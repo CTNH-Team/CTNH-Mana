@@ -204,14 +204,14 @@ public final class DemonWillScenes {
         scene.idle(140);
         rune(scene, util, 15, BloodMagicBlocks.SACRIFICE_RUNE.get());
         scene.showText(145,
-                "One Sacrifice or Self-Sacrifice level raises the boost to 2.2× and the cost to 1,200 mB per second.",
-                "装一级牺牲或自我牺牲符文，强化倍率升到 2.2 倍，困惑液消耗也升到每秒 1,200 mB。")
+                "One Sacrifice or Self-Sacrifice level raises the boost to 2.1× and the cost to 1,200 mB per second.",
+                "装一级牺牲或自我牺牲符文，强化倍率升到 2.1 倍，困惑液消耗也升到每秒 1,200 mB。")
                 .pointAt(Vec3.atCenterOf(new BlockPos(15, 3, 8))).attachKeyFrame();
         scene.idle(155);
         rune(scene, util, 16, BloodMagicBlocks.CAPACITY_RUNE.get());
         scene.showText(150,
-                "Each Capacity level adds 1 to the gap. Each Augmented Capacity level then adds a tenth of that sum.",
-                "每级增容符文先给差值加 1。超容符文再按加完后的数值，每级增加十分之一。")
+                "Each Capacity level adds 1 to the gap. Each Augmented Capacity level then adds five percent of that sum.",
+                "每级增容符文先给差值加 1。超容符文再按加完后的数值，每级增加百分之五。")
                 .pointAt(Vec3.atCenterOf(new BlockPos(16, 3, 8))).attachKeyFrame();
         scene.idle(40);
         rune(scene, util, 17, BloodMagicBlocks.AUGMENTED_CAPACITY_RUNE.get());

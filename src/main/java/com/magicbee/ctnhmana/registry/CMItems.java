@@ -45,11 +45,11 @@ import com.magicbee.ctnhmana.common.item.caduceus.CaduceusItem;
 import com.magicbee.ctnhmana.common.item.dungeon.PerfectMineKeyItem;
 import com.magicbee.ctnhmana.common.item.equipment.ArcaneWandItem;
 import com.magicbee.ctnhmana.common.item.equipment.CompressionOrbItem;
+import com.magicbee.ctnhmana.common.item.equipment.HyperlinkCardItem;
 import com.magicbee.ctnhmana.common.item.equipment.KoishiEyeItem;
 import com.magicbee.ctnhmana.common.item.equipment.MagicCoordinateRelocatorItem;
 import com.magicbee.ctnhmana.common.item.equipment.PrescientEyeItem;
 import com.magicbee.ctnhmana.common.item.equipment.SaberWandItem;
-import com.magicbee.ctnhmana.common.item.equipment.HyperlinkCardItem;
 import com.magicbee.ctnhmana.common.item.equipment.ShroudTerminalItem;
 import com.magicbee.ctnhmana.common.item.equipment.SkyDestroyerItem;
 import com.magicbee.ctnhmana.common.item.equipment.TaintedBloodWeepingEye;
@@ -127,6 +127,10 @@ public class CMItems {
                         .effect(() -> new MobEffectInstance(MobEffects.JUMP, 5 * 20, 9), 1.0F)
                         .build()))
                 .register();
+        GLIMMERING_MANA_CRYSTAL = REGISTRATE.item("glimmering_mana_crystal", Item::new)
+                .cnlang("闪光魔导晶体").lang("Glimmering Mana Crystal").register();
+        ACTIVE_GLIMMERING_MANA_CRYSTAL = REGISTRATE.item("active_glimmering_mana_crystal", Item::new)
+                .cnlang("活性闪光魔导晶体").lang("Active Glimmering Mana Crystal").register();
         FADED_WHEAT = REGISTRATE.item("faded_wheat", Item::new)
                 .cnlang("褪色麦").lang("Faded Wheat")
                 .register();
@@ -462,6 +466,13 @@ public class CMItems {
                 .properties(properties -> properties.stacksTo(1).rarity(Rarity.RARE))
                 .model((ctx, provider) -> {})
                 .register();
+        INVERSE_DIMENSIONAL_CUBE = REGISTRATE
+                .item("inverse_dimensional_cube", ComponentItem::create)
+                .cnlang("逆维度立方体")
+                .lang("Inverse Dimensional Cube")
+                .onRegister(attach(new TooltipBehavior(lines -> lines.add(inverseDimensionalCubeHint.translate()
+                        .withStyle(ChatFormatting.DARK_PURPLE, ChatFormatting.ITALIC)))))
+                .register();
         MAGIC_COORDINATE_RELOCATOR = REGISTRATE
                 .item("magic_coordinate_relocator", MagicCoordinateRelocatorItem::new)
                 .cnlang("魔法坐标重定位器").lang("Magic Coordinate Relocator")
@@ -731,10 +742,16 @@ public class CMItems {
 
     public static ItemEntry<Item> COLLAPSE_LAYER_PANCAKE;
     public static ItemEntry<Item> IRIDESCENT_CANDY;
+    public static ItemEntry<Item> GLIMMERING_MANA_CRYSTAL;
+    public static ItemEntry<Item> ACTIVE_GLIMMERING_MANA_CRYSTAL;
 
     @CN("跳起来！")
     @EN("Jump!")
     public static Lang iridescentCandyHint;
+
+    @CN("不符合物理，扭曲了维度本身的杰作")
+    @EN("A masterpiece that defies physics and twists the very fabric of dimensions")
+    public static Lang inverseDimensionalCubeHint;
 
     private static Item iridescentCandy(Item.Properties properties) {
         return new Item(properties) {
@@ -797,6 +814,7 @@ public class CMItems {
     public static ItemEntry<TerraBroadswordItem> TERRA_BROADSWORD;
     public static ItemEntry<SaberWandItem> SABER_WAND;
     public static ItemEntry<ArcaneWandItem> ARCANE_WAND;
+    public static ItemEntry<ComponentItem> INVERSE_DIMENSIONAL_CUBE;
     public static ItemEntry<MagicCoordinateRelocatorItem> MAGIC_COORDINATE_RELOCATOR;
     public static ItemEntry<HyperlinkCardItem> HYPERLINK_CARD;
     public static ItemEntry<ShroudTerminalItem> SHROUD_TERMINAL;
@@ -1339,6 +1357,11 @@ public class CMItems {
             .cnlang("§7崩坏的催化剂")
             .lang("§7crysh_catalyst")
             .onRegister(attach(new TooltipBehavior(text -> itemTooltipsChange(cryshCatalystLang, text))))
+            .register();
+    public static final ItemEntry<ComponentItem> ULTRA_PRECISION_DEMONIC_COMPONENT = REGISTRATE
+            .item("ultra_precision_demonic_component", ComponentItem::create)
+            .cnlang("超精密恶魔组件")
+            .lang("Ultra-Precision Demonic Component")
             .register();
     public static ItemEntry<ComponentItem> WISH_BEE = REGISTRATE
             .item("wish_bee", ComponentItem::create)

@@ -17,6 +17,8 @@ public class CMParticleTypes {
     public static final DeferredRegister<ParticleType<?>> PARTICLE_TYPES = DeferredRegister
             .create(ForgeRegistries.PARTICLE_TYPES, CTNHMana.MODID);
 
+    public static final RegistryObject<SimpleParticleType> CRYSTAL_EPIPHYLLUM_BURST = PARTICLE_TYPES.register(
+            "crystal_epiphyllum_burst", () -> new SimpleParticleType(false));
     public static final RegistryObject<SimpleParticleType> INDEX_TARGET = PARTICLE_TYPES.register("index_target",
             () -> new SimpleParticleType(false));
 }
